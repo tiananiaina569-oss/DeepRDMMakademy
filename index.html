@@ -6,12 +6,12 @@
   <title>DeepRDMMakademy — Laboratoire</title>
   <style>
     :root {
-      --bg: #040917;
+      --bg: #030712;
       --navy: #0A2463;
-      --panel: rgba(9, 24, 61, 0.92);
+      --panel: rgba(7, 19, 50, 0.94);
       --cyan: #00BFFF;
       --cyan-soft: rgba(0, 191, 255, 0.16);
-      --border: rgba(0, 191, 255, 0.32);
+      --border: rgba(0, 191, 255, 0.38);
       --text: #f4f8ff;
       --muted: #b3c6e8;
     }
@@ -34,14 +34,14 @@
       min-height: 100dvh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(0, 191, 255, 0.16), transparent 45%),
-        linear-gradient(rgba(0, 191, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 191, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 34px 34px, 34px 34px;
+        radial-gradient(circle at 50% 24%, rgba(0, 191, 255, 0.2), transparent 52%),
+        linear-gradient(rgba(0, 191, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 191, 255, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 14px 86px;
+      padding: 16px 14px 92px;
     }
 
     a {
@@ -49,28 +49,115 @@
       text-decoration: none;
     }
 
+    /* Sas d'entrée HUD (discret, non bloquant) */
+    .boot-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: radial-gradient(circle at 50% 45%, rgba(10, 36, 99, 0.96), #02050d 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .boot-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-code {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .boot-title {
+      font-size: clamp(1.35rem, 5.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .boot-bar {
+      width: min(280px, 82vw);
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(0, 191, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .boot-bar > i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--cyan));
+      animation: bootFill 1.2s ease-out forwards;
+    }
+
+    @keyframes bootFill {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+
     .hud-shell {
       width: 100%;
       max-width: 560px;
-      background: linear-gradient(180deg, rgba(10, 36, 99, 0.72), rgba(4, 9, 23, 0.92));
+      background: linear-gradient(180deg, rgba(10, 36, 99, 0.78), rgba(4, 9, 23, 0.95));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 24px 18px;
-      box-shadow: 0 0 38px rgba(0, 191, 255, 0.12);
+      padding: 22px 18px 20px;
+      box-shadow: 0 0 42px rgba(0, 191, 255, 0.16), inset 0 0 24px rgba(0, 191, 255, 0.06);
       position: relative;
       overflow: hidden;
     }
+
+    /* Ligne de balayage HUD subtile */
+    .hud-shell::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.55), transparent);
+      animation: scan 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan {
+      0% { top: -4px; opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--cyan);
+      pointer-events: none;
+    }
+    .corner.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+    .corner.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+    .corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+    .corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
 
     .status-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
@@ -85,32 +172,51 @@
       vertical-align: middle;
     }
 
+    .core-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .core-ring {
       width: 112px;
       height: 112px;
-      margin: 0 auto 18px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 0 26px rgba(0, 191, 255, 0.28), inset 0 0 22px rgba(0, 191, 255, 0.22);
+      box-shadow: 0 0 28px rgba(0, 191, 255, 0.34), inset 0 0 22px rgba(0, 191, 255, 0.24);
     }
 
     .core-ring::before {
       content: "";
       position: absolute;
-      inset: 9px;
+      inset: 8px;
       border-radius: 50%;
-      border: 1px dashed rgba(0, 191, 255, 0.7);
-      animation: spin 18s linear infinite;
+      border: 1.5px dashed rgba(0, 191, 255, 0.8);
+      animation: spin 16s linear infinite;
+    }
+
+    .core-arc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: rgba(0, 191, 255, 0.9);
+      border-right-color: rgba(0, 191, 255, 0.35);
+      animation: spinReverse 9s linear infinite;
     }
 
     .core-text {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: #ffffff;
     }
 
@@ -119,9 +225,14 @@
       to { transform: rotate(360deg); }
     }
 
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
     .hero {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     h1 {
@@ -133,12 +244,12 @@
     .subtitle {
       color: var(--cyan);
       font-size: 0.92rem;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .tagline {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .actions-grid {
@@ -157,7 +268,6 @@
       color: var(--text);
       font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -196,18 +306,48 @@
     }
 
     .follow-feedback {
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
       min-height: 18px;
     }
 
-    /* Modales / tiroirs internes */
+    .hud-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 191, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .signup-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(90deg, rgba(10, 36, 99, 0.92), rgba(0, 191, 255, 0.24));
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .footer-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Modales */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.78);
+      background: rgba(2, 6, 16, 0.82);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -237,12 +377,12 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
-      border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+      border-bottom: 1px solid rgba(0, 191, 255, 0.22);
       padding-bottom: 10px;
     }
 
     .modal-head h2 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--cyan);
     }
 
@@ -282,7 +422,6 @@
       font-size: 0.84rem;
     }
 
-    /* Simulation loi d'Ohm */
     .sim-box {
       display: flex;
       flex-direction: column;
@@ -330,7 +469,49 @@
       padding-left: 10px;
     }
 
-    /* Bulle IA flottante glissable */
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(4, 9, 23, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cyan);
+      color: #031126;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .notice-box {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(4, 9, 23, 0.72);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
     .ai-fab {
       position: fixed;
       right: 16px;
@@ -343,8 +524,7 @@
       color: #ffffff;
       font-weight: 800;
       font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 22px rgba(0, 191, 255, 0.45);
+      box-shadow: 0 0 24px rgba(0, 191, 255, 0.48);
       z-index: 80;
       cursor: grab;
       touch-action: none;
@@ -354,10 +534,6 @@
       justify-content: center;
     }
 
-    .ai-fab:active {
-      cursor: grabbing;
-    }
-
     .chat-log {
       display: flex;
       flex-direction: column;
@@ -365,7 +541,6 @@
       max-height: 240px;
       overflow-y: auto;
       margin-bottom: 12px;
-      padding-right: 4px;
     }
 
     .msg {
@@ -418,20 +593,35 @@
         align-items: center;
       }
       .hud-shell {
-        padding: 30px 26px;
+        padding: 28px 26px 24px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Sas d'entrée laboratoire -->
+  <div class="boot-gate" id="boot-gate" aria-hidden="true">
+    <span class="boot-code">Initialisation du sas</span>
+    <div class="boot-title">DeepRDMMakademy</div>
+    <div class="boot-bar"><i></i></div>
+  </div>
+
   <main class="hud-shell">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span>
+    <span class="corner br" aria-hidden="true"></span>
+
     <div class="status-line">
-      <span><i class="dot"></i>Système V1 local</span>
+      <span><i class="dot"></i>Labo V1 • En ligne</span>
       <span>Fiche #001 prête</span>
     </div>
 
-    <div class="core-ring" aria-hidden="true">
-      <span class="core-text">DRDM</span>
+    <div class="core-wrap" aria-hidden="true">
+      <div class="core-arc"></div>
+      <div class="core-ring">
+        <span class="core-text">DRDM</span>
+      </div>
     </div>
 
     <section class="hero">
@@ -463,9 +653,18 @@
     </section>
 
     <p class="follow-feedback" id="follow-feedback"></p>
+
+    <footer class="hud-footer">
+      <button type="button" class="signup-btn" data-open="modal-inscription">
+        S'inscrire — Liste d'attente V1
+      </button>
+      <span class="footer-meta">
+        DeepRDMMakademy • Ara-tsiansa sy teknolojia • Madagascar &amp; International
+      </span>
+    </footer>
   </main>
 
-  <!-- Panneau : Études -->
+  <!-- Études -->
   <div class="overlay" id="modal-etudes" role="dialog" aria-modal="true" aria-labelledby="title-etudes">
     <div class="modal">
       <div class="modal-head">
@@ -489,7 +688,7 @@
     </div>
   </div>
 
-  <!-- Panneau : Services -->
+  <!-- Services -->
   <div class="overlay" id="modal-services" role="dialog" aria-modal="true" aria-labelledby="title-services">
     <div class="modal">
       <div class="modal-head">
@@ -513,7 +712,7 @@
     </div>
   </div>
 
-  <!-- Panneau : Simulation -->
+  <!-- Simulation -->
   <div class="overlay" id="modal-simulation" role="dialog" aria-modal="true" aria-labelledby="title-sim">
     <div class="modal">
       <div class="modal-head">
@@ -541,171 +740,25 @@
         </div>
         <p class="sim-limit">
           <strong>Limite du modèle :</strong> valable pour un conducteur ohmique à température constante
-          (n'inclut pas l'échauffement réel ni les composants non linéaires comme les LED ou diodes).
+          (n'inclut pas l'échauffement réel ni les composants non linéaires).
         </p>
       </div>
     </div>
   </div>
 
-  <!-- Panneau : Assistant IA local -->
-  <div class="overlay" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="title-ai">
+  <!-- Inscription / Liste d'attente locale -->
+  <div class="overlay" id="modal-inscription" role="dialog" aria-modal="true" aria-labelledby="title-signup">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="title-ai">Assistant IA (mode local)</h2>
+        <h2 id="title-signup">S'inscrire — DeepRDMMakademy</h2>
         <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
       </div>
-      <div class="chat-log" id="chat-log">
-        <div class="msg bot">
-          Mode aperçu local actif (non connecté à un serveur externe). Demande-moi où trouver
-          <strong>études</strong>, <strong>services</strong>, <strong>simulation</strong> ou <strong>ohm</strong>.
+      <form id="signup-form">
+        <div class="form-field">
+          <label for="signup-name">Nom ou pseudo</label>
+          <input type="text" id="signup-name" required placeholder="Ex. Étudiant Antananarivo" />
         </div>
-      </div>
-      <form class="chat-form" id="chat-form">
-        <input type="text" id="chat-input" placeholder="Écris une question..." autocomplete="off" />
-        <button type="submit">OK</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Bouton flottant IA glissable -->
-  <button type="button" class="ai-fab" id="ai-fab" aria-label="Ouvrir l'assistant IA">IA</button>
-
-  <script>
-    // Ouverture / fermeture des panneaux
-    const openButtons = document.querySelectorAll("[data-open]");
-    const overlays = document.querySelectorAll(".overlay");
-
-    function closeAllModals() {
-      overlays.forEach((o) => o.classList.remove("open"));
-    }
-
-    openButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        closeAllModals();
-        const target = document.getElementById(btn.dataset.open);
-        if (target) target.classList.add("open");
-      });
-    });
-
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", closeAllModals);
-    });
-
-    overlays.forEach((overlay) => {
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeAllModals();
-      });
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeAllModals();
-    });
-
-    // Bouton Suivre (état local uniquement)
-    const followBtn = document.getElementById("follow-btn");
-    const followFeedback = document.getElementById("follow-feedback");
-    const storageKey = "deeprdm_follow_local";
-
-    function renderFollowState(isFollowing) {
-      followBtn.classList.toggle("following", isFollowing);
-      followBtn.setAttribute("aria-pressed", String(isFollowing));
-      followBtn.innerHTML = isFollowing
-        ? "Suivi actif<span>Mémorisé ici</span>"
-        : "Suivre<span>Statut local</span>";
-      followFeedback.textContent = isFollowing
-        ? "Suivi enregistré sur cet appareil. Les alertes push automatiques arriveront avec le backend."
-        : "";
-    }
-
-    renderFollowState(localStorage.getItem(storageKey) === "1");
-
-    followBtn.addEventListener("click", () => {
-      const next = !(localStorage.getItem(storageKey) === "1");
-      localStorage.setItem(storageKey, next ? "1" : "0");
-      renderFollowState(next);
-    });
-
-    // Simulation interactive loi d'Ohm
-    const voltageEl = document.getElementById("voltage");
-    const resistanceEl = document.getElementById("resistance");
-    const voltageVal = document.getElementById("voltage-val");
-    const resistanceVal = document.getElementById("resistance-val");
-    const currentVal = document.getElementById("current-val");
-    const powerVal = document.getElementById("power-val");
-
-    function updateOhmSim() {
-      const u = Number(voltageEl.value);
-      const r = Number(resistanceEl.value);
-      const i = u / r;
-      const p = u * i;
-      voltageVal.textContent = u + " V";
-      resistanceVal.textContent = r + " Ω";
-      currentVal.textContent = i.toFixed(2).replace(".", ",") + " A";
-      powerVal.textContent = p.toFixed(2).replace(".", ",") + " W";
-    }
-
-    voltageEl.addEventListener("input", updateOhmSim);
-    resistanceEl.addEventListener("input", updateOhmSim);
-    updateOhmSim();
-
-    // Bulle IA glissable (tactile + souris)
-    const fab = document.getElementById("ai-fab");
-    let dragging = false;
-    let moved = false;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    fab.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      moved = false;
-      const rect = fab.getBoundingClientRect();
-      offsetX = e.clientX - rect.left;
-      offsetY = e.clientY - rect.top;
-      fab.setPointerCapture(e.pointerId);
-    });
-
-    fab.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      moved = true;
-      const maxX = window.innerWidth - fab.offsetWidth - 8;
-      const maxY = window.innerHeight - fab.offsetHeight - 8;
-      const x = Math.min(Math.max(8, e.clientX - offsetX), maxX);
-      const y = Math.min(Math.max(8, e.clientY - offsetY), maxY);
-      fab.style.left = x + "px";
-      fab.style.top = y + "px";
-      fab.style.right = "auto";
-      fab.style.bottom = "auto";
-    });
-
-    fab.addEventListener("pointerup", () => {
-      if (!dragging) return;
-      dragging = false;
-      if (!moved) {
-        closeAllModals();
-        document.getElementById("modal-ai").classList.add("open");
-      }
-    });
-
-    // Assistant IA local (réponses guidées)
-    const chatForm = document.getElementById("chat-form");
-    const chatInput = document.getElementById("chat-input");
-    const chatLog = document.getElementById("chat-log");
-
-    function addMsg(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chatLog.appendChild(div);
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
-
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = chatInput.value.trim();
-      if (!q) return;
-      addMsg(q, "user");
-      chatInput.value = "";
-
-      const lower = q.toLowerCase();
-      let reply = "En mode local, je peux t'orienter vers Études (Bibliothèque), Services, Simulation (loi d'Ohm) ou Suivre.";
-      if (lower.includes("etude") || lower.inc
+        <div class="form-field">
+          <label for="signup-role">Profil principal</label>
+          <select id="signup-role">
+            <option value
