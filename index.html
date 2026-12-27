@@ -1,1947 +1,1108 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06101e">
-<meta name="description" content="DeepRDMMakademy : campus numérique scientifique et technologique. Apprendre, rechercher, expérimenter et créer.">
-<title>DeepRDMMakademy — Campus numérique scientifique</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #050b16;
-  --panel: #0a1728;
-  --panel2: #0d2035;
-  --line: rgba(90,197,232,.2);
-  --cyan: #38d9f5;
-  --cyan2: #00b9df;
-  --purple: #b66cff;
-  --white: #f3f8ff;
-  --muted: #a5b6ca;
-  --green: #5fe0b0;
-  --radius: 18px;
-  --shadow: 0 18px 55px rgba(0,0,0,.22);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at 75% 8%, rgba(0,153,204,.13), transparent 34%),
-    radial-gradient(ellipse at 8% 34%, rgba(115,65,190,.08), transparent 28%),
-    var(--bg);
-  color: var(--white);
-  font-family: "DM Sans", Arial, sans-serif;
-  line-height: 1.55;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  cursor: pointer;
-}
-
-.wrap {
-  width: min(1180px, 92%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(4,11,22,.91);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(100,190,220,.16);
-}
-
-.nav {
-  min-height: 74px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  justify-content: space-between;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: max-content;
-}
-
-.logo {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--cyan);
-  border-radius: 13px;
-  color: var(--cyan);
-  font-family: Orbitron, sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  box-shadow: inset 0 0 16px rgba(56,217,245,.1);
-}
-
-.brand strong {
-  display: block;
-  font-family: Orbitron, sans-serif;
-  font-size: 13px;
-  letter-spacing: .3px;
-}
-
-.brand small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.navlinks {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: #bdc9d9;
-  font-size: 12px;
-}
-
-.navlinks a:hover {
-  color: var(--cyan);
-}
-
-.nav-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.btn {
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 11px 15px;
-  background: rgba(8,28,45,.7);
-  color: var(--white);
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: .2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--cyan);
-}
-
-.btn-primary {
-  background: linear-gradient(120deg,#29d7f0,#00a9db);
-  border-color: transparent;
-  color: #03111d;
-  box-shadow: 0 8px 25px rgba(0,194,229,.17);
-}
-
-.btn-purple {
-  border-color: rgba(182,108,255,.55);
-  background: rgba(111,49,158,.15);
-}
-
-.menu-btn {
-  display: none;
-}
-
-/* HERO */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 80px 0 58px;
-  border-bottom: 1px solid rgba(75,160,200,.12);
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -100px;
-  top: -130px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(22,176,220,.18),
-    rgba(80,75,180,.07) 38%,
-    transparent 68%
-  );
-  pointer-events: none;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 42px;
-  align-items: center;
-  position: relative;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  border: 1px solid rgba(95,224,176,.26);
-  border-radius: 999px;
-  background: rgba(95,224,176,.06);
-  color: #9df3d4;
-  font: 10px Orbitron, sans-serif;
-  letter-spacing: 1px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 12px var(--green);
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(32px,5vw,59px);
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-  margin: 22px 0;
-}
-
-.gradient {
-  color: var(--cyan);
-}
-
-.hero-copy {
-  max-width: 620px;
-  color: #c2cede;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 25px 0 20px;
-}
-
-.tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tag {
-  padding: 6px 9px;
-  border: 1px solid rgba(125,169,198,.16);
-  border-radius: 8px;
-  color: #aebfd1;
-  font-size: 10px;
-  background: rgba(255,255,255,.025);
-}
-
-/* ILLUSTRATION HOLOGRAPHIQUE */
-
-.visual {
-  min-height: 360px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.orbital {
-  position: relative;
-  width: min(350px,78vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(
-    circle,
-    rgba(31,199,233,.14),
-    rgba(8,28,49,.3) 42%,
-    transparent 67%
-  );
-}
-
-.ring {
-  position: absolute;
-  inset: 7%;
-  border: 1px solid rgba(56,217,245,.35);
-  border-radius: 50%;
-  box-shadow:
-    0 0 25px rgba(56,217,245,.06),
-    inset 0 0 20px rgba(56,217,245,.04);
-  animation: ringPulse 5s ease-in-out infinite;
-}
-
-.ring.r2 {
-  inset: 18%;
-  border-color: rgba(182,108,255,.35);
-  transform: rotateX(64deg) rotate(-18deg);
-}
-
-.ring.r3 {
-  inset: 28%;
-  border-color: rgba(56,217,245,.4);
-}
-
-.core {
-  width: 108px;
-  height: 108px;
-  border-radius: 32px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(
-    145deg,
-    rgba(20,67,91,.92),
-    rgba(8,20,39,.98)
-  );
-  border: 1px solid rgba(56,217,245,.7);
-  box-shadow:
-    0 0 55px rgba(0,190,235,.2),
-    inset 0 0 25px rgba(56,217,245,.12);
-  font-family: Orbitron, sans-serif;
-  font-size: 25px;
-  color: #c9f8ff;
-  transform: rotate(-8deg);
-}
-
-.float-card {
-  position: absolute;
-  padding: 12px 14px;
-  background: rgba(5,19,35,.88);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  font-size: 11px;
-}
-
-.float-card strong {
-  display: block;
-  color: var(--cyan);
-  font: 10px Orbitron, sans-serif;
-  margin-bottom: 4px;
-}
-
-.float-card.one {
-  top: 16%;
-  left: -2%;
-}
-
-.float-card.two {
-  bottom: 13%;
-  right: -2%;
-}
-
-.float-card.three {
-  top: 20%;
-  right: 0;
-  color: #c5b5ff;
-}
-
-@keyframes ringPulse {
-  0%,100% { opacity: .65; }
-  50% { opacity: 1; }
-}
-
-/* SECTIONS */
-
-.section {
-  padding: 56px 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 22px;
-}
-
-.kicker {
-  font: 10px Orbitron, sans-serif;
-  letter-spacing: 1.5px;
-  color: var(--cyan);
-  margin-bottom: 9px;
-}
-
-.section h2 {
-  font: 700 clamp(22px,3vw,32px) Orbitron, sans-serif;
-  margin: 0 0 8px;
-}
-
-.section-intro {
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 680px;
-  margin: 0;
-}
-
-.text-link {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* CHOIX RAPIDES */
-
-.choice-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 12px;
-}
-
-.choice {
-  padding: 20px;
-  background: linear-gradient(
-    145deg,
-    rgba(13,32,53,.94),
-    rgba(7,18,33,.94)
-  );
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  min-height: 145px;
-  transition: .2s;
-}
-
-.choice:hover,
-.module:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56,217,245,.5);
-}
-
-.icon {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: rgba(56,217,245,.08);
-  border: 1px solid rgba(56,217,245,.2);
-  font-size: 19px;
-  margin-bottom: 14px;
-}
-
-.choice h3 {
-  font-size: 14px;
-  margin-bottom: 5px;
-}
-
-.choice p {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* BANDEAU CAMPUS */
-
-.campus-strip {
-  padding: 22px;
-  border-radius: var(--radius);
-  border: 1px solid rgba(56,217,245,.19);
-  background: linear-gradient(
-    110deg,
-    rgba(10,35,55,.94),
-    rgba(21,17,47,.86)
-  );
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.campus-strip h3 {
-  font: 600 16px Orbitron, sans-serif;
-  margin: 0 0 5px;
-}
-
-.campus-strip p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* MODULES */
-
-.module-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 13px;
-}
-
-.module {
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(
-    150deg,
-    rgba(11,29,49,.96),
-    rgba(7,17,31,.97)
-  );
-  min-height: 220px;
-  display: flex;
-  flex-direction: column;
-  transition: .2s;
-}
-
-.module .icon {
-  margin-bottom: 15px;
-}
-
-.module h3 {
-  font: 600 14px Orbitron, sans-serif;
-  margin-bottom: 8px;
-}
-
-.module p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-
-.module .module-actions {
-  margin-top: auto;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.module .btn {
-  font-size: 10px;
-  padding: 9px 11px;
-  flex: 1;
-}
-
-/* PRO */
-
-.pro-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 20px 22px;
-  border-radius: 16px;
-  border: 1px solid rgba(182,108,255,.3);
-  background: linear-gradient(
-    100deg,
-    rgba(52,27,79,.32),
-    rgba(9,26,45,.86)
-  );
-  margin: 18px 0 0;
-}
-
-.pro-banner strong {
-  display: block;
-  font: 600 14px Orbitron, sans-serif;
-  margin-bottom: 4px;
-}
-
-.pro-banner p {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* SIMULATION */
-
-.sim-box {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 20px;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 28px;
-  background:
-    radial-gradient(
-      ellipse at 80% 50%,
-      rgba(0,172,225,.13),
-      transparent 48%
-    ),
-    #08182a;
-}
-
-.sim-box h3 {
-  font: 700 24px Orbitron, sans-serif;
-  margin: 10px 0;
-}
-
-.sim-box p {
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 560px;
-}
-
-.sim-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.control label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #c8d6e5;
-  margin-bottom: 7px;
-}
-
-.control input {
-  width: 100%;
-  accent-color: var(--cyan);
-}
-
-.rocket-stage {
-  min-height: 220px;
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 15px;
-  background: radial-gradient(
-    circle,
-    rgba(0,180,230,.13),
-    transparent 60%
-  );
-}
-
-.rocket {
-  font-size: 75px;
-  filter: drop-shadow(0 0 22px rgba(56,217,245,.45));
-  transition: transform .5s;
-}
-
-.sim-result {
-  font: 10px Orbitron, sans-serif;
-  color: var(--cyan);
-  text-align: center;
-  margin-top: 10px;
-}
-
-/* ACTUALITÉS */
-
-.feed {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  background: rgba(8,22,39,.78);
-}
-
-.feed-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 20px;
-  border-bottom: 1px solid rgba(110,160,190,.13);
-}
-
-.feed-head h3 {
-  font: 600 15px Orbitron, sans-serif;
-  margin: 0;
-}
-
-.empty-feed {
-  padding: 45px 20px;
-  text-align: center;
-}
-
-.empty-feed .satellite {
-  font-size: 35px;
-  opacity: .75;
-}
-
-.empty-feed h4 {
-  margin: 10px 0 4px;
-}
-
-.empty-feed p {
-  color: var(--muted);
-  font-size: 11px;
-  margin: 0;
-}
-
-/* CONFIANCE */
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 13px;
-}
-
-.trust-card {
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: rgba(9,25,43,.72);
-}
-
-.trust-card h3 {
-  font-size: 13px;
-  margin: 10px 0 5px;
-}
-
-.trust-card p {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.join-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 25px;
-  border-radius: 18px;
-  background: linear-gradient(
-    110deg,
-    rgba(0,170,210,.12),
-    rgba(108,65,170,.12)
-  );
-  border: 1px solid rgba(56,217,245,.2);
-}
-
-.join-panel h2 {
-  font: 600 19px Orbitron, sans-serif;
-  margin-bottom: 6px;
-}
-
-.join-panel p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0;
-}
-
-/* FOOTER */
-
-.footer {
-  border-top: 1px solid rgba(100,160,190,.12);
-  padding: 28px 0 35px;
-  color: #7e92a9;
-  font-size: 11px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer a {
-  color: #b7c8d9;
-}
-
-/* NOTIFICATIONS ET FENÊTRES */
-
-.toast {
-  position: fixed;
-  z-index: 60;
-  left: 50%;
-  bottom: 24px;
-  transform: translate(-50%,25px);
-  opacity: 0;
-  pointer-events: none;
-  max-width: min(90vw,460px);
-  padding: 13px 17px;
-  background: #10263b;
-  border: 1px solid rgba(56,217,245,.4);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  font-size: 12px;
-  transition: .25s;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%,0);
-}
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(0,5,13,.76);
-  backdrop-filter: blur(7px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal {
-  width: min(480px,100%);
-  padding: 24px;
-  border: 1px solid rgba(56,217,245,.32);
-  border-radius: 18px;
-  background: #09182a;
-  box-shadow: 0 25px 90px #0008;
-}
-
-.modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.modal h3 {
-  font: 600 17px Orbitron, sans-serif;
-  margin: 0 0 12px;
-}
-
-.modal p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.close {
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: transparent;
-  color: white;
-  padding: 6px 10px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-.modal-actions .btn {
-  flex: 1;
-}
-
-.field {
-  display: grid;
-  gap: 6px;
-  margin: 13px 0;
-}
-
-.field label {
-  font-size: 11px;
-  color: #c8d6e5;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 11px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: #061221;
-  color: white;
-  outline: none;
-}
-
-.field textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-@media(max-width:900px) {
-  .navlinks {
-    display: none;
-  }
-
-  .menu-btn {
-    display: inline-flex;
-  }
-
-  .hero {
-    padding: 55px 0 42px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr .8fr;
-    gap: 15px;
-  }
-
-  .choice-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .module-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .visual {
-    min-height: 300px;
-  }
-
-  .float-card.one {
-    left: -8%;
-  }
-}
-
-@media(max-width:620px) {
-  .wrap {
-    width: min(100% - 28px,1180px);
-  }
-
-  .nav {
-    min-height: 65px;
-    gap: 8px;
-  }
-
-  .logo {
-    width: 36px;
-    height: 36px;
-  }
-
-  .brand strong {
-    font-size: 11px;
-  }
-
-  .brand small {
-    font-size: 9px;
-  }
-
-  .nav-actions .btn {
-    padding: 9px 10px;
-    font-size: 10px;
-  }
-
-  .nav-actions .login-btn {
-    display: none;
-  }
-
-  .hero {
-    padding: 42px 0 32px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy {
-    font-size: 14px;
-  }
-
-  .hero h1 {
-    font-size: 35px;
-    max-width: 520px;
-  }
-
-  .visual {
-    min-height: 255px;
-    margin-top: -5px;
-  }
-
-  .orbital {
-    width: 255px;
-  }
-
-  .core {
-    width: 82px;
-    height: 82px;
-    font-size: 20px;
-    border-radius: 24px;
-  }
-
-  .float-card {
-    font-size: 9px;
-    padding: 9px 10px;
-  }
-
-  .float-card.one {
-    left: 0;
-    top: 12%;
-  }
-
-  .float-card.two {
-    right: 0;
-    bottom: 9%;
-  }
-
-  .float-card.three {
-    right: 0;
-    top: 12%;
-  }
-
-  .section {
-    padding: 38px 0;
-  }
-
-  .section-head {
-    align-items: start;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .choice-grid {
-    gap: 9px;
-  }
-
-  .choice {
-    padding: 15px;
-    min-height: 140px;
-  }
-
-  .module-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .module {
-    min-height: 0;
-    padding: 17px;
-  }
-
-  .module p {
-    margin-bottom: 15px;
-  }
-
-  .campus-strip,
-  .pro-banner,
-  .join-panel {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .sim-box {
-    grid-template-columns: 1fr;
-    padding: 19px;
-  }
-
-  .sim-box h3 {
-    font-size: 21px;
-  }
-
-  .rocket-stage {
-    min-height: 160px;
-  }
-
-  .rocket {
-    font-size: 62px;
-  }
-
-  .trust-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .feed-head {
-    align-items: flex-start;
-    gap: 10px;
-    flex-direction: column;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-  }
-
-  .hero-actions .btn {
-    flex: 1;
-  }
-
-  .sim-controls {
-    gap: 9px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *:before,
-  *:after {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="DeepRDMMakademy : explorer les sciences, étudier les technologies et construire les idées de demain.">
+  <meta name="theme-color" content="#07152f">
+
+  <title>DeepRDMMakademy | Sciences & Technologies</title>
+
+  <style>
+    :root {
+      --blue: #0A2463;
+      --cyan: #00BFFF;
+      --background: #07152f;
+      --surface: #0d2042;
+      --surface-light: #112b52;
+      --white: #ffffff;
+      --muted: #a9b9d0;
+      --border: rgba(0,191,255,0.18);
+      --glow: rgba(0,191,255,0.12);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7,21,47,0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+    }
+
+    .navbar {
+      min-height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
+      color: var(--cyan);
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      color: var(--cyan);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-button {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: white;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .menu-button:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 95px 0;
+      background:
+        radial-gradient(
+          circle at 80% 30%,
+          rgba(0,191,255,0.14),
+          transparent 40%
+        ),
+        radial-gradient(
+          circle at 10% 90%,
+          rgba(10,36,99,0.25),
+          transparent 40%
+        );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 5vw, 58px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 25px rgba(0,191,255,0.2);
+    }
+
+    .hero-description {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .button-primary {
+      background: var(--cyan);
+      color: #06152c;
+      box-shadow: 0 5px 20px rgba(0,191,255,0.15);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,191,255,0.3);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .button-secondary:hover {
+      background: rgba(0,191,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-symbol {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+    }
+
+    .symbol-circle {
+      width: 210px;
+      height: 210px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 85px;
+      font-weight: bold;
+      box-shadow:
+        0 0 30px rgba(0,191,255,0.12),
+        inset 0 0 30px rgba(0,191,255,0.08);
+      animation: floating 4s ease-in-out infinite;
+      position: relative;
+    }
+
+    .symbol-circle::before,
+    .symbol-circle::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(0,191,255,0.35);
+      border-radius: 50%;
+    }
+
+    .symbol-circle::before {
+      width: 245px;
+      height: 245px;
+    }
+
+    .symbol-circle::after {
+      width: 275px;
+      height: 275px;
+      border-style: dashed;
+      opacity: 0.5;
+    }
+
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      background: linear-gradient(
+        135deg,
+        var(--surface),
+        #0b1b38
+      );
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* LABORATORIES */
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+      transition: 0.3s;
+    }
+
+    .lab-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-5px);
+      background: var(--surface-light);
+      box-shadow: 0 10px 30px rgba(0,191,255,0.07);
+    }
+
+    .lab-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .lab-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .lab-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--cyan);
+      font-size: 13px;
+      transition: 0.25s;
+    }
+
+    .text-link:hover {
+      transform: translateX(5px);
+      color: white;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: linear-gradient(
+        145deg,
+        var(--surface),
+        #0a1a35
+      );
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 28px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,191,255,0.07);
+    }
+
+    .project-card h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .project-tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 11px;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    /* LIBRARY AND SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+
+    .service-card h3 {
+      margin-bottom: 9px;
+      font-size: 16px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SCIENTIFIC PRINCIPLE */
+
+    .principle {
+      text-align: center;
+      padding: 45px 25px;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(0,191,255,0.12),
+          transparent 75%
+        );
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .principle h2 {
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .principle p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #061229;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-content strong {
+      color: white;
+    }
+
+    /* ACCESSIBILITY */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 850px) {
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: #07152f;
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        font-size: 15px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-symbol {
+        min-height: 230px;
+      }
+
+      .symbol-circle {
+        width: 150px;
+        height: 150px;
+        font-size: 60px;
+      }
+
+      .symbol-circle::before {
+        width: 180px;
+        height: 180px;
+      }
+
+      .symbol-circle::after {
+        width: 205px;
+        height: 205px;
+      }
+
+      .labs-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 550px) {
+
+      .container {
+        width: 90%;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand small {
+        font-size: 9px;
+      }
+
+      .nav-links {
+        top: 68px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .button {
+        text-align: center;
+      }
+
+      .labs-grid,
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 25px;
+      }
+
+      .about-box {
+        padding: 22px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* REDUCED MOTION */
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="wrap nav">
-    <a class="brand" href="#accueil" aria-label="DeepRDMMakademy, accueil">
-      <span class="logo">DRM</span>
-      <span>
-        <strong>DeepRDMMakademy</strong>
-        <small>Campus scientifique & technologique</small>
-      </span>
-    </a>
+  <!-- HEADER -->
 
-    <nav class="navlinks" aria-label="Navigation principale">
-      <a href="#campus">Campus</a>
-      <a href="#modules">Outils</a>
-      <a href="#simulations">Simulations</a>
-      <a href="#actualites">Actualités</a>
-      <a href="#communaute">Communauté</a>
-    </nav>
+  <header>
+    <div class="container navbar">
 
-    <div class="nav-actions">
-      <button class="btn login-btn" onclick="goLogin()">Connexion</button>
-      <button class="btn btn-primary" onclick="goRegister()">Rejoindre ↗</button>
-      <button class="btn menu-btn" onclick="openMenu()" aria-label="Ouvrir le menu">☰</button>
+      <a href="index.html" class="brand" aria-label="DeepRDMMakademy - Accueil">
+        <div class="brand-icon">D</div>
+
+        <div>
+          <div class="brand-name">
+            DeepRDMM<span>akademy</span>
+          </div>
+          <small>ARA-TSIANSAA SY TEKNOLOJIA</small>
+        </div>
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-controls="navLinks"
+        aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="laboratoires.html">Laboratoires</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="bibliotheque.html">Bibliothèque</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+      </ul>
+
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<!-- ACCUEIL PRINCIPAL -->
-<section class="hero" id="accueil">
-  <div class="wrap hero-grid">
+    <!-- HERO -->
 
-    <div>
-      <div class="eyebrow">
-        <span class="dot"></span>
-        CAMPUS NUMÉRIQUE SCIENTIFIQUE ACTIF
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">
+            SCIENCES • RECHERCHE • TECHNOLOGIES
+          </div>
+
+          <h1>
+            Explorer l'inconnu.<br>
+            <span>Construire demain.</span>
+          </h1>
+
+          <p class="hero-description">
+            DeepRDMMakademy est un espace indépendant
+            d'exploration scientifique et technologique,
+            consacré à l'apprentissage, à la recherche,
+            à l'expérimentation et au développement
+            de nouvelles idées.
+          </p>
+
+          <div class="hero-actions">
+            <a href="laboratoires.html"
+               class="button button-primary">
+              Découvrir nos laboratoires
+            </a>
+
+            <a href="projets.html"
+               class="button button-secondary">
+              Explorer nos projets
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-symbol">
+          <div class="symbol-circle">
+            D
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">NOTRE IDENTITÉ</div>
+          <h2>Bienvenue chez DeepRDMMakademy</h2>
+        </div>
+
+        <div class="about-box">
+          <p>
+            DeepRDMMakademy est une initiative consacrée
+            à l'exploration des sciences et des technologies.
+            Notre ambition est de comprendre les phénomènes
+            scientifiques, d'étudier les innovations
+            existantes et de développer progressivement
+            des concepts et des projets technologiques.
+
+            Nous valorisons la curiosité, la rigueur,
+            l'apprentissage continu et la distinction
+            entre les faits scientifiques, les hypothèses
+            et les idées encore à explorer.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LABORATORIES -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">NOS DOMAINES</div>
+          <h2>Départements scientifiques</h2>
+          <p>
+            Six domaines d'exploration pour organiser
+            nos études et nos recherches.
+          </p>
+        </div>
+
+        <div class="labs-grid">
+
+          <article class="lab-card">
+            <div class="lab-icon">🧪</div>
+            <h3>Sciences des matériaux</h3>
+            <p>
+              Graphène, nanotubes de carbone,
+              matériaux avancés et biomimétisme.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-icon">⚡</div>
+            <h3>Énergie</h3>
+            <p>
+              Production, conversion, stockage
+              et technologies énergétiques.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-icon">🤖</div>
+            <h3>Intelligence artificielle</h3>
+            <p>
+              Apprentissage automatique,
+              réseaux neuronaux et automatisation.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-icon">⚙️</div>
+            <h3>Électronique et robotique</h3>
+            <p>
+              Circuits, composants électroniques,
+              capteurs et systèmes embarqués.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-icon">🌌</div>
+            <h3>Physique et astronomie</h3>
+            <p>
+              Physique théorique, astrophysique,
+              cosmologie et gravitation.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-icon">🧬</div>
+            <h3>Sciences du vivant</h3>
+            <p>
+              Biotechnologies, biologie moléculaire,
+              biomimétisme et bio-ingénierie.
+            </p>
+            <a href="laboratoires.html" class="text-link">
+              Découvrir →
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">INNOVATION</div>
+          <h2>Projets et recherches</h2>
+          <p>
+            Des concepts et axes de recherche
+            développés dans notre démarche scientifique.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <span class="project-tag">ÉNERGIE</span>
+
+            <h3>PROJET TITAN</h3>
+
+            <p>
+              Étude conceptuelle d'un système de stockage
+              énergétique de grande capacité utilisant
+              des batteries à flux redox au vanadium.
+            </p>
+
+            <a href="projets.html" class="text-link">
+              En savoir plus →
+            </a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-tag">MATÉRIAUX AVANCÉS</span>
+
+            <h3>PROJET NOVA</h3>
+
+            <p>
+              Exploration des matériaux du futur :
+              structures avancées, matériaux légers,
+              résistance mécanique et nouvelles propriétés.
+            </p>
+
+            <a href="projets.html" class="text-link">
+              En savoir plus →
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">RESSOURCES</div>
+          <h2>Nos espaces numériques</h2>
+          <p>
+            Des espaces destinés à accompagner
+            l'apprentissage et le partage des connaissances.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <h3>📚 Bibliothèque</h3>
+            <p>
+              Documents, ressources et références scientifiques.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <h3>💻 Outils numériques</h3>
+            <p>
+              Ressources et outils pour étudier et expérimenter.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <h3>🔬 Recherche</h3>
+            <p>
+              Présentation de nos études, concepts et travaux.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCIENTIFIC PRINCIPLE -->
+
+    <section>
+      <div class="container">
+
+        <div class="principle">
+          <h2>Notre principe scientifique</h2>
+
+          <p>
+            Une idée n'est pas encore une découverte.
+            Une hypothèse doit être examinée.
+            Une théorie doit être confrontée aux preuves.
+            Chez DeepRDMMakademy, nous voulons explorer
+            avec curiosité et avancer avec rigueur.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <strong>DeepRDMMakademy</strong>
+        <p>Ara-tsiansa sy teknolojia</p>
       </div>
 
-      <h1>
-        Apprendre aujourd’hui.<br>
-        <span class="gradient">Créer demain.</span>
-      </h1>
-
-      <p class="hero-copy">
-        DeepRDMMakademy est un campus numérique dédié à la science,
-        à la technologie, à la recherche et à la création.
-        Explorez, apprenez, expérimentez et transformez vos idées
-        en projets concrets.
+      <p>
+        Explorer l'inconnu. Construire demain.
       </p>
 
-      <div class="hero-actions">
-        <button class="btn btn-primary" onclick="goRegister()">
-          Rejoindre le campus →
-        </button>
-
-        <a class="btn" href="#campus">Explorer le campus</a>
-
-        <a class="btn" href="#simulations">Voir les simulations</a>
-      </div>
-
-      <div class="tags">
-        <span class="tag">Éducation</span>
-        <span class="tag">Recherche</span>
-        <span class="tag">Intelligence artificielle</span>
-        <span class="tag">Innovation</span>
-        <span class="tag">Communauté</span>
-      </div>
-    </div>
-
-    <div class="visual" aria-label="Illustration holographique du campus">
-      <div class="orbital">
-        <div class="ring"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-
-        <div class="core">DRM</div>
-
-        <div class="float-card one">
-          <strong>RECHERCHE / 01</strong>
-          Des idées aux preuves
-        </div>
-
-        <div class="float-card two">
-          <strong>SYSTÈME EN LIGNE</strong>
-          Campus prêt à explorer
-        </div>
-
-        <div class="float-card three">
-          IA · SCIENCE · CRÉATION
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PORTAIL DU CAMPUS -->
-<section class="section" id="campus">
-  <div class="wrap">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">VOTRE PORTE D’ENTRÉE</div>
-        <h2>Que voulez-vous faire ?</h2>
-        <p class="section-intro">
-          Un même campus, plusieurs façons d’avancer.
-          Commencez gratuitement et explorez à votre rythme.
-        </p>
-      </div>
-    </div>
-
-    <div class="choice-grid">
-
-      <a class="choice" href="#modules">
-        <div class="icon">🎓</div>
-        <h3>Apprendre</h3>
-        <p>Découvrir les parcours et développer ses compétences.</p>
-      </a>
-
-      <a class="choice" href="#laboratoires">
-        <div class="icon">🔬</div>
-        <h3>Rechercher</h3>
-        <p>Explorer des domaines scientifiques et des idées.</p>
-      </a>
-
-      <a class="choice" href="#simulations">
-        <div class="icon">🧪</div>
-        <h3>Expérimenter</h3>
-        <p>Tester des expériences interactives accessibles à tous.</p>
-      </a>
-
-      <a class="choice" href="#modules">
-        <div class="icon">🚀</div>
-        <h3>Créer</h3>
-        <p>Construire des PDF, des sites et des applications.</p>
-      </a>
+      <p>
+        © <span id="year"></span> DeepRDMMakademy
+      </p>
 
     </div>
-  </div>
-</section>
-
-<!-- LABORATOIRES -->
-<section class="section" id="laboratoires">
-  <div class="wrap">
-
-    <div class="campus-strip">
-      <div>
-        <div class="kicker">CAMPUS / LABORATOIRES</div>
-        <h3>La science ne se regarde pas seulement. Elle se pratique.</h3>
-        <p>
-          Découvrez les espaces d’apprentissage, de recherche,
-          de simulation et de création de DeepRDMMakademy.
-        </p>
-      </div>
-
-      <a class="btn" href="#modules">Explorer les espaces →</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- MODULES -->
-<section class="section" id="modules">
-  <div class="wrap">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">LES OUTILS DU CAMPUS</div>
-        <h2>De l’idée au projet.</h2>
-        <p class="section-intro">
-          Les outils de création sont ouverts à tous.
-          Commencez gratuitement ; certaines options de publication
-          et de vente pourront être payantes.
-        </p>
-      </div>
-    </div>
-
-    <div class="module-grid">
-
-      <article class="module">
-        <div class="icon">⚛️</div>
-        <h3>MODULE LABO</h3>
-        <p>
-          Explorez les domaines scientifiques, les technologies
-          et les projets d’expérimentation.
-        </p>
-        <div class="module-actions">
-          <button class="btn" onclick="showInfo('Module Labo','Explorez les espaces scientifiques. Les expériences et ressources seront ajoutées progressivement.')">
-            Explorer
-          </button>
-          <a class="btn" href="#simulations">Simulation</a>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">🤖</div>
-        <h3>DEEPRDM IA</h3>
-        <p>
-          Un espace dédié aux usages de l’intelligence artificielle,
-          aux agents et à l’expérimentation.
-        </p>
-        <div class="module-actions">
-          <button class="btn btn-purple" onclick="showInfo('DeepRDM IA','L’espace IA est prévu pour accompagner vos idées. La connexion à un service IA sera ajoutée dans une prochaine étape.')">
-            Découvrir l’IA
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">🎓</div>
-        <h3>MODULE ÉCOLE</h3>
-        <p>
-          Collège, lycée, université et parcours d’apprentissage.
-          Les contenus évolueront avec le campus.
-        </p>
-        <div class="module-actions">
-          <button class="btn" onclick="memberFeature('Module École')">
-            Explorer l’école
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">🛒</div>
-        <h3>DEEPMARKET</h3>
-        <p>
-          À terme, les créateurs pourront vendre leurs templates,
-          cours, PDF, sites et applications.
-        </p>
-        <div class="module-actions">
-          <button class="btn" onclick="showInfo('DeepMarket','La marketplace est prévue. Les paiements et la commission ne sont pas encore activés sur cette version GitHub.')">
-            Découvrir le marché
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">📄</div>
-        <h3>DEEPPDF STUDIO</h3>
-        <p>
-          Préparez la structure d’un CV, d’un devis,
-          d’un rapport ou d’un document professionnel.
-        </p>
-        <div class="module-actions">
-          <button class="btn btn-purple" onclick="openCreator('PDF','IA')">
-            ✨ Créer avec IA
-          </button>
-          <button class="btn" onclick="openCreator('PDF','Manuel')">
-            ✍️ Créer manuel
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">🌐</div>
-        <h3>DEEPSITE BUILDER</h3>
-        <p>
-          Organisez le contenu d’un site web
-          et préparez sa première maquette.
-        </p>
-        <div class="module-actions">
-          <button class="btn btn-purple" onclick="openCreator('Site web','IA')">
-            ✨ Créer avec IA
-          </button>
-          <button class="btn" onclick="openCreator('Site web','Manuel')">
-            ✍️ Créer manuel
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">📱</div>
-        <h3>DEEPAPP BUILDER</h3>
-        <p>
-          Définissez le but, les fonctions et les écrans
-          d’une future application.
-        </p>
-        <div class="module-actions">
-          <button class="btn btn-purple" onclick="openCreator('Application','IA')">
-            ✨ Créer avec IA
-          </button>
-          <button class="btn" onclick="openCreator('Application','Manuel')">
-            ✍️ Créer manuel
-          </button>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">🧪</div>
-        <h3>SIMULATIONS</h3>
-        <p>
-          Des expériences scientifiques accessibles depuis
-          l’accueil, sans compte.
-        </p>
-        <div class="module-actions">
-          <a class="btn" href="#simulations">🚀 Ouvrir</a>
-        </div>
-      </article>
-
-      <article class="module">
-        <div class="icon">👥</div>
-        <h3>COMMUNAUTÉ</h3>
-        <p>
-          Un espace destiné aux membres, chercheurs,
-          créateurs, apprenants et partenaires.
-        </p>
-        <div class="module-actions">
-          <button class="btn" onclick="memberFeature('Communauté')">
-            Rejoindre
-          </button>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="pro-banner">
-      <div>
-        <strong>✦ Passez Pro quand votre projet est prêt</strong>
-        <p>
-          Les options de domaine personnel, suppression de la mention
-          DeepRDM et vente seront proposées lorsqu’elles seront réellement disponibles.
-        </p>
-      </div>
-
-      <button class="btn btn-purple" onclick="showInfo('DeepRDM Pro','Les abonnements ne sont pas encore activés sur cette version GitHub. Aucun paiement ne sera demandé ici.')">
-        Découvrir Pro
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- SIMULATION PUBLIQUE -->
-<section class="section" id="simulations">
-  <div class="wrap">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">SIMULATION PUBLIQUE / 01</div>
-        <h2>Testez un moteur de fusée.</h2>
-        <p class="section-intro">
-          Une expérience simple pour voir comment la poussée et la masse
-          influencent une estimation de décollage. Accessible sans compte.
-        </p>
-      </div>
-    </div>
-
-    <div class="sim-box">
-
-      <div>
-        <span class="eyebrow">SIMULATION CENTER</span>
-
-        <h3>Préparez votre lancement.</h3>
-
-        <p>
-          Ajustez les paramètres et lancez une estimation illustrative.
-          Ce modèle pédagogique n’est pas un simulateur aérospatial certifié.
-        </p>
-
-        <div class="sim-controls">
-
-          <div class="control">
-            <label for="thrust">
-              Poussée <span id="thrustVal">72%</span>
-            </label>
-            <input id="thrust" type="range" min="10" max="100" value="72" oninput="updateSimulation()">
-          </div>
-
-          <div class="control">
-            <label for="mass">
-              Masse <span id="massVal">45%</span>
-            </label>
-            <input id="mass" type="range" min="10" max="100" value="45" oninput="updateSimulation()">
-          </div>
-
-          <div class="control">
-            <label for="fuel">
-              Carburant <span id="fuelVal">80%</span>
-            </label>
-            <input id="fuel" type="range" min="0" max="100" value="80" oninput="updateSimulation()">
-          </div>
-
-          <div class="control">
-            <label for="stability">
-              Stabilité <span id="stabilityVal">85%</span>
-            </label>
-            <input id="stability" type="range" min="0" max="100" value="85" oninput="updateSimulation()">
-          </div>
-
-        </div>
-
-        <button class="btn btn-primary" onclick="launchRocket()">
-          🚀 Lancer la simulation →
-        </button>
-
-        <button class="btn" onclick="resetRocket()">
-          Réinitialiser
-        </button>
-      </div>
-
-      <div>
-        <div class="rocket-stage">
-          <div id="rocket" class="rocket">🚀</div>
-        </div>
-
-        <div class="sim-result" id="simResult" aria-live="polite">
-          SYSTÈME PRÊT · EN ATTENTE
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ACTUALITÉS -->
-<section class="section" id="actualites">
-  <div class="wrap">
-
-    <div class="feed">
-
-      <div class="feed-head">
-        <div>
-          <div class="kicker">CAMPUS / JOURNAL</div>
-          <h3>Actualités du Campus</h3>
-        </div>
-
-        <span class="text-link" id="publicationCount">
-          Voir les publications : 0 →
-        </span>
-      </div>
-
-      <div class="empty-feed" id="emptyFeed">
-        <div class="satellite">🛰️</div>
-        <h4>Aucune publication pour le moment</h4>
-        <p>
-          Les publications apparaîtront ici lorsqu’elles seront réellement
-          publiées par l’équipe du campus.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- COMMUNAUTÉ -->
-<section class="section" id="communaute">
-  <div class="wrap">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">CONSTRUIRE ENSEMBLE</div>
-        <h2>Un campus ouvert sur le monde.</h2>
-        <p class="section-intro">
-          Un projet sérieux se construit avec des apprenants,
-          des chercheurs, des créateurs, des écoles et des partenaires.
-        </p>
-      </div>
-    </div>
-
-    <div class="trust-grid">
-
-      <article class="trust-card">
-        <div class="icon">🌍</div>
-        <h3>Ouvert à l’international</h3>
-        <p>
-          Une ambition scientifique tournée vers l’Afrique
-          et les échanges internationaux.
-        </p>
-      </article>
-
-      <article class="trust-card">
-        <div class="icon">🧭</div>
-        <h3>Apprendre par la pratique</h3>
-        <p>
-          Des outils et des expériences pour transformer
-          les idées en compétences concrètes.
-        </p>
-      </article>
-
-      <article class="trust-card">
-        <div class="icon">🤝</div>
-        <h3>Partenariats & écoles</h3>
-        <p>
-          Un espace conçu pour évoluer avec les enseignants,
-          les institutions et les partenaires.
-        </p>
-      </article>
-
-    </div>
-
-    <div class="join-panel" style="margin-top:18px">
-      <div>
-        <h2>Rejoignez la communauté DeepRDMMakademy</h2>
-        <p>Apprenez · Partagez · Construisez le futur.</p>
-      </div>
-
-      <button class="btn btn-primary" onclick="goRegister()">
-        Devenir membre →
-      </button>
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-
-    <div>
-      <strong style="color:#d9e8f6">DeepRDMMakademy</strong>
-      <br>
-      Campus numérique scientifique et technologique.
-    </div>
-
-    <div>
-      <a href="#accueil">Accueil</a> ·
-      <a href="#modules">Outils</a> ·
-      <a href="#simulations">Simulations</a> ·
-      <a href="Register.html">Inscription</a> ·
-      <a href="Login.html">Connexion</a>
-    </div>
-
-    <div>
-      © <span id="year"></span> DeepRDMMakademy. Tous droits réservés.
-    </div>
-
-  </div>
-</footer>
-
-<!-- NOTIFICATION -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- FENÊTRE MODALE -->
-<div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
-
-  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-    <div class="modal-top">
-      <h3 id="modalTitle">DeepRDMMakademy</h3>
-      <button class="close" onclick="closeModal()" aria-label="Fermer">✕</button>
-    </div>
-
-    <div id="modalBody"></div>
-    <div class="modal-actions" id="modalActions"></div>
-
-  </section>
-</div>
-
-<script>
-"use strict";
-
-const $ = (id) => document.getElementById(id);
-
-let toastTimer;
-
-/* NOTIFICATIONS À L'ÉCRAN */
-
-function toast(message) {
-  const el = $("toast");
-
-  el.textContent = message;
-  el.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    el.classList.remove("show");
-  }, 3200);
-}
-
-/* FENÊTRES MODALES */
-
-function openModal(title, body, actions = []) {
-  $("modalTitle").textContent = title;
-  $("modalBody").innerHTML = body;
-  $("modalActions").replaceChildren();
-
-  actions.forEach((a) => {
-    const b = document.createElement("button");
-
-    b.className = "btn " + (a.primary ? "btn-primary" : "");
-    b.textContent = a.label;
-
-    b.onclick = () => {
-      if (a.action) a.action();
-    };
-
-    $("modalActions").appendChild(b);
-  });
-
-  $("modalBackdrop").classList.add("open");
-}
-
-function closeModal() {
-  $("modalBackdrop").classList.remove("open");
-}
-
-function backdropClose(event) {
-  if (event.target === $("modalBackdrop")) {
-    closeModal();
-  }
-}
-
-/* NAVIGATION */
-
-function goRegister() {
-  window.location.href = "Register.html";
-}
-
-function goLogin() {
-  window.location.href = "Login.html";
-}
-
-function openMenu() {
-  openModal(
-    "Navigation du campus",
-    "<p>Accédez rapidement aux espaces principaux.</p>",
-    [
-      {
-        label: "Campus",
-        action: () => {
-          closeModal();
-          location.href = "#campus";
-        }
-      },
-      {
-        label: "Outils",
-        action: () => {
-          closeModal();
-          location.href = "#modules";
-        }
-      },
-      {
-        label: "Simulations",
-        action: () => {
-          closeModal();
-          location.href = "#simulations";
-        }
-      },
-      {
-        label: "Connexion",
-        action: () => goLogin()
-      },
-      {
-        label: "Rejoindre",
-        primary: true,
-        action: () => goRegister()
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuButton.textContent = "☰";
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    menuButton.addEventListener("click", function() {
+
+      const opened = navLinks.classList.toggle("open");
+
+      menuButton.textContent = opened ? "×" : "☰";
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        opened ? "true" : "false"
+      );
+
+      menuButton.setAttribute(
+        "aria-label",
+        opened ? "Fermer le menu" : "Ouvrir le menu"
+      );
+
+    });
+
+    // Fermer le menu après avoir choisi une page
+
+    navLinks.querySelectorAll("a").forEach(function(link) {
+
+      link.addEventListener("click", closeMenu);
+
+    });
+
+    // Fermer le menu avec la touche Échap
+
+    document.addEventListener("keydown", function(event) {
+
+      if (event.key === "Escape") {
+        closeMenu();
       }
-    ]
-  );
-}
 
-/* INFORMATIONS */
+    });
 
-function showInfo(title, message) {
-  openModal(
-    title,
-    "<p>" + message + "</p>",
-    [
-      {
-        label: "Compris",
-        primary: true,
-        action: closeModal
+    // Fermer le menu si on touche en dehors de celui-ci
+
+    document.addEventListener("click", function(event) {
+
+      const clickedInsideMenu = navLinks.contains(event.target);
+      const clickedButton = menuButton.contains(event.target);
+
+      if (!clickedInsideMenu && !clickedButton) {
+        closeMenu();
       }
-    ]
-  );
-}
 
-/* ACCÈS MEMBRE */
+    });
 
-function memberFeature(name) {
-  openModal(
-    name,
-    "<p>Veuillez vous inscrire pour accéder à cette fonctionnalité.</p>",
-    [
-      {
-        label: "Plus tard",
-        action: closeModal
-      },
-      {
-        label: "Créer un compte",
-        primary: true,
-        action: () => goRegister()
-      }
-    ]
-  );
-}
+    // Année automatique
 
-/* CRÉATION DE PROJETS */
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-function openCreator(type, mode) {
-  const modeText = mode === "IA"
-    ? "Vous avez choisi le mode assisté par IA. Cette version GitHub ne se connecte pas encore à un moteur IA : elle peut préparer un brief de projet."
-    : "Vous avez choisi le mode manuel. Décrivez votre projet pour préparer un brief de départ.";
-
-  openModal(
-    "Créer : " + type,
-
-    "<p>" + modeText + "</p>" +
-
-    '<div class="field">' +
-      '<label for="projectName">Nom du projet</label>' +
-      '<input id="projectName" maxlength="100" placeholder="Ex. Mon premier projet">' +
-    '</div>' +
-
-    '<div class="field">' +
-      '<label for="projectGoal">Que voulez-vous créer ?</label>' +
-      '<textarea id="projectGoal" maxlength="1200" placeholder="Décrivez votre idée en quelques phrases..."></textarea>' +
-    '</div>',
-
-    [
-      {
-        label: "Annuler",
-        action: closeModal
-      },
-      {
-        label: "Préparer mon brief",
-        primary: true,
-        action: () => makeBrief(type, mode)
-      }
-    ]
-  );
-}
-
-function makeBrief(type, mode) {
-  const name = ($("projectName")?.value || "Mon projet").trim();
-  const goal = ($("projectGoal")?.value || "").trim();
-
-  if (!goal) {
-    toast("Décrivez brièvement votre idée.");
-    return;
-  }
-
-  const text =
-    "DEEPRDMMAKADEMY — BRIEF DE PROJET\n\n" +
-    "Type : " + type + "\n" +
-    "Mode choisi : " + mode + "\n" +
-    "Nom : " + name + "\n\n" +
-    "Objectif :\n" + goal + "\n\n" +
-    "Prochaine étape : définir les utilisateurs, les fonctions principales et le résultat attendu.\n\n" +
-    "Note : ce brief est préparé localement dans le navigateur. Aucun fichier de projet complet n'est encore généré et aucun service IA n'est connecté.";
-
-  const blob = new Blob([text], {
-    type: "text/plain;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = name.replace(/[^a-z0-9-_]/gi, "-").toLowerCase() + "-brief.txt";
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  URL.revokeObjectURL(url);
-
-  closeModal();
-
-  toast("Brief préparé. Le générateur complet sera connecté dans une prochaine étape.");
-}
-
-/* SIMULATION PÉDAGOGIQUE */
-
-function updateSimulation() {
-  ["thrust", "mass", "fuel", "stability"].forEach((id) => {
-    $(id + "Val").textContent = $(id).value + "%";
-  });
-}
-
-function launchRocket() {
-  const thrust = +$("thrust").value;
-  const mass = +$("mass").value;
-  const fuel = +$("fuel").value;
-  const stability = +$("stability").value;
-
-  const score = Math.round(
-    thrust * .42 +
-    (100 - mass) * .28 +
-    fuel * .2 +
-    stability * .1
-  );
-
-  const rocket = $("rocket");
-
-  rocket.style.transform =
-    "translateY(-" + Math.min(115, score * 1.15) + "px) rotate(-7deg)";
-
-  if (score >= 65) {
-    $("simResult").textContent =
-      "ESTIMATION : DÉCOLLAGE POSSIBLE · " + score + "%";
-  } else if (score >= 45) {
-    $("simResult").textContent =
-      "ESTIMATION : POUSSÉE INSUFFISANTE · " + score + "%";
-  } else {
-    $("simResult").textContent =
-      "ESTIMATION : ÉCHEC DU LANCEMENT · " + score + "%";
-  }
-
-  toast("Simulation terminée — résultat pédagogique, non certifié.");
-}
-
-function resetRocket() {
-  $("thrust").value = 72;
-  $("mass").value = 45;
-  $("fuel").value = 80;
-  $("stability").value = 85;
-
-  updateSimulation();
-
-  $("rocket").style.transform = "translateY(0) rotate(0)";
-  $("simResult").textContent = "SYSTÈME PRÊT · EN ATTENTE";
-
-  toast("Paramètres réinitialisés.");
-}
-
-/* INITIALISATION */
-
-$("year").textContent = new Date().getFullYear();
-
-updateSimulation();
-
-/*
-  IMPORTANT :
-  Cette version fonctionne comme interface autonome sur GitHub Pages.
-
-  Firebase, l'authentification réelle, les publications partagées,
-  les paiements, la marketplace et le moteur IA ne sont pas encore
-  connectés dans ce fichier.
-*/
-</script>
+  </script>
 
 </body>
 </html>
