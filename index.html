@@ -4,1175 +4,936 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07152f">
-<meta name="description" content="DeepRDMMakademy — Explorer les sciences, étudier les technologies et construire les idées de demain.">
-<title>DeepRDMMakademy | Sciences & Technologies</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<title>DeepRDMMakademy — Explorer. Créer. Construire.</title>
 
 <style>
 :root {
-  --bg: #07152f;
-  --surface: #0d2042;
-  --surface2: #122b50;
-  --card: #102440;
-  --cyan: #00bfff;
-  --blue: #0a2463;
-  --white: #ffffff;
-  --muted: #a9b9d0;
-  --border: rgba(0,191,255,.18);
-  --green: #45bd62;
-  --red: #f02849;
-  --radius: 14px;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.6;
-}
-
-button, input, textarea {
-  font: inherit;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  cursor: pointer;
-}
-
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(7,21,47,.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(15px);
-}
-
-.navbar {
-  min-height: 75px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--cyan);
-  border-radius: 12px;
-  color: var(--cyan);
-  font-size: 22px;
-  font-weight: bold;
-  box-shadow: 0 0 18px rgba(0,191,255,.15);
-}
-
-.brand-name {
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.brand-name span {
-  color: var(--cyan);
-}
-
-.brand small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--muted);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--muted);
-  transition: .2s;
-}
-
-.nav-links a:hover {
-  color: var(--cyan);
-}
-
-.menu-button {
-  display: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: white;
-  padding: 8px 13px;
-  border-radius: 8px;
-  font-size: 21px;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-  padding: 90px 0;
-  background:
-    radial-gradient(circle at 80% 30%, rgba(0,191,255,.14), transparent 40%),
-    radial-gradient(circle at 10% 90%, rgba(10,36,99,.25), transparent 40%);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  align-items: center;
-  gap: 45px;
-}
-
-.eyebrow, .section-label {
-  color: var(--cyan);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-h1 {
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.15;
-  margin: 20px 0;
-}
-
-h1 span {
-  color: var(--cyan);
-  text-shadow: 0 0 25px rgba(0,191,255,.2);
-}
-
-.hero-description {
-  max-width: 570px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: bold;
-  transition: .25s;
-}
-
-.btn-primary {
-  background: var(--cyan);
-  color: #06152c;
-}
-
-.btn-secondary {
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.hero-symbol {
-  display: grid;
-  place-items: center;
-  min-height: 280px;
-}
-
-.symbol-circle {
-  width: 190px;
-  height: 190px;
-  border: 2px solid var(--cyan);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--cyan);
-  font-size: 80px;
-  font-weight: bold;
-  box-shadow: 0 0 45px rgba(0,191,255,.15);
-  animation: floating 4s ease-in-out infinite;
-  position: relative;
-}
-
-.symbol-circle::before {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 1px dashed rgba(0,191,255,.4);
-  border-radius: 50%;
-}
-
-@keyframes floating {
-  50% { transform: translateY(-12px); }
-}
-
-/* =========================
-   GENERAL SECTIONS
-========================= */
-
-section {
-  padding: 70px 0;
-}
-
-.section-heading {
-  margin-bottom: 30px;
-}
-
-.section-heading h2 {
-  font-size: 29px;
-  margin: 9px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 650px;
-}
-
-.about-box, .lab-card, .project-card,
-.service-card, .principle {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.about-box {
-  padding: 30px;
-}
-
-.about-box p {
-  color: var(--muted);
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-/* =========================
-   LABORATORIES
-========================= */
-
-.labs-grid, .services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-}
-
-.lab-card, .service-card {
-  padding: 23px;
-  transition: .3s;
-}
-
-.lab-card:hover, .service-card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-5px);
-  background: var(--surface2);
-}
-
-.lab-icon {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.lab-card h3, .service-card h3 {
-  font-size: 16px;
-  margin-bottom: 9px;
-}
-
-.lab-card p, .service-card p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 13px;
-  color: var(--cyan);
-  font-size: 13px;
-}
-
-/* =========================
-   PROJECTS
-========================= */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.project-card {
-  padding: 27px;
-  transition: .3s;
-}
-
-.project-card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-4px);
-}
-
-.project-tag {
-  display: inline-block;
-  color: var(--cyan);
-  font-size: 10px;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  margin-bottom: 14px;
-}
-
-.project-card h3 {
-  font-size: 23px;
-  margin-bottom: 10px;
-}
-
-.project-card p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* =========================
-   SCIENTIFIC PRINCIPLE
-========================= */
-
-.principle {
-  padding: 40px 25px;
-  text-align: center;
-  background: rgba(0,191,255,.06);
-}
-
-.principle h2 {
-  color: var(--cyan);
-  margin-bottom: 12px;
-}
-
-.principle p {
-  max-width: 700px;
-  margin: auto;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* =========================
-   DIGITAL LABORATORY
-========================= */
-
-.community-section {
-  background: #090f1d;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.community-title {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.community-title h2 {
-  font-size: 29px;
-  margin: 10px 0;
-}
-
-.community-title p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.lab-app {
-  max-width: 700px;
-  margin: auto;
-  background: #18191a;
-  border: 1px solid #393a3b;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-/* App header */
-
-.app-header {
-  background: #242526;
-  padding: 13px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.app-title {
-  font-size: 18px;
-  font-weight: 800;
-  background: linear-gradient(90deg, #4da6ff, #fff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.header-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.circle-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: none;
-  background: #3a3b3c;
-  color: #e4e6eb;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-}
-
-.circle-btn:hover {
-  background: #4e4f50;
-}
-
-/* App tabs */
-
-.nav-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #242526;
-  border-bottom: 1px solid #393a3b;
-}
-
-.nav-tab {
-  background: none;
-  border: none;
-  color: #b0b3b8;
-  padding: 13px 5px;
-  font-size: 18px;
-  position: relative;
-}
-
-.nav-tab.active {
-  color: #2d88ff;
-}
-
-.nav-tab.active::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  height: 3px;
-  background: #2d88ff;
-  border-radius: 5px;
-}
-
-/* Search */
-
-.search-box {
-  display: none;
-  padding: 10px 14px;
-  background: #242526;
-}
-
-.search-box.open {
-  display: flex;
-  gap: 8px;
-}
-
-.search-box input {
-  width: 100%;
-  background: #3a3b3c;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 15px;
-  color: white;
-  outline: none;
-}
-
-/* App views */
-
-.app-view {
-  display: none;
-  background: #18191a;
-  min-height: 300px;
-}
-
-.app-view.active {
-  display: block;
-}
-
-/* Composer */
-
-.composer-card {
-  background: #242526;
-  padding: 13px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 8px solid #18191a;
-}
-
-.avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0052cc, #00d2ff);
-  display: grid;
-  place-items: center;
-  color: white;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.composer-input {
-  flex: 1;
-  background: #3a3b3c;
-  border: none;
-  border-radius: 24px;
-  padding: 11px 15px;
-  color: white;
-  text-align: left;
-}
-
-.composer-photo-btn {
-  background: none;
-  border: none;
-  color: #45bd62;
-  font-size: 21px;
-}
-
-/* Stories */
-
-.stories-row {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding: 13px;
-  background: #242526;
-  border-bottom: 8px solid #18191a;
-  scrollbar-width: none;
-}
-
-.stories-row::-webkit-scrollbar {
-  display: none;
-}
-
-.story-card {
-  min-width: 105px;
-  height: 160px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #0a2463, #00a5d9);
-  border: 1px solid #454545;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 10px;
-  text-align: center;
-  font-size: 12px;
-  position: relative;
-  overflow: hidden;
-}
-
-.story-card i {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
-
-.story-card.add-story {
-  background: #30343b;
-  color: #b0dfff;
-  cursor: pointer;
-}
-
-.story-card.add-story i {
-  color: #2d88ff;
-}
-
-/* Posts */
-
-.post-card {
-  background: #242526;
-  padding: 15px;
-  margin-bottom: 8px;
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.post-author {
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.post-date {
-  display: block;
-  color: #b0b3b8;
-  font-size: 11px;
-}
-
-.post-text {
-  font-size: 14px;
-  color: #e4e6eb;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.post-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  margin-top: 12px;
-  border-radius: 8px;
-  background: #111;
-}
-
-.post-actions {
-  display: flex;
-  justify-content: space-around;
-  border-top: 1px solid #393a3b;
-  margin-top: 14px;
-  padding-top: 10px;
-}
-
-.post-actions button {
-  border: none;
-  background: none;
-  color: #b0b3b8;
-  font-size: 13px;
-  padding: 6px;
-}
-
-.post-actions button:hover {
-  color: #2d88ff;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 45px 20px;
-  color: #b0b3b8;
-}
-
-.empty-state i {
-  font-size: 38px;
-  color: #2d88ff;
-  margin-bottom: 13px;
-}
-
-.empty-state h3 {
-  color: white;
-  margin-bottom: 7px;
-  font-size: 17px;
-}
-
-.empty-state p {
-  font-size: 13px;
-}
-
-/* Search results */
-
-.search-results {
-  padding: 12px;
-  color: #b0b3b8;
-  font-size: 13px;
-}
-
-/* Other app pages */
-
-.panel-page {
-  padding: 22px 17px;
-}
-
-.panel-page h3 {
-  margin-bottom: 12px;
-}
-
-.panel-page p {
-  color: #b0b3b8;
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.panel-item {
-  background: #242526;
-  border: 1px solid #393a3b;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-.panel-item h4 {
-  font-size: 14px;
-  margin-bottom: 5px;
-}
-
-.panel-item p {
-  margin: 0;
-}
-
-/* Composer modal */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(0,0,0,.75);
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.modal-content {
-  width: 100%;
-  max-width: 450px;
-  background: #242526;
-  border: 1px solid #454545;
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 17px;
-}
-
-.modal-header h3 {
-  font-size: 17px;
-}
-
-.close-modal {
-  background: #3a3b3c;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-}
-
-.modal textarea {
-  width: 100%;
-  min-height: 130px;
-  resize: vertical;
-  background: #3a3b3c;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 10px;
-  padding: 12px;
-  outline: none;
-}
-
-.modal input[type="file"] {
-  width: 100%;
-  margin: 13px 0;
-  color: #b0b3b8;
-  font-size: 12px;
-}
-
-.publish-btn {
-  width: 100%;
-  background: #2d88ff;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 12px;
-  font-weight: bold;
-}
-
-.publish-btn:hover {
-  background: #1877f2;
-}
-
-/* Footer */
-
-footer {
-  padding: 30px 0;
-  background: #061229;
-  border-top: 1px solid var(--border);
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.footer-content p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Toast */
-
-.toast {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translate(-50%, 100px);
-  opacity: 0;
-  background: #0d2042;
-  color: white;
-  border: 1px solid var(--cyan);
-  padding: 12px 18px;
-  border-radius: 10px;
-  z-index: 3000;
-  font-size: 13px;
-  transition: .3s;
-  width: max-content;
-  max-width: 90%;
-}
-
-.toast.show {
-  transform: translate(-50%, 0);
-  opacity: 1;
-}
-
-/* Responsive */
-
-@media(max-width: 850px) {
-  .menu-button {
-    display: block;
+  --bg:#07152f;
+  --panel:#0d2042;
+  --panel2:#102951;
+  --cyan:#00bfff;
+  --blue:#0a2463;
+  --text:#f4f8ff;
+  --muted:#a8b8d0;
+  --border:rgba(255,255,255,.1);
+  --green:#39d98a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+  height:66px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  background:#081a38;
+  border-bottom:1px solid var(--border);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:bold;
+}
+.logo{
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  font-size:20px;
+}
+.brand small{
+  display:block;
+  font-size:10px;
+  color:var(--cyan);
+  letter-spacing:1.5px;
+  margin-top:3px;
+}
+.search{
+  width:min(340px,32vw);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:11px 16px;
+  color:white;
+  outline:none;
+}
+.header-actions{display:flex;gap:9px}
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:bold;
+  color:white;
+  background:var(--blue);
+}
+.btn.primary{
+  background:linear-gradient(110deg,#0879d7,var(--cyan));
+  color:#00162e;
+}
+.btn.ghost{
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+.layout{
+  max-width:1450px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 260px;
+  gap:20px;
+  padding:20px;
+}
+.sidebar,.rightbar{
+  position:sticky;
+  top:85px;
+  align-self:start;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:17px;
+  margin-bottom:16px;
+}
+.section-title{
+  font-size:12px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:8px 0 13px;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:10px;
+  margin:3px 0;
+  color:#dce8fb;
+  cursor:pointer;
+}
+.nav-item:hover,.nav-item.active{
+  background:#153566;
+  color:var(--cyan);
+}
+.nav-item span:first-child{font-size:19px;width:23px}
+main{min-width:0}
+.hero{
+  padding:28px;
+  background:linear-gradient(125deg,#102b58,#07558b);
+  border-radius:20px;
+  margin-bottom:17px;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 10px}
+.hero p{color:#d6e8ff;line-height:1.6;max-width:650px}
+.hero .slogan{color:#76e2ff;font-weight:bold}
+.hero-orb{
+  position:absolute;
+  width:190px;height:190px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:50%;
+  right:-35px;top:-35px;
+  box-shadow:0 0 0 25px rgba(255,255,255,.025),
+             0 0 0 55px rgba(255,255,255,.025);
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:17px;
+}
+.stat{
+  background:var(--panel);
+  padding:15px;
+  border-radius:13px;
+  border:1px solid var(--border);
+}
+.stat strong{display:block;color:var(--cyan);font-size:21px}
+.stat small{color:var(--muted)}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-bottom:17px;
+  padding-bottom:5px;
+}
+.tab{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 15px;
+  color:white;
+  background:var(--panel);
+  white-space:nowrap;
+}
+.tab.active{background:#07558b;border-color:var(--cyan)}
+.page{display:none}
+.page.active{display:block}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.tool-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  transition:.2s;
+}
+.tool-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.tool-icon{font-size:29px;margin-bottom:10px}
+.tool-card h3{margin:5px 0 8px;font-size:17px}
+.tool-card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px}
+.tool-card button{margin-top:8px}
+.workspace{
+  background:var(--panel);
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-top:14px;
+}
+.workspace h2{margin-top:0}
+label{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:13px 0 6px;
+}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#071831;
+  border:1px solid var(--border);
+  border-radius:9px;
+  outline:none;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+select option{background:#071831}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.result{
+  background:#061329;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.preview{
+  background:white;
+  color:#172033;
+  min-height:220px;
+  padding:15px;
+  border-radius:10px;
+  margin-top:12px;
+}
+.preview iframe{width:100%;height:350px;border:0;background:white}
+.feed-post{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:14px;
+}
+.post-head{display:flex;gap:10px;align-items:center}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:grid;place-items:center;font-weight:bold;
+}
+.muted{color:var(--muted);font-size:13px}
+.rightbar .card p{color:var(--muted);font-size:13px;line-height:1.5}
+.badge{
+  display:inline-block;
+  background:#153d65;
+  color:#7be3ff;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+.notice{
+  border-left:3px solid var(--cyan);
+  padding:10px 13px;
+  background:#0b2b50;
+  color:#d9eaff;
+  border-radius:5px;
+  font-size:13px;
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  font-size:12px;
+}
+.mobile-nav{display:none}
+.canvas-wrap{background:#17233a;padding:10px;border-radius:12px;margin-top:12px}
+canvas{display:block;max-width:100%;height:auto;background:white;margin:auto;border-radius:5px}
+#codeEditor{
+  min-height:250px;
+  font-family:monospace;
+  font-size:13px;
+  white-space:pre;
+}
+.hidden{display:none!important}
+@media(max-width:1050px){
+  .layout{grid-template-columns:190px minmax(0,1fr)}
+  .rightbar{display:none}
+}
+@media(max-width:700px){
+  header{padding:0 12px;height:60px}
+  .brand{font-size:15px}
+  .search{display:none}
+  .header-actions .btn{padding:9px;font-size:12px}
+  .layout{display:block;padding:12px;padding-bottom:80px}
+  .sidebar{display:none}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat{padding:10px}
+  .stat strong{font-size:16px}
+  .hero{padding:21px}
+  .mobile-nav{
+    position:fixed;bottom:0;left:0;right:0;
+    display:flex;justify-content:space-around;
+    background:#081a38;
+    border-top:1px solid var(--border);
+    padding:9px 3px;
+    z-index:60;
   }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    right: 0;
-    background: #07152f;
-    padding: 20px 5%;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+  .mobile-nav button{
+    background:none;border:0;color:var(--muted);
+    font-size:10px;display:flex;flex-direction:column;
+    align-items:center;gap:4px;
   }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-description {
-    margin: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-symbol {
-    min-height: 230px;
-  }
-
-  .labs-grid, .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 550px) {
-  .navbar {
-    min-height: 68px;
-  }
-
-  .nav-links {
-    top: 68px;
-  }
-
-  .brand-name {
-    font-size: 14px;
-  }
-
-  .hero {
-    padding: 60px 0;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-  }
-
-  .hero-actions .btn {
-    text-align: center;
-  }
-
-  .labs-grid, .services-grid, .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 55px 0;
-  }
-
-  .section-heading h2 {
-    font-size: 25px;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .lab-app {
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-
-  .community-section .container {
-    width: 100%;
-  }
-
-  .community-title {
-    padding: 0 5%;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+  .mobile-nav button span{font-size:20px}
+  .row{display:block}
+  .row>*{margin-bottom:8px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- =========================
-     HEADER
-========================= -->
-
 <header>
-  <div class="container navbar">
+  <div class="brand">
+    <div class="logo">D</div>
+    <div>
+      DeepRDMMakademy
+      <small>ARA-TSIANSa SY TEKNOLOJIA</small>
+    </div>
+  </div>
 
-    <a href="#accueil" class="brand">
-      <div class="brand-icon">D</div>
-      <div>
-        <div class="brand-name">DeepRDMM<span>akademy</span></div>
-        <small>ARA-TSIANSAA SY TEKNOLOJIA</small>
-      </div>
-    </a>
+  <input class="search" id="globalSearch" placeholder="Rechercher un outil, un projet...">
 
-    <button class="menu-button" id="menuButton"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-      aria-controls="navLinks">
-      ☰
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#accueil">Accueil</a></li>
-      <li><a href="#laboratoires">Départements</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#ressources">Ressources</a></li>
-      <li><a href="#laboratoire-numerique">Communauté</a></li>
-      <li><a href="#apropos">À propos</a></li>
-    </ul>
-
+  <div class="header-actions">
+    <button class="btn ghost" onclick="showPage('services')">Nos services</button>
+    <button class="btn primary" onclick="showPage('atelier')">Créer +</button>
   </div>
 </header>
 
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="card">
+    <div class="section-title">Navigation</div>
+    <div class="nav-item active" onclick="showPage('accueil',this)"><span>🏠</span>Accueil</div>
+    <div class="nav-item" onclick="showPage('atelier',this)"><span>🛠️</span>Atelier numérique</div>
+    <div class="nav-item" onclick="showPage('sciences',this)"><span>🔬</span>Sciences</div>
+    <div class="nav-item" onclick="showPage('projets',this)"><span>🚀</span>Projets</div>
+    <div class="nav-item" onclick="showPage('academie',this)"><span>🎓</span>Académie</div>
+    <div class="nav-item" onclick="showPage('services',this)"><span>💼</span>Services</div>
+    <div class="nav-item" onclick="showPage('communaute',this)"><span>👥</span>Communauté</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Espace membre</div>
+    <div class="nav-item" onclick="memberInfo()"><span>🔐</span>Se connecter</div>
+    <div class="nav-item" onclick="memberInfo()"><span>✨</span>Devenir membre</div>
+    <div class="notice">Les comptes personnels seront activés lors de la mise en place du serveur.</div>
+  </div>
+</aside>
+
 <main>
 
-<!-- =========================
-     HERO
-========================= -->
+<!-- ACCUEIL -->
+<section id="accueil" class="page active">
+  <div class="hero">
+    <div class="hero-orb"></div>
+    <span class="badge">PLATEFORME SCIENTIFIQUE & NUMÉRIQUE</span>
+    <h1>Explorer l'inconnu.<br>Construire demain.</h1>
+    <p>Un espace pour apprendre les sciences, imaginer des technologies, créer des outils numériques et transformer les idées en projets.</p>
+    <div class="slogan">DeepRDMMakademy — Ara-tsiansa sy teknolojia.</div>
+    <br>
+    <button class="btn primary" onclick="showPage('atelier')">Découvrir l'Atelier numérique →</button>
+  </div>
 
-<section class="hero" id="accueil">
-  <div class="container hero-grid">
+  <div class="stats">
+    <div class="stat"><strong>01</strong><small>Explorer</small></div>
+    <div class="stat"><strong>02</strong><small>Apprendre</small></div>
+    <div class="stat"><strong>03</strong><small>Créer</small></div>
+  </div>
 
-    <div>
-      <div class="eyebrow">SCIENCES • RECHERCHE • TECHNOLOGIES</div>
+  <div class="card">
+    <h2>Bienvenue dans DeepRDMMakademy</h2>
+    <p class="muted">Une initiative indépendante consacrée à l'exploration scientifique, à l'apprentissage et à la création technologique.</p>
+    <div class="notice">Notre principe : distinguer les connaissances établies, les hypothèses scientifiques et les idées qui restent à expérimenter.</div>
+  </div>
 
-      <h1>
-        Explorer l'inconnu.<br>
-        <span>Construire demain.</span>
-      </h1>
+  <h2>Explorer les espaces</h2>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">🛠️</div><h3>Atelier numérique</h3><p>Créer des PDF, des sites web, des documents et des visuels.</p><button class="btn primary" onclick="showPage('atelier')">Entrer</button></div>
+    <div class="tool-card"><div class="tool-icon">🔬</div><h3>Sciences</h3><p>Découvrir les outils de physique, de mathématiques et de technologie.</p><button class="btn primary" onclick="showPage('sciences')">Explorer</button></div>
+    <div class="tool-card"><div class="tool-icon">🚀</div><h3>Projets</h3><p>Découvrir les pistes de recherche TITAN et NOVA.</p><button class="btn primary" onclick="showPage('projets')">Découvrir</button></div>
+    <div class="tool-card"><div class="tool-icon">🎓</div><h3>Académie</h3><p>Un espace destiné à l'apprentissage et aux formations.</p><button class="btn primary" onclick="showPage('academie')">Apprendre</button></div>
+  </div>
 
-      <p class="hero-description">
-        DeepRDMMakademy est un espace indépendant
-        d'exploration scientifique et technologique,
-        consacré à l'apprentissage, à la recherche,
-        à l'expérimentation et au développement
-        de nouvelles idées.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#laboratoires" class="btn btn-primary">
-          Découvrir nos départements
-        </a>
-
-        <a href="#projets" class="btn btn-secondary">
-          Explorer nos projets
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-symbol">
-      <div class="symbol-circle">D</div>
-    </div>
-
+  <h2 style="margin-top:25px">Actualités de la plateforme</h2>
+  <div class="feed-post">
+    <div class="post-head"><div class="avatar">D</div><div><strong>DeepRDMMakademy</strong><div class="muted">Publication institutionnelle</div></div></div>
+    <p>Bienvenue dans notre espace scientifique et technologique. Notre ambition est de rendre les connaissances accessibles et de donner à chacun des moyens concrets d'apprendre et de créer.</p>
+    <span class="badge">Explorer • Apprendre • Construire</span>
   </div>
 </section>
 
-<!-- =========================
-     ABOUT
-========================= -->
+<!-- ATELIER -->
+<section id="atelier" class="page">
+  <div class="hero">
+    <span class="badge">ESPACE DE CRÉATION</span>
+    <h1>🛠️ Atelier numérique</h1>
+    <p>Des outils pratiques pour transformer tes idées en documents, sites web, créations graphiques et projets numériques.</p>
+  </div>
 
-<section id="apropos">
-  <div class="container">
+  <h2>Documents et PDF</h2>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">📄</div><h3>Créateur de PDF</h3><p>Rédige un document puis enregistre-le en PDF depuis ton navigateur.</p><button class="btn primary" onclick="openTool('pdfTool')">Ouvrir l'outil</button></div>
+    <div class="tool-card"><div class="tool-icon">📝</div><h3>Bloc-notes</h3><p>Rédige des idées et télécharge ton texte au format TXT.</p><button class="btn primary" onclick="openTool('notesTool')">Ouvrir l'outil</button></div>
+  </div>
 
-    <div class="section-heading">
-      <div class="section-label">NOTRE IDENTITÉ</div>
-      <h2>Bienvenue chez DeepRDMMakademy</h2>
+  <h2 style="margin-top:25px">Création de sites et programmation</h2>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">🌐</div><h3>Créateur de site web</h3><p>Écris ton code HTML et visualise immédiatement le résultat.</p><button class="btn primary" onclick="openTool('websiteTool')">Ouvrir l'outil</button></div>
+    <div class="tool-card"><div class="tool-icon">💻</div><h3>Éditeur HTML</h3><p>Un espace pour expérimenter avec HTML, CSS et JavaScript.</p><button class="btn primary" onclick="openTool('websiteTool')">Coder</button></div>
+  </div>
+
+  <h2 style="margin-top:25px">Création graphique</h2>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">🎨</div><h3>Créateur d'affiches</h3><p>Compose une affiche simple et télécharge ton image.</p><button class="btn primary" onclick="openTool('posterTool')">Ouvrir l'outil</button></div>
+  </div>
+
+  <h2 style="margin-top:25px">Outils intelligents et scientifiques</h2>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">🧮</div><h3>Calculatrice scientifique</h3><p>Effectue des calculs et des opérations mathématiques.</p><button class="btn primary" onclick="openTool('calculatorTool')">Calculer</button></div>
+    <div class="tool-card"><div class="tool-icon">⚡</div><h3>Calculateur électrique</h3><p>Utilise la loi d'Ohm pour calculer tension, courant et résistance.</p><button class="btn primary" onclick="openTool('ohmTool')">Ouvrir l'outil</button></div>
+    <div class="tool-card"><div class="tool-icon">🔋</div><h3>Calculateur d'énergie</h3><p>Calcule l'énergie produite ou consommée par un appareil.</p><button class="btn primary" onclick="openTool('energyTool')">Calculer</button></div>
+    <div class="tool-card"><div class="tool-icon">📏</div><h3>Convertisseur d'unités</h3><p>Convertis des distances, masses et températures.</p><button class="btn primary" onclick="openTool('convertTool')">Convertir</button></div>
+  </div>
+
+  <!-- PDF -->
+  <div id="pdfTool" class="workspace hidden">
+    <h2>📄 Créateur de PDF</h2>
+    <p class="muted">Écris ton document. Le bouton ouvrira la fenêtre d'impression pour l'enregistrer en PDF.</p>
+    <label>Titre du document</label>
+    <input id="pdfTitle" placeholder="Mon document">
+    <label>Contenu</label>
+    <textarea id="pdfContent" style="min-height:240px" placeholder="Écris ton document ici..."></textarea>
+    <button class="btn primary" onclick="makePDF()">Imprimer / Enregistrer en PDF</button>
+    <div class="notice" style="margin-top:12px">Sur téléphone, choisis « Enregistrer au format PDF » dans les options d'impression, si cette option est disponible.</div>
+  </div>
+
+  <!-- NOTES -->
+  <div id="notesTool" class="workspace hidden">
+    <h2>📝 Bloc-notes numérique</h2>
+    <label>Nom du fichier</label>
+    <input id="noteName" value="mes-idees">
+    <label>Ton texte</label>
+    <textarea id="noteText" placeholder="Écris tes idées ici..."></textarea>
+    <button class="btn primary" onclick="downloadNotes()">Télécharger mon texte</button>
+  </div>
+
+  <!-- SITE WEB -->
+  <div id="websiteTool" class="workspace hidden">
+    <h2>🌐 Créateur de site web</h2>
+    <p class="muted">Modifie le code HTML puis clique sur « Aperçu ».</p>
+    <textarea id="codeEditor"><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon premier site</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+  background: #eaf5ff;
+  color: #0a2463;
+}
+h1 { color: #087bc1; }
+button {
+  padding: 12px 20px;
+  background: #00bfff;
+  border: 0;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h1>Bienvenue sur mon site !</h1>
+<p>Je viens de créer mon premier site web.</p>
+<button onclick="alert('Bravo !')">Clique ici</button>
+</body>
+</html></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" onclick="previewWebsite()">Aperçu du site</button>
+      <button class="btn ghost" onclick="downloadWebsite()">Télécharger le fichier HTML</button>
     </div>
-
-    <div class="about-box">
-      <p>
-        DeepRDMMakademy est une initiative consacrée
-        à l'exploration des sciences et des technologies.
-        Notre ambition est de comprendre les phénomènes
-        scientifiques, d'étudier les innovations existantes
-        et de développer progressivement des concepts
-        et des projets technologiques.
-        <br><br>
-        Nous valorisons la curiosité, la rigueur,
-        l'apprentissage continu et la distinction entre
-        les faits scientifiques, les hypothèses et les idées
-        encore à explorer.
-      </p>
+    <div class="preview">
+      <strong>Aperçu :</strong>
+      <iframe id="sitePreview" title="Aperçu du site"></iframe>
     </div>
+  </div>
 
+  <!-- AFFICHE -->
+  <div id="posterTool" class="workspace hidden">
+    <h2>🎨 Créateur d'affiches</h2>
+    <label>Titre de l'affiche</label>
+    <input id="posterTitle" value="EXPLORER L'INCONNU">
+    <label>Sous-titre</label>
+    <input id="posterSubtitle" value="Construire demain commence aujourd'hui.">
+    <label>Couleur de fond</label>
+    <input type="color" id="posterColor" value="#0a2463">
+    <button class="btn primary" onclick="drawPoster()">Créer l'affiche</button>
+    <button class="btn ghost" onclick="downloadPoster()">Télécharger en PNG</button>
+    <div class="canvas-wrap"><canvas id="posterCanvas" width="900" height="600"></canvas></div>
+  </div>
+
+  <!-- CALCULATRICE -->
+  <div id="calculatorTool" class="workspace hidden">
+    <h2>🧮 Calculatrice</h2>
+    <label>Expression mathématique</label>
+    <input id="calcInput" placeholder="Exemple : (25 + 5) * 2">
+    <button class="btn primary" onclick="calculate()">Calculer</button>
+    <div class="result" id="calcResult">Résultat : —</div>
+    <p class="muted">Fonctions disponibles : +, -, *, /, parenthèses, nombres décimaux et puissances avec **.</p>
+  </div>
+
+  <!-- OHM -->
+  <div id="ohmTool" class="workspace hidden">
+    <h2>⚡ Loi d'Ohm</h2>
+    <p class="muted">La formule est U = R × I.</p>
+    <div class="row">
+      <div><label>Tension (volts)</label><input id="ohmU" type="number" placeholder="12"></div>
+      <div><label>Résistance (ohms)</label><input id="ohmR" type="number" placeholder="6"></div>
+    </div>
+    <button class="btn primary" onclick="calculateOhm()">Calculer le courant</button>
+    <div class="result" id="ohmResult">Courant : —</div>
+  </div>
+
+  <!-- ENERGIE -->
+  <div id="energyTool" class="workspace hidden">
+    <h2>🔋 Calculateur d'énergie</h2>
+    <div class="row">
+      <div><label>Puissance (watts)</label><input id="energyPower" type="number" placeholder="100"></div>
+      <div><label>Durée (heures)</label><input id="energyHours" type="number" placeholder="5"></div>
+    </div>
+    <button class="btn primary" onclick="calculateEnergy()">Calculer</button>
+    <div class="result" id="energyResult">Énergie : —</div>
+    <p class="muted">Énergie en kWh = puissance en watts × durée en heures ÷ 1000.</p>
+  </div>
+
+  <!-- CONVERSION -->
+  <div id="convertTool" class="workspace hidden">
+    <h2>📏 Convertisseur d'unités</h2>
+    <label>Valeur</label>
+    <input id="convertValue" type="number" placeholder="100">
+    <label>Conversion</label>
+    <select id="convertType">
+      <option value="km">Kilomètres → mètres</option>
+      <option value="m">Mètres → kilomètres</option>
+      <option value="kg">Kilogrammes → grammes</option>
+      <option value="g">Grammes → kilogrammes</option>
+      <option value="c">Celsius → Fahrenheit</option>
+      <option value="f">Fahrenheit → Celsius</option>
+    </select>
+    <button class="btn primary" onclick="convertUnit()">Convertir</button>
+    <div class="result" id="convertResult">Résultat : —</div>
   </div>
 </section>
 
-<!-- =========================
-     LABORATORIES
-========================= -->
-
-<section id="laboratoires">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="section-label">NOS DOMAINES</div>
-      <h2>Départements scientifiques</h2>
-      <p>Six domaines d'exploration pour organiser nos études et recherches.</p>
-    </div>
-
-    <div class="labs-grid">
-
-      <article class="lab-card">
-        <div class="lab-icon">🧪</div>
-        <h3>Sciences des matériaux</h3>
-        <p>Graphène, nanotubes de carbone, matériaux avancés et biomimétisme.</p>
-      </article>
-
-      <article class="lab-card">
-        <div class="lab-icon">⚡</div>
-        <h3>Énergie</h3>
-        <p>Production, conversion, stockage et technologies énergétiques.</p>
-      </article>
-
-      <article class="lab-card">
-        <div class="lab-icon">🤖</div>
-        <h3>Intelligence artificielle</h3>
-        <p>Apprentissage automatique, réseaux neuronaux et automatisation.</p>
-      </article>
-
-      <article class="lab-card">
-        <div class="lab-icon">⚙️</div>
-        <h3>Électronique et robotique</h3>
-        <p>Circuits, composants électroniques, capteurs et systèmes embarqués.</p>
-      </article>
-
-      <article class="lab-card">
-        <div class="lab-icon">🌌</div>
-        <h3>Physique et astronomie</h3>
-        <p>Physique théorique, astrophysique, cosmologie et gravitation.</p>
-      </article>
-
-      <article class="lab-card">
-        <div class="lab-icon">🧬</div>
-        <h3>Sciences du vivant</h3>
-        <p>Biotechnologies, biologie moléculaire, biomimétisme et bio-ingénierie.</p>
-      </article>
-
-    </div>
+<!-- SCIENCES -->
+<section id="sciences" class="page">
+  <div class="hero">
+    <span class="badge">EXPLORATION SCIENTIFIQUE</span>
+    <h1>🔬 Sciences & technologies</h1>
+    <p>Découvrir, comprendre et expérimenter les principes scientifiques.</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">⚛️</div><h3>Physique</h3><p>Mouvement, énergie, gravité, électricité et matière.</p><span class="badge">Espace d'exploration</span></div>
+    <div class="tool-card"><div class="tool-icon">🧪</div><h3>Chimie</h3><p>Atomes, molécules, réactions et matériaux.</p><span class="badge">Espace d'exploration</span></div>
+    <div class="tool-card"><div class="tool-icon">🌌</div><h3>Astronomie</h3><p>Planètes, étoiles, galaxies et cosmologie.</p><span class="badge">Espace d'exploration</span></div>
+    <div class="tool-card"><div class="tool-icon">🤖</div><h3>Robotique</h3><p>Électronique, capteurs, automatisation et programmation.</p><span class="badge">Espace d'exploration</span></div>
+    <div class="tool-card"><div class="tool-icon">🧬</div><h3>Biologie</h3><p>Le vivant, les cellules et les systèmes biologiques.</p><span class="badge">Espace d'exploration</span></div>
+    <div class="tool-card"><div class="tool-icon">🧱</div><h3>Science des matériaux</h3><p>Graphène, composites, alliages et matériaux avancés.</p><span class="badge">Espace d'exploration</span></div>
   </div>
 </section>
 
-<!-- =========================
-     PROJECTS
-========================= -->
+<!-- PROJETS -->
+<section id="projets" class="page">
+  <div class="hero">
+    <span class="badge">RECHERCHE & INNOVATION</span>
+    <h1>🚀 Nos projets</h1>
+    <p>Des concepts et pistes de recherche à examiner avec méthode et rigueur scientifique.</p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-icon">⚡</div>
+    <h3>PROJET TITAN 2GW</h3>
+    <p>Concept de stockage énergétique à grande échelle utilisant des batteries à flux redox au vanadium. Les hypothèses techniques, les coûts, les performances et la faisabilité doivent faire l'objet d'études détaillées.</p>
+    <span class="badge">Concept de recherche</span>
+  </div>
+  <div class="tool-card">
+    <div class="tool-icon">🧱</div>
+    <h3>PROJET NOVA</h3>
+    <p>Explorer les matériaux du futur : matériaux composites, structures bio-inspirées, graphène, nanotubes de carbone et autres matériaux avancés.</p>
+    <span class="badge">Piste de recherche</span>
+  </div>
+  <div class="notice" style="margin-top:15px">Ces projets sont présentés comme des concepts de recherche. Leur présentation ne signifie pas que leurs performances ou leur faisabilité industrielle ont été démontrées.</div>
+</section>
 
-<section id="projets">
-  <div class="container">
+<!-- ACADEMIE -->
+<section id="academie" class="page">
+  <div class="hero">
+    <span class="badge">APPRENDRE & PROGRESSER</span>
+    <h1>🎓 DeepRDMMakademy</h1>
+    <p>Un espace de formation pour rendre les sciences et les technologies accessibles.</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">🐍</div><h3>Apprendre Python</h3><p>Débuter en programmation, comprendre les bases et créer ses premiers projets.</p><span class="badge">Parcours en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">🔌</div><h3>Apprendre l'électronique</h3><p>Comprendre les composants, les circuits et les principes électriques.</p><span class="badge">Parcours en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">📐</div><h3>Mathématiques</h3><p>Développer les bases mathématiques utiles aux sciences.</p><span class="badge">Parcours en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">🔭</div><h3>Physique</h3><p>Comprendre les phénomènes naturels par l'observation et les équations.</p><span class="badge">Parcours en préparation</span></div>
+  </div>
+</section>
 
-    <div class="section-heading">
-      <div class="section-label">INNOVATION</div>
-      <h2>Projets et recherches</h2>
-      <p>Des concepts et axes de recherche développés dans notre démarche scientifique.</p>
-    </div>
+<!-- SERVICES -->
+<section id="services" class="page">
+  <div class="hero">
+    <span class="badge">SERVICES & CRÉATIONS</span>
+    <h1>💼 Nos services</h1>
+    <p>Des solutions numériques, éducatives et scientifiques destinées aux particuliers, étudiants et organisations.</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><div class="tool-icon">📚</div><h3>Livres et guides numériques</h3><p>Guides pédagogiques, fiches pratiques et supports d'apprentissage.</p><span class="badge">Offre en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">🎓</div><h3>Formations</h3><p>Parcours d'apprentissage en sciences et technologies.</p><span class="badge">Offre en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">🌐</div><h3>Création de sites web</h3><p>Conception de sites et pages de présentation.</p><span class="badge">Service à développer</span></div>
+    <div class="tool-card"><div class="tool-icon">📄</div><h3>Création de documents</h3><p>Mise en page de documents, rapports et présentations.</p><span class="badge">Service à développer</span></div>
+    <div class="tool-card"><div class="tool-icon">🔬</div><h3>Accompagnement de projets</h3><p>Structuration méthodologique et documentation de projets.</p><span class="badge">Offre en préparation</span></div>
+    <div class="tool-card"><div class="tool-icon">🤝</div><h3>Partenariats</h3><p>Collaborations avec écoles, associations et organisations.</p><span class="badge">Ouvert aux échanges</span></div>
+  </div>
+  <div class="notice" style="margin-top:15px">Les services et offres commerciales seront activés progressivement. Aucun paiement n'est actuellement collecté sur cette page.</div>
+</section>
 
-    <div class="
+<!-- COMMUNAUTE -->
+<section id="communaute" class="page">
+  <div class="hero">
+    <span class="badge">ENSEMBLE, ALLONS PLUS LOIN</span>
+    <h1>👥 Communauté scientifique</h1>
+    <p>Un espace destiné aux passionnés de sciences, étudiants, créateurs et personnes qui souhaitent partager leurs connaissances.</p>
+  </div>
+  <div class="card">
+    <h2>Rejoindre la communauté</h2>
+    <p class="muted">Les inscriptions et les profils personnels seront disponibles après la mise en place du système de comptes.</p>
+    <button class="btn primary" onclick="memberInfo()">Devenir membre</button>
+  </div>
+  <div class="card">
+    <h3>Nos principes</h3>
+    <p>Respect, curiosité, partage des connaissances et rigueur scientifique.</p>
+    <p>Nous encourageons les désaccords argumentés, la vérification des sources et la distinction entre faits et hypothèses.</p>
+  </div>
+</section>
+
+</main>
+
+<aside class="rightbar">
+  <div class="card">
+    <div class="section-title">À découvrir</div>
+    <h3>🔬 Laboratoire virtuel</h3>
+    <p>Explore les calculateurs et les outils scientifiques de l'Atelier numérique.</p>
+    <button class="btn primary" onclick="showPage('atelier')">Découvrir</button>
+  </div>
+  <div class="card">
+    <div class="section-title">Nos domaines</div>
+    <p>⚛️ Physique</p>
+    <p>🧪 Chimie</p>
+    <p>🌌 Astronomie</p>
+    <p>🤖 Technologie</p>
+    <p>🧱 Matériaux avancés</p>
+  </div>
+  <div class="card">
+    <div class="section-title">Notre principe</div>
+    <p>Une idée intéressante mérite d'être étudiée. Une hypothèse doit être testée. Un résultat doit être vérifié.</p>
+  </div>
+</aside>
+
+</div>
+
+<nav class="mobile-nav">
+  <button onclick="showPage('accueil')"><span>🏠</span>Accueil</button>
+  <button onclick="showPage('atelier')"><span>🛠️</span>Atelier</button>
+  <button onclick="showPage('sciences')"><span>🔬</span>Sciences</button>
+  <button onclick="showPage('projets')"><span>🚀</span>Projets</button>
+  <button onclick="showPage('academie')"><span>🎓</span>Académie</button>
+</nav>
+
+<footer>
+  <strong>DeepRDMMakademy</strong><br>
+  Ara-tsiansa sy teknolojia<br>
+  Explorer l'inconnu. Construire demain.<br><br>
+  © 2026 DeepRDMMakademy — Initiative indépendante.
+</footer>
+
+<script>
+function showPage(id,element){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(id);
+  if(page) page.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(element) element.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openTool(id){
+  document.querySelectorAll('.workspace').forEach(w=>w.classList.add('hidden'));
+  const box=document.getElementById(id);
+  if(box){
+    box.classList.remove('hidden');
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+function memberInfo(){
+  alert("L'espace membre est en préparation. Les comptes sécurisés seront activés après la mise en place du serveur.");
+}
+
+function makePDF(){
+  const title=document.getElementById('pdfTitle').value.trim()||"Mon document";
+  const content=document.getElementById('pdfContent').value;
+  if(!content.trim()){
+    alert("Écris d'abord le contenu de ton document.");
+    return;
+  }
+  const win=window.open("","_blank");
+  if(!win){
+    alert("Autorise les fenêtres pop-up pour utiliser cette fonction.");
+    return;
+  }
+  const safeTitle=escapeHTML(title);
+  const safeContent=escapeHTML(content).replace(/\n/g,"<br>");
+  win.document.write(`
+    <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+    <title>${safeTitle}</title>
+    <style>
+    body{font-family:Arial,sans-serif;margin:45px;color:#222;line-height:1.7}
+    h1{border-bottom:2px solid #0a2463;padding-bottom:12px;color:#0a2463}
+    @media print{body{margin:20mm}}
+    </style></head><body>
+    <h1>${safeTitle}</h1><div>${safeContent}</div>
+    <script>window.onload=()=>window.print();<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function downloadFile(name,content,type){
+  const blob=new Blob([content],{type:type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadNotes(){
+  const text=document.getElementById('noteText').value;
+  if(!text.trim()){alert("Écris quelque chose avant de télécharger.");return;}
+  let name=document.getElementById('noteName').value.trim()||"mes-idees";
+  if(!name.toLowerCase().endsWith(".txt"))name+=".txt";
+  downloadFile(name,text,"text/plain;charset=utf-8");
+}
+
+function previewWebsite(){
+  const code=document.getElementById('codeEditor').value;
+  document.getElementById('sitePreview').srcdoc=code;
+}
+
+function downloadWebsite(){
+  const code=document.getElementById('codeEditor').value;
+  downloadFile("mon-site.html",code,"text/html;charset=utf-8");
+}
+
+function drawPoster(){
+  const canvas=document.getElementById('posterCanvas');
+  const ctx=canvas.getContext('2d');
+  const color=document.getElementById('posterColor').value;
+  const title=document.getElementById('posterTitle').value||"MON AFFICHE";
+  const subtitle=document.getElementById('posterSubtitle').value||"";
+  ctx.fillStyle=color;
+  ctx.fillRect(0,0,900,600);
+  ctx.strokeStyle="rgba(255,255,255,.25)";
+  ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(760,100,120,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(760,100,85,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 48px Arial";
+  wrapText(ctx,title,65,220,740,58);
+  ctx.font="26px Arial";
+  wrapText(ctx,subtitle,65,380,740,40);
+  ctx.font="bold 20px Arial";
+  ctx.fillStyle="#75e6ff";
+  ctx.fillText("DEEPRDMakademy",65,530);
+}
+
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=text.split(" ");
+  let line="";
+  for(let n=0;n<words.length;n++){
+    const test=line+words[n]+" ";
+    if(ctx.measureText(test).width>maxWidth&&n>0){
+      ctx.fillText(line,x,y);
+      line=words[n]+" ";
+      y+=lineHeight;
+    }else line=test;
+  }
+  ctx.fillText(line,x,y);
+}
+
+function downloadPoster(){
+  const canvas=document.getElementById('posterCanvas');
+  const link=document.createElement('a');
+  link.download="mon-affiche.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+}
+
+function calculate(){
+  const expression=document.getElementById('calcInput').value.trim();
+  const output=document.getElementById('calcResult');
+  if(!expression){output.textContent="Entre une expression.";return;}
+  if(!/^[0-9+\-*/().%\s]+$/.test(expression)){
+    output.textContent="Expression non autorisée. Utilise seulement les nombres et les opérateurs.";
+    return;
+  }
+  try{
+    const result=Function('"use strict";return ('+expression+')')();
+    output.textContent=Number.isFinite(result)?"Résultat : "+result:"Résultat non défini.";
+  }catch(e){
+    output.textContent="Expression incorrecte.";
+  }
+}
+
+function calculateOhm(){
+  const u=parseFloat(document.getElementById('ohmU').value);
+  const r=parseFloat(document.getElementById('ohmR').value);
+  const out=document.getElementById('ohmResult');
+  if(!Number.isFinite(u)||!Number.isFinite(r)||r<=0){
+    out.textContent="Entre une tension valide et une résistance supérieure à zéro.";
+    return;
+  }
+  out.textContent="Courant : "+(u/r).toFixed(4)+" ampère (A)";
+}
+
+function calculateEnergy(){
+  const p=parseFloat(document.getElementById('energyPower').value);
+  const h=parseFloat(document.getElementById('energyHours').value);
+  const out=document.getElementById('energyResult');
+  if(!Number.isFinite(p)||!Number.isFinite(h)||p<0||h<0){
+    out.textContent="Entre une puissance et une durée valides.";
+    return;
+  }
+  out.textContent="Énergie : "+((p*h)/1000).toFixed(4)+" kWh";
+}
+
+function convertUnit(){
+  const v=parseFloat(document.getElementById('convertValue').value);
+  const type=document.getElementById('convertType').value;
+  const out=document.getElementById('convertResult');
+  if(!Number.isFinite(v)){out.textContent="Entre une valeur valide.";return;}
+  let result,unit;
+  switch(type){
+    case "km":result=v*1000;unit="m";break;
+    case "m":result=v/1000;unit="km";break;
+    case "kg":result=v*1000;unit="g";break;
+    case "g":result=v/1000;unit="kg";break;
+    case "c":result=(v*9/5)+32;unit="°F";break;
+    case "f":result=(v-32)*5/9;unit="°C";break;
+  }
+  out.textContent="Résultat : "+result.toFixed(4)+" "+unit;
+}
+
+document.getElementById('globalSearch').addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();
+  if(!q)return;
+  const pages=[...document.querySelectorAll('.page')];
+  let found=null;
+  for(const page of pages){
+    if(page.innerText.toLowerCase().includes(q)){
+      found=page.id;
+      break;
+    }
+  }
+  if(found)showPage(found);
+});
+
+drawPoster();
+previewWebsite();
+</script>
+
+</body>
+</html>
+
+Ce que cette version permet déjà de faire
+
+Outil| Fonction
+Créateur de PDF| Rédiger et imprimer en PDF
+Bloc-notes| Télécharger un fichier texte
+Créateur de sites| Écrire, visualiser et télécharger du HTML
+Créateur d'affiches| Créer et télécharger une image PNG
+Calculatrice| Effectuer des opérations
+Loi d'Ohm| Calculer le courant électrique
+Calculateur d'énergie| Calculer des kWh
+Convertisseur| Convertir plusieurs unités
+
+Notre prochaine étape stratégique
+
+Je recommande de développer l'Atelier numérique en véritable produit : sauvegarde des créations, modèles prêts à l'emploi, bibliothèque personnelle, comptes utilisateurs et, plus tard, abonnements Premium.
+
+Notre objectif ne sera pas simplement d'avoir beaucoup de boutons sur le site. Chaque outil devra réellement fonctionner, résoudre un problème et éventuellement devenir un service commercialisable.
