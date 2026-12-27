@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DeepRDMMakademy — Ara-tsiansa sy teknolojia</title>
+  <title>DeepRDMMakademy — Laboratoire</title>
   <style>
     :root {
-      --bg-dark: #050d24;
-      --bg-panel: #09183d;
+      --bg: #040917;
       --navy: #0A2463;
+      --panel: rgba(9, 24, 61, 0.92);
       --cyan: #00BFFF;
+      --cyan-soft: rgba(0, 191, 255, 0.16);
+      --border: rgba(0, 191, 255, 0.32);
       --text: #f4f8ff;
-      --muted: #b6c7e6;
-      --border: rgba(0, 191, 255, 0.28);
+      --muted: #b3c6e8;
     }
 
     *, *::before, *::after {
@@ -29,10 +30,18 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--navy) 0%, var(--bg-dark) 40%, #040918 100%);
       color: var(--text);
-      line-height: 1.55;
       min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(0, 191, 255, 0.16), transparent 45%),
+        linear-gradient(rgba(0, 191, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 191, 255, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 86px;
     }
 
     a {
@@ -40,387 +49,663 @@
       text-decoration: none;
     }
 
-    .app-shell {
+    .hud-shell {
       width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      min-height: 100dvh;
-      overflow-x: clip;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(10, 36, 99, 0.72), rgba(4, 9, 23, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 0 38px rgba(0, 191, 255, 0.12);
+      position: relative;
+      overflow: hidden;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(10, 36, 99, 0.96);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .top-bar {
+    .status-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      min-width: 0;
-    }
-
-    .brand {
-      min-width: 0;
-    }
-
-    .brand-title {
-      display: block;
-      font-weight: 800;
-      font-size: 1.05rem;
-      overflow-wrap: anywhere;
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--cyan);
-    }
-
-    .header-tag {
-      flex-shrink: 0;
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(0, 191, 255, 0.14);
-      color: #dff7ff;
-    }
-
-    .tab-bar {
-      display: flex;
-      gap: 4px;
-      padding: 0 10px 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .tab-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-link {
-      flex: 0 0 auto;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: rgba(5, 13, 36, 0.45);
-      white-space: nowrap;
-    }
-
-    .tab-link.active,
-    .tab-link:hover {
-      color: #031126;
-      background: var(--cyan);
-    }
-
-    main {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .card {
-      width: 100%;
-      min-width: 0;
-      background: rgba(9, 24, 61, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      overflow-wrap: anywhere;
-    }
-
-    .hero-label {
       font-size: 0.74rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--cyan);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: 1.4rem;
-      line-height: 1.22;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-
-    h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .chip-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .chip-btn {
-      width: 100%;
-      padding: 10px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 191, 255, 0.35);
-      background: rgba(10, 36, 99, 0.75);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .chip-btn.active {
-      background: var(--cyan);
-      color: #031126;
-      font-weight: 700;
-    }
-
-    .quick-note {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--text);
-      background: rgba(5, 13, 36, 0.75);
-      border-left: 3px solid var(--cyan);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-
-    .poles-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .pole-item {
-      background: rgba(5, 13, 36, 0.65);
-      border: 1px solid rgba(0, 191, 255, 0.22);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .pole-item.active {
-      border-color: var(--cyan);
-      background: rgba(10, 36, 99, 0.85);
-    }
-
-    .tile-tag {
-      font-size: 0.72rem;
-      color: var(--cyan);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .tile-link {
-      margin-top: 4px;
-      font-size: 0.86rem;
-      color: var(--cyan);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
-    .feed-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
     }
 
-    .badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.74rem;
-      background: rgba(0, 191, 255, 0.18);
-      border: 1px solid var(--cyan);
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .core-ring {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 26px rgba(0, 191, 255, 0.28), inset 0 0 22px rgba(0, 191, 255, 0.22);
+    }
+
+    .core-ring::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 191, 255, 0.7);
+      animation: spin 18s linear infinite;
+    }
+
+    .core-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       color: #ffffff;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border: 1px solid transparent;
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .btn-primary {
-      background: var(--cyan);
-      color: #031126;
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .btn-secondary {
-      border-color: var(--border);
-      background: rgba(10, 36, 99, 0.75);
-      color: var(--text);
+    h1 {
+      font-size: clamp(1.55rem, 6vw, 2.15rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
     }
 
-    footer {
-      padding: 18px 14px 28px;
-      border-top: 1px solid var(--border);
+    .subtitle {
+      color: var(--cyan);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.9rem;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hud-btn {
+      width: 100%;
+      min-height: 62px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(9, 24, 61, 0.88);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .hud-btn span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .hud-btn:hover,
+    .hud-btn:active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn.primary {
+      background: rgba(0, 191, 255, 0.18);
+      border-color: var(--cyan);
+    }
+
+    .hud-btn.following {
+      background: var(--cyan);
+      color: #031126;
+      border-color: var(--cyan);
+    }
+
+    .hud-btn.following span {
+      color: #062145;
+    }
+
+    .follow-feedback {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    /* Modales / tiroirs internes */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 14px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--cyan);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 0 32px rgba(0, 191, 255, 0.24);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.1rem;
+      color: var(--cyan);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(4, 9, 23, 0.7);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-item {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(4, 9, 23, 0.65);
+    }
+
+    .menu-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .menu-item small {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Simulation loi d'Ohm */
+    .sim-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sim-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .sim-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .readout-card {
+      background: rgba(4, 9, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
     }
 
+    .readout-card .val {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    .sim-limit {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-left: 3px solid var(--cyan);
+      padding-left: 10px;
+    }
+
+    /* Bulle IA flottante glissable */
+    .ai-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: radial-gradient(circle at 30% 30%, #00BFFF, #0A2463 72%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 22px rgba(0, 191, 255, 0.45);
+      z-index: 80;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-fab:active {
+      cursor: grabbing;
+    }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .msg.bot {
+      background: rgba(10, 36, 99, 0.85);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: rgba(0, 191, 255, 0.2);
+      border: 1px solid var(--cyan);
+      align-self: flex-end;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(4, 9, 23, 0.85);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .chat-form button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cyan);
+      color: #031126;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     @media (min-width: 640px) {
-      .poles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .overlay {
+        align-items: center;
       }
-      .chip-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .btn {
-        width: auto;
+      .hud-shell {
+        padding: 30px 26px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header>
-      <div class="top-bar">
-        <div class="brand">
-          <span class="brand-title">DeepRDMMakademy</span>
-          <span class="brand-sub">Ara-tsiansa sy teknolojia.</span>
-        </div>
-        <span class="header-tag">V1 Android</span>
+  <main class="hud-shell">
+    <div class="status-line">
+      <span><i class="dot"></i>Système V1 local</span>
+      <span>Fiche #001 prête</span>
+    </div>
+
+    <div class="core-ring" aria-hidden="true">
+      <span class="core-text">DRDM</span>
+    </div>
+
+    <section class="hero">
+      <h1>DeepRDMMakademy</h1>
+      <p class="subtitle">Ara-tsiansa sy teknolojia.</p>
+      <p class="tagline">Explorer l'inconnu. Construire demain.</p>
+    </section>
+
+    <section class="actions-grid" aria-label="Commandes principales">
+      <button type="button" class="hud-btn primary" data-open="modal-etudes">
+        Études
+        <span>Bibliothèque &amp; Académie</span>
+      </button>
+
+      <button type="button" class="hud-btn" data-open="modal-services">
+        Services
+        <span>Atelier &amp; Boutique</span>
+      </button>
+
+      <button type="button" class="hud-btn" data-open="modal-simulation">
+        Simulation
+        <span>Labo interactif</span>
+      </button>
+
+      <button type="button" class="hud-btn" id="follow-btn" aria-pressed="false">
+        Suivre
+        <span>Statut local</span>
+      </button>
+    </section>
+
+    <p class="follow-feedback" id="follow-feedback"></p>
+  </main>
+
+  <!-- Panneau : Études -->
+  <div class="overlay" id="modal-etudes" role="dialog" aria-modal="true" aria-labelledby="title-etudes">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="title-etudes">Pôle Études</h2>
+        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
       </div>
-      <nav class="tab-bar" aria-label="Navigation principale">
-        <a class="tab-link active" href="index.html">Accueil</a>
-        <a class="tab-link" href="bibliotheque.html">Bibliothèque</a>
-        <a class="tab-link" href="#poles">Pôles</a>
-        <a class="tab-link" href="#transparence">État V1</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="card">
-        <p class="hero-label">Explorer l'inconnu. Construire demain.</p>
-        <h1>Écosystème scientifique et technologique indépendant</h1>
-        <p class="muted">
-          Conçu pour démarrer à Madagascar et évoluer à l'international : fiches sourcées, outils légers
-          et modules séparés sans faux comptes ni fausses statistiques.
-        </p>
-      </section>
-
-      <section class="card" aria-label="Raccourcis de l'Atelier">
-        <h2>Accès rapide — Atelier &amp; Rigueur</h2>
-        <div class="chip-grid" id="quick-strip">
-          <button type="button" class="chip-btn active" data-info="Bibliothèque V1 : fiche #001 sur la loi d'Ohm disponible avec formules, limites et références.">Fiche #001</button>
-          <button type="button" class="chip-btn" data-info="Atelier numérique : modèles de documents (CV, rapports, factures) et convertisseurs prévus en HTML/JS.">Outils PDF</button>
-          <button type="button" class="chip-btn" data-info="Laboratoire virtuel : simulations pédagogiques avec affichage explicite des limites du modèle.">Simulations</button>
-          <button type="button" class="chip-btn" data-info="Boutique V1 : préparation des kits numériques et du tunnel de commande adapté au terrain.">Boutique</button>
+      <div class="menu-list">
+        <a class="menu-item" href="bibliotheque.html">
+          <strong>Bibliothèque scientifique</strong>
+          <small>Ouvrir la fiche #001 sur la loi d'Ohm et le filtre par badge.</small>
+        </a>
+        <div class="menu-item">
+          <strong>Académie (en préparation)</strong>
+          <small>Parcours structurés, exercices et suivi de progression lors de la connexion backend.</small>
         </div>
-        <p class="quick-note" id="quick-note">
-          Bibliothèque V1 : fiche #001 sur la loi d'Ohm disponible avec formules, limites et références.
-        </p>
-      </section>
-
-      <section class="card" id="poles" aria-label="Pôles de l'écosystème">
-        <h2>Pôles de l'écosystème</h2>
-        <div class="poles-grid">
-          <article class="pole-item active">
-            <span class="tile-tag">Actif</span>
-            <h3>Bibliothèque</h3>
-            <p class="muted">Fiches sourcées et badges de rigueur.</p>
-            <a class="tile-link" href="bibliotheque.html">Ouvrir la fiche #001</a>
-          </article>
-          <article class="pole-item">
-            <span class="tile-tag">Phase 2</span>
-            <h3>Atelier numérique</h3>
-            <p class="muted">CV, rapports et convertisseurs légers.</p>
-          </article>
-          <article class="pole-item">
-            <span class="tile-tag">Phase 2</span>
-            <h3>Laboratoire</h3>
-            <p class="muted">Calculs et modèles avec limites affichées.</p>
-          </article>
-          <article class="pole-item">
-            <span class="tile-tag">Phase 3</span>
-            <h3>Boutique</h3>
-            <p class="muted">Guides et kits PDF après validation.</p>
-          </article>
+        <div class="menu-item">
+          <strong>Rigueur épistémologique</strong>
+          <small>Fait établi • Hypothèse • Concept • Expérience réalisée • Résultat vérifié.</small>
         </div>
-      </section>
-
-      <section class="card">
-        <div class="feed-meta">
-          <span>Édition DeepRDMMakademy • Fiche #001</span>
-          <span class="badge">Fait établi</span>
-        </div>
-        <h3>La loi d'Ohm et le comportement électrique de base</h3>
-        <p class="muted">
-          Relation linéaire U = R × I pour un conducteur ohmique à température constante, avec limites
-          thermiques, non linéaires et fréquentielles.
-        </p>
-        <a class="btn btn-primary" href="bibliotheque.html">Lire la fiche complète</a>
-      </section>
-
-      <section class="card" id="transparence">
-        <div class="feed-meta">
-          <span>Architecture &amp; Transparence</span>
-          <span class="badge">Concept</span>
-        </div>
-        <h3>Pourquoi il n'y a ni avatars ni profils sur cet écran</h3>
-        <p class="muted">
-          Sans backend sécurisé ni membres actifs, aucun faux compte ou faux compteur n'est affiché.
-        </p>
-        <a class="btn btn-secondary" href="bibliotheque.html">Voir les badges de rigueur</a>
-      </section>
-    </main>
-
-    <footer>
-      <span>© 2026 DeepRDMMakademy — Ara-tsiansa sy teknolojia.</span>
-      <span>Explorer l'inconnu. Construire demain.</span>
-    </footer>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const chips = document.querySelectorAll("#quick-strip .chip-btn");
-    const note = document.getElementById("quick-note");
+  <!-- Panneau : Services -->
+  <div class="overlay" id="modal-services" role="dialog" aria-modal="true" aria-labelledby="title-services">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="title-services">Pôle Services</h2>
+        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <strong>Atelier numérique (Phase 2)</strong>
+          <small>Créateurs de CV, rapports, factures et convertisseurs scientifiques légers.</small>
+        </div>
+        <div class="menu-item">
+          <strong>Boutique numérique (Phase 3)</strong>
+          <small>Guides PDF et kits pédagogiques livrés uniquement après confirmation de paiement.</small>
+        </div>
+        <div class="menu-item">
+          <strong>Prestations techniques</strong>
+          <small>Accompagnement web et documents professionnels (ouvertures progressives).</small>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        note.textContent = chip.dataset.info;
+  <!-- Panneau : Simulation -->
+  <div class="overlay" id="modal-simulation" role="dialog" aria-modal="true" aria-labelledby="title-sim">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="title-sim">Simulation — Loi d'Ohm</h2>
+        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <div class="sim-box">
+        <div class="sim-row">
+          <label for="voltage"><span>Tension (U)</span><strong id="voltage-val">12 V</strong></label>
+          <input type="range" id="voltage" min="1" max="24" value="12" step="1" />
+        </div>
+        <div class="sim-row">
+          <label for="resistance"><span>Résistance (R)</span><strong id="resistance-val">100 Ω</strong></label>
+          <input type="range" id="resistance" min="10" max="1000" value="100" step="10" />
+        </div>
+        <div class="sim-readout">
+          <div class="readout-card">
+            <span style="font-size:0.78rem; color:var(--muted);">Courant (I = U / R)</span>
+            <span class="val" id="current-val">0,12 A</span>
+          </div>
+          <div class="readout-card">
+            <span style="font-size:0.78rem; color:var(--muted);">Puissance (P = U × I)</span>
+            <span class="val" id="power-val">1,44 W</span>
+          </div>
+        </div>
+        <p class="sim-limit">
+          <strong>Limite du modèle :</strong> valable pour un conducteur ohmique à température constante
+          (n'inclut pas l'échauffement réel ni les composants non linéaires comme les LED ou diodes).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panneau : Assistant IA local -->
+  <div class="overlay" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="title-ai">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="title-ai">Assistant IA (mode local)</h2>
+        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <div class="chat-log" id="chat-log">
+        <div class="msg bot">
+          Mode aperçu local actif (non connecté à un serveur externe). Demande-moi où trouver
+          <strong>études</strong>, <strong>services</strong>, <strong>simulation</strong> ou <strong>ohm</strong>.
+        </div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Écris une question..." autocomplete="off" />
+        <button type="submit">OK</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bouton flottant IA glissable -->
+  <button type="button" class="ai-fab" id="ai-fab" aria-label="Ouvrir l'assistant IA">IA</button>
+
+  <script>
+    // Ouverture / fermeture des panneaux
+    const openButtons = document.querySelectorAll("[data-open]");
+    const overlays = document.querySelectorAll(".overlay");
+
+    function closeAllModals() {
+      overlays.forEach((o) => o.classList.remove("open"));
+    }
+
+    openButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAllModals();
+        const target = document.getElementById(btn.dataset.open);
+        if (target) target.classList.add("open");
       });
     });
-  </script>
-</body>
-</html>
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", closeAllModals);
+    });
+
+    overlays.forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeAllModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    // Bouton Suivre (état local uniquement)
+    const followBtn = document.getElementById("follow-btn");
+    const followFeedback = document.getElementById("follow-feedback");
+    const storageKey = "deeprdm_follow_local";
+
+    function renderFollowState(isFollowing) {
+      followBtn.classList.toggle("following", isFollowing);
+      followBtn.setAttribute("aria-pressed", String(isFollowing));
+      followBtn.innerHTML = isFollowing
+        ? "Suivi actif<span>Mémorisé ici</span>"
+        : "Suivre<span>Statut local</span>";
+      followFeedback.textContent = isFollowing
+        ? "Suivi enregistré sur cet appareil. Les alertes push automatiques arriveront avec le backend."
+        : "";
+    }
+
+    renderFollowState(localStorage.getItem(storageKey) === "1");
+
+    followBtn.addEventListener("click", () => {
+      const next = !(localStorage.getItem(storageKey) === "1");
+      localStorage.setItem(storageKey, next ? "1" : "0");
+      renderFollowState(next);
+    });
+
+    // Simulation interactive loi d'Ohm
+    const voltageEl = document.getElementById("voltage");
+    const resistanceEl = document.getElementById("resistance");
+    const voltageVal = document.getElementById("voltage-val");
+    const resistanceVal = document.getElementById("resistance-val");
+    const currentVal = document.getElementById("current-val");
+    const powerVal = document.getElementById("power-val");
+
+    function updateOhmSim() {
+      const u = Number(voltageEl.value);
+      const r = Number(resistanceEl.value);
+      const i = u / r;
+      const p = u * i;
+      voltageVal.textContent = u + " V";
+      resistanceVal.textContent = r + " Ω";
+      currentVal.textContent = i.toFixed(2).replace(".", ",") + " A";
+      powerVal.textContent = p.toFixed(2).replace(".", ",") + " W";
+    }
+
+    voltageEl.addEventListener("input", updateOhmSim);
+    resistanceEl.addEventListener("input", updateOhmSim);
+    updateOhmSim();
+
+    // Bulle IA glissable (tactile + souris)
+    const fab = document.getElementById("ai-fab");
+    let dragging = false;
+    let moved = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    fab.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      const rect = fab.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      fab.setPointerCapture(e.pointerId);
+    });
+
+    fab.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      moved = true;
+      const maxX = window.innerWidth - fab.offsetWidth - 8;
+      const maxY = window.innerHeight - fab.offsetHeight - 8;
+      const x = Math.min(Math.max(8, e.clientX - offsetX), maxX);
+      const y = Math.min(Math.max(8, e.clientY - offsetY), maxY);
+      fab.style.left = x + "px";
+      fab.style.top = y + "px";
+      fab.style.right = "auto";
+      fab.style.bottom = "auto";
+    });
+
+    fab.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) {
+        closeAllModals();
+        document.getElementById("modal-ai").classList.add("open");
+      }
+    });
+
+    // Assistant IA local (réponses guidées)
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const chatLog = document.getElementById("chat-log");
+
+    function addMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      chatInput.value = "";
+
+      const lower = q.toLowerCase();
+      let reply = "En mode local, je peux t'orienter vers Études (Bibliothèque), Services, Simulation (loi d'Ohm) ou Suivre.";
+      if (lower.includes("etude") || lower.inc
