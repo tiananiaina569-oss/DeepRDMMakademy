@@ -8,7 +8,7 @@
     :root {
       --bg: #030712;
       --navy: #0A2463;
-      --panel: rgba(7, 19, 50, 0.94);
+      --panel: rgba(7, 19, 50, 0.96);
       --cyan: #00BFFF;
       --cyan-soft: rgba(0, 191, 255, 0.16);
       --border: rgba(0, 191, 255, 0.38);
@@ -44,71 +44,12 @@
       padding: 16px 14px 92px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Sas d'entrée HUD (discret, non bloquant) */
-    .boot-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: radial-gradient(circle at 50% 45%, rgba(10, 36, 99, 0.96), #02050d 85%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px;
-      text-align: center;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    .boot-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .boot-code {
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .boot-title {
-      font-size: clamp(1.35rem, 5.5vw, 1.9rem);
-      font-weight: 800;
-      letter-spacing: 0.05em;
-    }
-
-    .boot-bar {
-      width: min(280px, 82vw);
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(0, 191, 255, 0.18);
-      overflow: hidden;
-    }
-
-    .boot-bar > i {
-      display: block;
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--navy), var(--cyan));
-      animation: bootFill 1.2s ease-out forwards;
-    }
-
-    @keyframes bootFill {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
-    }
+    a { color: inherit; text-decoration: none; }
 
     .hud-shell {
       width: 100%;
       max-width: 560px;
-      background: linear-gradient(180deg, rgba(10, 36, 99, 0.78), rgba(4, 9, 23, 0.95));
+      background: linear-gradient(180deg, rgba(10, 36, 99, 0.8), rgba(4, 9, 23, 0.96));
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 22px 18px 20px;
@@ -117,7 +58,6 @@
       overflow: hidden;
     }
 
-    /* Ligne de balayage HUD subtile */
     .hud-shell::after {
       content: "";
       position: absolute;
@@ -220,37 +160,13 @@
       color: #ffffff;
     }
 
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(1.55rem, 6vw, 2.15rem);
-      letter-spacing: 0.03em;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--cyan);
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-    }
-
-    .tagline {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    .hero { text-align: center; margin-bottom: 22px; }
+    h1 { font-size: clamp(1.55rem, 6vw, 2.15rem); letter-spacing: 0.03em; margin-bottom: 6px; }
+    .subtitle { color: var(--cyan); font-size: 0.92rem; margin-bottom: 6px; }
+    .tagline { color: var(--muted); font-size: 0.88rem; }
 
     .actions-grid {
       display: grid;
@@ -264,7 +180,7 @@
       padding: 12px 10px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(9, 24, 61, 0.88);
+      background: rgba(9, 24, 61, 0.9);
       color: var(--text);
       font-size: 0.96rem;
       font-weight: 700;
@@ -274,36 +190,12 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      transition: background 0.18s, border-color 0.18s, transform 0.12s;
     }
 
-    .hud-btn span {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .hud-btn:hover,
-    .hud-btn:active {
-      border-color: var(--cyan);
-      background: var(--cyan-soft);
-      transform: translateY(-1px);
-    }
-
-    .hud-btn.primary {
-      background: rgba(0, 191, 255, 0.18);
-      border-color: var(--cyan);
-    }
-
-    .hud-btn.following {
-      background: var(--cyan);
-      color: #031126;
-      border-color: var(--cyan);
-    }
-
-    .hud-btn.following span {
-      color: #062145;
-    }
+    .hud-btn span { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .hud-btn.primary { background: rgba(0, 191, 255, 0.18); border-color: var(--cyan); }
+    .hud-btn.following { background: var(--cyan); color: #031126; border-color: var(--cyan); }
+    .hud-btn.following span { color: #062145; }
 
     .follow-feedback {
       margin-top: 12px;
@@ -329,7 +221,7 @@
       padding: 12px 16px;
       border-radius: 12px;
       border: 1px solid var(--cyan);
-      background: linear-gradient(90deg, rgba(10, 36, 99, 0.92), rgba(0, 191, 255, 0.24));
+      background: linear-gradient(90deg, rgba(10, 36, 99, 0.95), rgba(0, 191, 255, 0.26));
       color: #ffffff;
       font-size: 0.94rem;
       font-weight: 800;
@@ -337,13 +229,8 @@
       cursor: pointer;
     }
 
-    .footer-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
+    .footer-meta { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.03em; }
 
-    /* Modales */
     .overlay {
       position: fixed;
       inset: 0;
@@ -355,9 +242,7 @@
       padding: 14px;
     }
 
-    .overlay.open {
-      display: flex;
-    }
+    .overlay.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -381,10 +266,7 @@
       padding-bottom: 10px;
     }
 
-    .modal-head h2 {
-      font-size: 1.08rem;
-      color: var(--cyan);
-    }
+    .modal-head h2 { font-size: 1.08rem; color: var(--cyan); }
 
     .close-btn {
       width: 34px;
@@ -397,12 +279,7 @@
       cursor: pointer;
     }
 
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
     .menu-item {
       display: block;
       padding: 12px 14px;
@@ -410,42 +287,13 @@
       border: 1px solid var(--border);
       background: rgba(4, 9, 23, 0.65);
     }
+    .menu-item strong { display: block; margin-bottom: 2px; color: #ffffff; }
+    .menu-item small { color: var(--muted); font-size: 0.84rem; }
 
-    .menu-item strong {
-      display: block;
-      margin-bottom: 2px;
-      color: #ffffff;
-    }
-
-    .menu-item small {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .sim-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .sim-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-    }
-
-    .sim-row input[type="range"] {
-      width: 100%;
-      accent-color: var(--cyan);
-    }
-
-    .sim-readout {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
+    .sim-box { display: flex; flex-direction: column; gap: 12px; }
+    .sim-row label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; }
+    .sim-row input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .sim-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .readout-card {
       background: rgba(4, 9, 23, 0.75);
       border: 1px solid var(--border);
@@ -453,36 +301,12 @@
       padding: 12px;
       text-align: center;
     }
+    .readout-card .val { display: block; font-size: 1.25rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+    .sim-limit { font-size: 0.8rem; color: var(--muted); border-left: 3px solid var(--cyan); padding-left: 10px; }
 
-    .readout-card .val {
-      display: block;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--cyan);
-      margin-top: 2px;
-    }
-
-    .sim-limit {
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-left: 3px solid var(--cyan);
-      padding-left: 10px;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .form-field label {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .form-field input,
-    .form-field select {
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-field label { font-size: 0.84rem; color: var(--muted); }
+    .form-field input, .form-field select {
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -534,39 +358,12 @@
       justify-content: center;
     }
 
-    .chat-log {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 240px;
-      overflow-y: auto;
-      margin-bottom: 12px;
-    }
+    .chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-bottom: 12px; }
+    .msg { padding: 9px 12px; border-radius: 12px; font-size: 0.88rem; line-height: 1.45; }
+    .msg.bot { background: rgba(10, 36, 99, 0.85); border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: rgba(0, 191, 255, 0.2); border: 1px solid var(--cyan); align-self: flex-end; }
 
-    .msg {
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .msg.bot {
-      background: rgba(10, 36, 99, 0.85);
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-
-    .msg.user {
-      background: rgba(0, 191, 255, 0.2);
-      border: 1px solid var(--cyan);
-      align-self: flex-end;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-
+    .chat-form { display: flex; gap: 8px; }
     .chat-form input {
       flex: 1;
       min-width: 0;
@@ -577,7 +374,6 @@
       color: var(--text);
       font-size: 0.9rem;
     }
-
     .chat-form button {
       padding: 10px 14px;
       border-radius: 10px;
@@ -589,23 +385,12 @@
     }
 
     @media (min-width: 640px) {
-      .overlay {
-        align-items: center;
-      }
-      .hud-shell {
-        padding: 28px 26px 24px;
-      }
+      .overlay { align-items: center; }
+      .hud-shell { padding: 28px 26px 24px; }
     }
   </style>
 </head>
 <body>
-  <!-- Sas d'entrée laboratoire -->
-  <div class="boot-gate" id="boot-gate" aria-hidden="true">
-    <span class="boot-code">Initialisation du sas</span>
-    <div class="boot-title">DeepRDMMakademy</div>
-    <div class="boot-bar"><i></i></div>
-  </div>
-
   <main class="hud-shell">
     <span class="corner tl" aria-hidden="true"></span>
     <span class="corner tr" aria-hidden="true"></span>
@@ -664,7 +449,6 @@
     </footer>
   </main>
 
-  <!-- Études -->
   <div class="overlay" id="modal-etudes" role="dialog" aria-modal="true" aria-labelledby="title-etudes">
     <div class="modal">
       <div class="modal-head">
@@ -688,7 +472,6 @@
     </div>
   </div>
 
-  <!-- Services -->
   <div class="overlay" id="modal-services" role="dialog" aria-modal="true" aria-labelledby="title-services">
     <div class="modal">
       <div class="modal-head">
@@ -712,7 +495,6 @@
     </div>
   </div>
 
-  <!-- Simulation -->
   <div class="overlay" id="modal-simulation" role="dialog" aria-modal="true" aria-labelledby="title-sim">
     <div class="modal">
       <div class="modal-head">
@@ -746,7 +528,6 @@
     </div>
   </div>
 
-  <!-- Inscription / Liste d'attente locale -->
   <div class="overlay" id="modal-inscription" role="dialog" aria-modal="true" aria-labelledby="title-signup">
     <div class="modal">
       <div class="modal-head">
@@ -761,4 +542,71 @@
         <div class="form-field">
           <label for="signup-role">Profil principal</label>
           <select id="signup-role">
-            <option value
+            <option value="Étudiant / Sciences">Étudiant / Sciences</option>
+            <option value="Développeur / Tech">Développeur / Tech</option>
+            <option value="Enseignant / Formateur">Enseignant / Formateur</option>
+            <option value="Entrepreneur / PME">Entrepreneur / PME</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Enregistrer mon intérêt (local)</button>
+      </form>
+      <p class="notice-box" id="signup-status">
+        Aucun mot de passe n'est demandé ni stocké : cette V1 statique enregistre uniquement un repère
+        local sur cet appareil en attendant l'authentification backend (Supabase).
+      </p>
+    </div>
+  </div>
+
+  <div class="overlay" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="title-ai">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="title-ai">Assistant IA (mode local)</h2>
+        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <div class="chat-log" id="chat-log">
+        <div class="msg bot">
+          Mode aperçu local actif (non connecté à un serveur externe). Demande-moi où trouver
+          <strong>études</strong>, <strong>services</strong>, <strong>simulation</strong>, <strong>inscription</strong> ou <strong>ohm</strong>.
+        </div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Écris une question..." autocomplete="off" />
+        <button type="submit">OK</button>
+      </form>
+    </div>
+  </div>
+
+  <button type="button" class="ai-fab" id="ai-fab" aria-label="Ouvrir l'assistant IA">IA</button>
+
+  <script>
+    const openButtons = document.querySelectorAll("[data-open]");
+    const overlays = document.querySelectorAll(".overlay");
+
+    function closeAllModals() {
+      overlays.forEach((o) => o.classList.remove("open"));
+    }
+
+    openButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAllModals();
+        const target = document.getElementById(btn.dataset.open);
+        if (target) target.classList.add("open");
+      });
+    });
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", closeAllModals);
+    });
+
+    overlays.forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeAllModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    const followBtn = document.getElementById("follow-btn");
+    const followFeedback = document.getElement
