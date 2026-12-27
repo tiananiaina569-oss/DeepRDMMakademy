@@ -23,8 +23,7 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(0, 191, 255, 0.14), transparent 45%),
-                  linear-gradient(180deg, var(--navy) 0%, var(--bg-dark) 48%, #040918 100%);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--bg-dark) 36%, #040918 100%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
@@ -35,112 +34,246 @@
       text-decoration: none;
     }
 
-    .container {
-      width: min(1120px, 92%);
+    .app-shell {
+      width: min(680px, 100%);
       margin: 0 auto;
+      min-height: 100vh;
+      background: rgba(5, 13, 36, 0.72);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(10, 36, 99, 0.94);
       backdrop-filter: blur(10px);
-      background: rgba(5, 13, 36, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
+    .brand-title {
       font-weight: 800;
-      letter-spacing: 0.04em;
       font-size: 1.15rem;
+      letter-spacing: 0.03em;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      display: block;
+      font-size: 0.76rem;
       color: var(--cyan);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      padding: 6px 10px;
-      border-radius: 8px;
-      color: var(--muted);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-links a:hover {
-      background: rgba(0, 191, 255, 0.14);
-      color: #ffffff;
-    }
-
-    .hero {
-      padding: 72px 0 56px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 6px 12px;
+    .header-tag {
+      font-size: 0.75rem;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(0, 191, 255, 0.1);
-      color: var(--cyan);
+      background: rgba(0, 191, 255, 0.12);
+      color: #dff7ff;
+      white-space: nowrap;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(0, 191, 255, 0.14);
+    }
+
+    .tab-link {
+      text-align: center;
+      padding: 10px 6px;
       font-size: 0.84rem;
-      margin-bottom: 18px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-link.active,
+    .tab-link:hover {
+      color: #ffffff;
+      border-bottom-color: var(--cyan);
+      background: rgba(0, 191, 255, 0.08);
+    }
+
+    main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(9, 24, 61, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 6px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.3rem);
-      line-height: 1.12;
-      margin-bottom: 16px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
     }
 
-    .hero p {
+    .muted {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 26px;
-      max-width: 60ch;
+      font-size: 0.93rem;
     }
 
-    .actions {
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quick-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      font-size: 0.83rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 191, 255, 0.35);
+      background: rgba(10, 36, 99, 0.65);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--cyan);
+      color: #031126;
+      font-weight: 700;
+    }
+
+    .quick-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: rgba(5, 13, 36, 0.65);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1rem;
+    }
+
+    .carousel {
       display: flex;
       gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .story-tile {
+      flex: 0 0 156px;
+      min-height: 148px;
+      scroll-snap-align: start;
+      background: linear-gradient(160deg, rgba(10, 36, 99, 0.95), rgba(5, 13, 36, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-tile.accent {
+      border-color: var(--cyan);
+      background: linear-gradient(160deg, rgba(0, 191, 255, 0.2), rgba(10, 36, 99, 0.95));
+    }
+
+    .tile-tag {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tile-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .tile-link {
+      font-size: 0.8rem;
+      color: #dff7ff;
+      text-decoration: underline;
+    }
+
+    .feed-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      background: rgba(0, 191, 255, 0.16);
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+    }
+
+    .feed-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .feed-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.95rem;
       border: 1px solid transparent;
-      cursor: pointer;
     }
 
     .btn-primary {
@@ -150,213 +283,148 @@
 
     .btn-secondary {
       border-color: var(--border);
-      background: rgba(10, 36, 99, 0.55);
+      background: rgba(10, 36, 99, 0.6);
       color: var(--text);
     }
 
-    .card {
-      background: rgba(9, 24, 61, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .card h2, .card h3 {
-      margin-bottom: 10px;
-    }
-
-    .status-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .badge {
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 191, 255, 0.4);
-      background: rgba(0, 191, 255, 0.12);
-      color: #dff7ff;
-      cursor: pointer;
-    }
-
-    .badge.active {
-      background: var(--cyan);
-      color: #031126;
-      font-weight: 700;
-    }
-
-    .badge-info {
-      margin-top: 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      min-height: 48px;
-    }
-
-    section {
-      padding: 36px 0;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .tag-phase {
-      display: inline-block;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
     footer {
-      margin-top: 48px;
-      padding: 28px 0 40px;
+      padding: 18px 16px 28px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 44px;
-      }
-      .grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      .grid-4 {
-        grid-template-columns: 1fr;
-      }
+      flex-direction: column;
+      gap: 6px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#top">
-        <span class="brand-name">DeepRDMMakademy</span>
-        <span class="brand-sub">Ara-tsiansa sy teknolojia.</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#poles">Pôles</a>
-        <a href="#methode">Méthode</a>
-        <a href="#etat">État V1</a>
+  <div class="app-shell">
+    <header>
+      <div class="top-bar">
+        <div>
+          <span class="brand-title">DeepRDMMakademy</span>
+          <span class="brand-sub">Ara-tsiansa sy teknolojia.</span>
+        </div>
+        <span class="header-tag">V1 • Sans membres</span>
+      </div>
+      <nav class="tab-bar" aria-label="Navigation principale">
+        <a class="tab-link active" href="index.html">Accueil</a>
+        <a class="tab-link" href="bibliotheque.html">Bibliothèque</a>
+        <a class="tab-link" href="#poles">Pôles</a>
+        <a class="tab-link" href="#transparence">État V1</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">Madagascar • Vision internationale</span>
-        <h1>Explorer l'inconnu. Construire demain.</h1>
-        <p>
-          Écosystème indépendant dédié aux sciences, à la technologie, à l'apprentissage rigoureux
-          et à la création numérique. Conçu pour démarrer simplement et évoluer sans casser ses fondations.
+    <main>
+      <section class="card">
+        <p class="hero-label">Explorer l'inconnu. Construire demain.</p>
+        <h1>Écosystème scientifique et technologique indépendant</h1>
+        <p class="muted">
+          Conçu pour démarrer à Madagascar et évoluer à l'international : fiches sourcées, outils légers
+          et modules séparés sans faux comptes ni fausses statistiques.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#poles">Découvrir les pôles</a>
-          <a class="btn btn-secondary" href="#etat">Voir l'état réel de la V1</a>
+      </section>
+
+      <section class="card quick-actions" aria-label="Raccourcis de l'Atelier">
+        <div class="section-head">
+          <h2>Accès rapide — Atelier &amp; Rigueur</h2>
+          <span class="muted" style="font-size:0.8rem;">Aperçu local</span>
         </div>
-      </div>
-
-      <aside class="card" id="methode" aria-label="Échelle de rigueur scientifique">
-        <h2>Rigueur épistémologique</h2>
-        <p class="section-sub" style="margin-bottom: 0;">
-          Clique sur un statut pour vérifier la règle d'affichage :
-        </p>
-        <div class="status-list" id="badge-list">
-          <button type="button" class="badge active" data-desc="Connaissance démontrée et reconnue par la communauté scientifique.">Fait établi</button>
-          <button type="button" class="badge" data-desc="Supposition formulée pour être testée, jamais présentée comme acquise.">Hypothèse</button>
-          <button type="button" class="badge" data-desc="Architecture ou idée théorique en cours de structuration.">Concept</button>
-          <button type="button" class="badge" data-desc="Essai pratique documenté avec ses conditions réelles.">Expérience réalisée</button>
-          <button type="button" class="badge" data-desc="Mesure ou calcul confirmé par reproduction.">Résultat vérifié</button>
+        <div class="quick-strip" id="quick-strip">
+          <button type="button" class="chip-btn active" data-info="Bibliothèque V1 : fiche #001 sur la loi d'Ohm disponible avec formules, limites et références.">Fiche #001</button>
+          <button type="button" class="chip-btn" data-info="Atelier numérique : modèles de documents (CV, rapports, factures) et convertisseurs prévus en HTML/JS.">Outils PDF</button>
+          <button type="button" class="chip-btn" data-info="Laboratoire virtuel : simulations pédagogiques avec affichage explicite des limites du modèle.">Simulations</button>
+          <button type="button" class="chip-btn" data-info="Boutique V1 : préparation des kits numériques et du tunnel de commande adapté au terrain.">Boutique</button>
         </div>
-        <p class="badge-info" id="badge-desc">
-          Connaissance démontrée et reconnue par la communauté scientifique.
+        <p class="quick-note" id="quick-note">
+          Bibliothèque V1 : fiche #001 sur la loi d'Ohm disponible avec formules, limites et références.
         </p>
-      </aside>
-    </section>
+      </section>
 
-    <section id="poles">
-      <h2 class="section-title">Architecture modulaire de l'écosystème</h2>
-      <p class="section-sub">Chaque brique est séparée pour éviter une page unique surchargée.</p>
-      <div class="grid-4">
-        <article class="card">
-          <span class="tag-phase">Priorité V1</span>
-          <h3>Bibliothèque</h3>
-          <p style="color: var(--muted);">Fiches sourcées, références vérifiables et distinction claire des niveaux de preuve.</p>
-        </article>
-        <article class="card">
-          <span class="tag-phase">Priorité V1</span>
-          <h3>Atelier &amp; Labo</h3>
-          <p style="color: var(--muted);">Outils de calcul, conversions et simulations pédagogiques avec limites explicites.</p>
-        </article>
-        <article class="card">
-          <span class="tag-phase">Phase suivante</span>
-          <h3>Académie</h3>
-          <p style="color: var(--muted);">Parcours progressifs, exercices et suivi réel dès qu'un backend sécurisé est actif.</p>
-        </article>
-        <article class="card">
-          <span class="tag-phase">Monétisation</span>
-          <h3>Boutique &amp; Services</h3>
-          <p style="color: var(--muted);">Guides PDF, kits pédagogiques et prestations livrées uniquement après confirmation.</p>
-        </article>
-      </div>
-    </section>
+      <section id="poles" aria-label="Aperçu des pôles">
+        <div class="section-head">
+          <h2>Pôles de l'écosystème</h2>
+          <span class="muted" style="font-size:0.8rem;">Défilement horizontal</span>
+        </div>
+        <div class="carousel">
+          <article class="story-tile accent">
+            <span class="tile-tag">Actif</span>
+            <h3 class="tile-title">Bibliothèque</h3>
+            <a class="tile-link" href="bibliotheque.html">Ouvrir la fiche #001</a>
+          </article>
+          <article class="story-tile">
+            <span class="tile-tag">Phase 2</span>
+            <h3 class="tile-title">Atelier numérique</h3>
+            <span class="muted" style="font-size:0.8rem;">CV, rapports, outils</span>
+          </article>
+          <article class="story-tile">
+            <span class="tile-tag">Phase 2</span>
+            <h3 class="tile-title">Laboratoire</h3>
+            <span class="muted" style="font-size:0.8rem;">Calculs &amp; modèles</span>
+          </article>
+          <article class="story-tile">
+            <span class="tile-tag">Phase 3</span>
+            <h3 class="tile-title">Boutique</h3>
+            <span class="muted" style="font-size:0.8rem;">Guides &amp; kits PDF</span>
+          </article>
+        </div>
+      </section>
 
-    <section id="etat">
-      <div class="card">
-        <span class="tag-phase">Transparence</span>
-        <h2>État réel de cette maquette d'accueil</h2>
-        <p style="color: var(--muted);">
-          Cet écran d'accueil est fonctionnel côté affichage. Il n'inclut volontairement ni faux compte membre,
-          ni faux paiement, ni moteur de recherche complet : ces fonctions nécessiteront un backend et une base
-          de données dédiés lors des phases suivantes.
-        </p>
-      </div>
-    </section>
-  </main>
+      <section aria-label="Flux éditorial initial">
+        <div class="section-head">
+          <h2>Flux éditorial (sans comptes membres)</h2>
+          <span class="muted" style="font-size:0.8rem;">Contenu vérifié</span>
+        </div>
 
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <article class="card feed-card" style="margin-bottom: 14px;">
+          <div class="feed-meta">
+            <span>Édition DeepRDMMakademy • Fiche #001</span>
+            <span class="badge">Fait établi</span>
+          </div>
+          <h3>La loi d'Ohm et le comportement électrique de base</h3>
+          <p class="muted">
+            Relation linéaire U = R × I pour un conducteur ohmique à température constante, accompagnée
+            de ses limites thermiques, non linéaires et fréquentielles.
+          </p>
+          <div class="feed-actions">
+            <a class="btn btn-primary" href="bibliotheque.html">Lire la fiche complète</a>
+          </div>
+        </article>
+
+        <article class="card feed-card" id="transparence">
+          <div class="feed-meta">
+            <span>Architecture &amp; Transparence</span>
+            <span class="badge">Concept</span>
+          </div>
+          <h3>Pourquoi il n'y a ni avatars ni profils sur cet écran</h3>
+          <p class="muted">
+            Un réseau social sans membres actifs ni modération réelle nuit à la crédibilité. Les profils,
+            publications communautaires et paiements automatisés seront activés uniquement après la mise
+            en place d'un backend sécurisé.
+          </p>
+          <div class="feed-actions">
+            <a class="btn btn-secondary" href="bibliotheque.html">Voir les badges de rigueur</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
       <span>© 2026 DeepRDMMakademy — Ara-tsiansa sy teknolojia.</span>
       <span>Explorer l'inconnu. Construire demain.</span>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
-    const buttons = document.querySelectorAll("#badge-list .badge");
-    const descEl = document.getElementById("badge-desc");
+    const chips = document.querySelectorAll("#quick-strip .chip-btn");
+    const note = document.getElementById("quick-note");
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        descEl.textContent = btn.dataset.desc;
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        note.textContent = chip.dataset.info;
       });
     });
   </script>
