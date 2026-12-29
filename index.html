@@ -75,7 +75,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-cyan-300 font-semibold">
         <i class="fa-solid fa-shield-halved"></i>
-        <span data-i18n="demo_bar_label">Fomba fitsapana (Anjara andraikitra):</span>
+        <span data-i18n="demo_bar_label">Mpanara-maso Admin :</span>
       </div>
       <div class="flex flex-wrap items-center gap-1.5" id="role-switcher">
         <button data-role="visitor" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
@@ -194,7 +194,6 @@
       showToast(state.lang === 'mg' ? "Nohidiana ny Admin." : "Mode Admin verrouillé.", "info");
     }
 
-    // Permet de taper directement `Ramasoandro123Miguel` dans la console (sans parenthèses)
     Object.defineProperty(window, SECRET_KEY, {
       get() {
         return unlockAdmin(SECRET_KEY);
@@ -213,7 +212,6 @@
         role_researcher: "Mpikaroka voamarina",
         role_admin: "Admin",
         footer_tagline: "Laboratoara Nomerika Siansa sy Teknolojia",
-
         nav_home: "Fandraisana",
         nav_register: "Hisoratra anarana",
         nav_feed: "Fandaharana",
@@ -221,120 +219,9 @@
         nav_studio: "Studio Nomerika",
         nav_messages: "Hafatra",
         nav_admin: "Tableau de bord Admin",
-
         notif_title: "Fampandrenesana",
         notif_mark_read: "Vaky daholo",
-        notif_empty: "Tsy misy fampandrenesana vaovao.",
-
-        hero_badge: "Orinasa & Laboratoara Nomerika — Siansa & Teknolojia",
-        hero_title: "Tongasoa eto amin'ny DeepRDMMakademy",
-        hero_subtitle: "Ivontoerana siantifika sy teknolojika ho an'ny mpikaroka, injeniera ary mpianatra. Mamoaha fikarohana, mikaroha ao amin'ny DeepRDMMakademy Search, ary mamorona fitaovana nomerika ao amin'ny Studio.",
-        hero_cta_register: "Handefa antontan-taratasy",
-        hero_cta_search: "Hanokatra Search",
-        hero_cta_feed: "Hijery ny Fandaharana",
-        hero_cta_studio: "Studio Nomerika",
-        stat_researchers: "Mpikaroka voamarina",
-        stat_publications: "Lahatsoratra nivoaka",
-        stat_knowledge: "Taratasy fahalalana",
-        stat_tools: "Fitaovana nomerika",
-        home_featured_title: "Fikarohana & Lahatsoratra nisongadina",
-        home_view_all_feed: "Hijery ny rehetra",
-        home_modules_title: "Ireo sehatra lehibe eto amin'ny laboratoara",
-        home_banner_title: "Te ho mpikambana voamarina eto amin'ny DeepRDMMakademy?",
-        home_banner_desc: "Alefaso ny antontan-taratasinao ho Siantifika, Injeniera, Mpikaroka na Mpianatra. Rehefa ankatoavin'ny Admin dia mahazo kaonty sy tableau de bord ianao.",
-        home_banner_btn: "Hisoratra anarana izao",
-        home_no_posts: "Tsy mbola misy lahatsoratra nivoaka amin'izao fotoana izao.",
-
-        reg_title: "Fisokafana & Fandefasana Antontan-taratasy",
-        reg_subtitle: "Fenoy ny taratasy eto ambany mba hangataka hidirana ho mpikambana voamarina (PENDING mandra-pankatoavan'ny Admin).",
-        reg_name: "Anarana feno",
-        reg_name_ph: "Ohatra: Dr. Rakoto Jean",
-        reg_email: "Adiresy mailaka",
-        reg_email_ph: "anarana@deeprdm.mg",
-        reg_type: "Karazana kaonty",
-        reg_type_scientist: "Siantifika",
-        reg_type_engineer: "Injeniera",
-        reg_type_researcher: "Mpikaroka",
-        reg_type_student: "Mpianatra",
-        reg_specialty: "Sehatra / Fahaizana manokana",
-        reg_specialty_ph: "Ohatra: Faharanitan-tsaina Artifisialy (IA), Fizika, Biolojia...",
-        reg_cv: "Rohy CV / Portfolio na anaran'ny rakitra",
-        reg_cv_ph: "https://... na cv_rakoto.pdf",
-        reg_bio: "Fampahafantarana fohy / Antony fangatahana",
-        reg_bio_ph: "Hazavao ny traikefanao sy ny tetikasanao amin'ny siansa sy teknolojia...",
-        reg_submit: "Handefa ny antontan-taratasy",
-        reg_success_title: "Voaray ny antontan-taratasinao!",
-        reg_success_desc: "Eo am-piandrasana fankatoavana (PENDING) ny kaontinao.",
-        reg_role_box_title: "Satan'ny kaontinao ankehitriny",
-
-        feed_title: "Fikajiana & Fandaharana",
-        feed_subtitle: "Mizara fikarohana, adihevitra ary fanavaozana miaraka amin'ny mpikambana rehetra.",
-        feed_create_title: "Hamorona lahatsoratra vaovao",
-        feed_post_title_ph: "Lohatenin'ny fikarohana na lahatsoratra...",
-        feed_post_content_ph: "Soraty eto ny hevitrao, valin-karoka, na fanontaniana...",
-        feed_category: "Sokajy",
-        feed_publish_btn: "Hamoaka & Hampandre ny rehetra",
-        feed_restricted_msg: "Mpikaroka voamarina sy Admin ihany no afaka mamoaka lahatsoratra vaovao.",
-        feed_comment_ph: "Hanoratra fanehoan-kevitra...",
-        feed_comment_btn: "Alefa",
-        feed_share: "Zarao",
-        feed_shared_toast: "Voadika ny rohin'ny lahatsoratra!",
-        feed_published_toast: "Nivoaka ny lahatsoratra! Nandefa fampandrenesana ho an'ny rehetra.",
-        feed_all_cats: "Rehetra",
-        feed_empty: "Tsy mbola misy lahatsoratra ao amin'ity sokajy ity.",
-
-        search_title: "DeepRDMMakademy Search",
-        search_subtitle: "Milina fikarohana siantifika sy teknolojika amin'ny teny malagasy (tahiry fahalalana + lahatsoratra).",
-        search_placeholder: "Tadiavo: siansa, python, ia, binaire, fizika, astronomia, sql...",
-        search_btn: "Karohy",
-        search_results_count: "valiny hita",
-        search_no_results: "Tsy misy valiny mifanaraka amin'ny fikarohanao.",
-        search_source_kb: "Tahiry Fahalalana",
-        search_source_post: "Lahatsoratra",
-        search_score: "Mifanaraka",
-
-        studio_title: "Studio Nomerika",
-        studio_subtitle: "Fitaovana famoronana pejy web sy fandraisana anjara amin'ny deeprdm_knowledge_mg.json.",
-        studio_tab_html: "Mpanamboatra Site Web (HTML)",
-        studio_tab_json: "Mpanamboatra JSON (IA Knowledge)",
-        studio_site_title: "Lohatenin'ny tranonkala",
-        studio_site_desc: "Famaritana fohy",
-        studio_site_template: "Endrika (Template)",
-        studio_tpl_lab: "Laboratoara Siansa",
-        studio_tpl_portfolio: "Portfolio Mpikaroka",
-        studio_tpl_course: "Pejy Fampianarana",
-        studio_site_color: "Loko fototra",
-        studio_preview: "Hijery mialoha (Preview)",
-        studio_copy_html: "Handika ny kaody HTML",
-        studio_copied: "Voadika!",
-        studio_json_id: "ID fidirana (entry_id)",
-        studio_json_topic: "Lohahevitra (topic)",
-        studio_json_answer: "Valiny amin'ny teny malagasy (answer_mg)",
-        studio_json_tags: "Teny fanalahidy (tags, sarahana faingo)",
-        studio_add_to_search: "Ampio ao amin'ny Search",
-        studio_copy_json: "Handika ny JSON",
-        studio_added_toast: "Voampiditra ao amin'ny tahiry DeepRDMMakademy Search!",
-
-        msg_title: "Hafatra mivantana",
-        msg_subtitle: "Mifampiresaka mivantana amin'ny mpikaroka sy injeniera voamarina.",
-        msg_contacts: "Mpikambana",
-        msg_input_ph: "Soraty ny hafatrao eto...",
-        msg_send: "Alefa",
-        msg_online: "An-tserasera",
-        msg_empty: "Tsy mbola misy mpikambana voamarina na hafatra.",
-
-        admin_title: "Tableau de bord Admin — Fanaraha-maso manontolo",
-        admin_subtitle: "Tantano ny antontan-taratasy, lahatsoratra, fampandrenesana ary tahiry eto amin'ny DeepRDMMakademy.",
-        admin_approve: "Ekena",
-        admin_reject: "Lavina",
-        admin_status_pending: "Miandry",
-        admin_status_approved: "Nekena",
-        admin_status_rejected: "Nolavina",
-        admin_filter_all: "Rehetra",
-        admin_cv_label: "CV/Portfolio:",
-        admin_approved_toast: "Nekena ny antontan-taratasy! Nahazo fampandrenesana ny mpikambana.",
-        admin_rejected_toast: "Nolavina ny antontan-taratasy.",
-        admin_empty: "Tsy misy antontan-taratasy amin'ity sokajy ity."
+        notif_empty: "Tsy misy fampandrenesana vaovao."
       },
       fr: {
         brand_sub: "Laboratoire Numérique",
@@ -344,7 +231,6 @@
         role_researcher: "Chercheur vérifié",
         role_admin: "Admin",
         footer_tagline: "Laboratoire Numérique de Science et Technologie",
-
         nav_home: "Accueil",
         nav_register: "Inscription",
         nav_feed: "Publications",
@@ -352,38 +238,1231 @@
         nav_studio: "Studio Numérique",
         nav_messages: "Messages",
         nav_admin: "Tableau de bord Admin",
-
         notif_title: "Notifications",
         notif_mark_read: "Tout marquer lu",
-        notif_empty: "Aucune nouvelle notification.",
+        notif_empty: "Aucune nouvelle notification."
+      }
+    };
+    // =========================================================================
+    // 2. CLEAN STATE (NO FAKE POSTS, NO FAKE NOTIFICATIONS, NO FAKE ACTIVITY)
+    // =========================================================================
+    const STORAGE_KEY = 'deeprdm_clean_state_v1';
 
-        hero_badge: "Entreprise & Laboratoire Numérique — Science & Technologie",
-        hero_title: "Bienvenue sur DeepRDMMakademy",
-        hero_subtitle: "Écosystème scientifique et technologique pour chercheurs, ingénieurs et étudiants. Publiez vos recherches, interrogez DeepRDMMakademy Search et créez des outils dans le Studio.",
-        hero_cta_register: "Déposer un dossier",
-        hero_cta_search: "Ouvrir Search",
-        hero_cta_feed: "Explorer le Fil",
-        hero_cta_studio: "Studio Numérique",
-        stat_researchers: "Chercheurs vérifiés",
-        stat_publications: "Publications",
-        stat_knowledge: "Fiches de savoir",
-        stat_tools: "Outils numériques",
-        home_featured_title: "Recherches & Publications à la une",
-        home_view_all_feed: "Voir tout le fil",
-        home_modules_title: "Les pôles clés du laboratoire",
-        home_banner_title: "Rejoindre DeepRDMMakademy en tant que membre vérifié ?",
-        home_banner_desc: "Soumettez votre dossier en tant que Scientifique, Ingénieur, Chercheur ou Étudiant. Après validation par l'Admin, accédez à votre compte et tableau de bord.",
-        home_banner_btn: "S'inscrire maintenant",
-        home_no_posts: "Aucune publication réelle pour le moment.",
+    const DEFAULT_STATE = {
+      lang: 'mg',
+      page: 'home',
+      role: 'visitor',
+      adminUnlocked: false,
+      notifOpen: false,
+      mobileMenuOpen: false,
+      feedFilter: 'ALL',
+      searchQuery: '',
+      studioTab: 'html',
+      studioHtml: {
+        title: 'DeepRDMMakademy Lab',
+        desc: 'Laboratoara nomerika Siansa sy Teknolojia.',
+        template: 'lab',
+        color: '#06b6d4'
+      },
+      adminTab: 'overview',
+      adminFilter: 'ALL',
+      lastSubmittedDossier: null,
+      activeContactId: null,
+      dossiers: [],
+      posts: [],
+      notifications: [],
+      knowledgeBase: [],
+      messages: {}
+    };
 
-        reg_title: "Inscription & Dépôt de Dossier",
-        reg_subtitle: "Remplissez ce formulaire pour demander le statut de membre vérifié (en attente PENDING jusqu'à validation Admin).",
-        reg_name: "Nom complet",
-        reg_name_ph: "Ex : Dr. Rakoto Jean",
-        reg_email: "Adresse email",
-        reg_email_ph: "nom@deeprdm.mg",
-        reg_type: "Type de compte",
-        reg_type_scientist: "Scientifique",
-        reg_type_engineer: "Ingénieur",
-        reg_type_researcher: "Chercheur",
-        reg_type_student: "É
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed, notifOpen: false, mobileMenuOpen: false };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_STATE };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          role: state.role,
+          adminUnlocked: state.adminUnlocked,
+          dossiers: state.dossiers,
+          posts: state.posts,
+          notifications: state.notifications,
+          knowledgeBase: state.knowledgeBase,
+          messages: state.messages
+        }));
+      } catch (e) {}
+    }
+
+    const BASE_NAV_ITEMS = [
+      { id: 'home', labelKey: 'nav_home', icon: 'fa-house' },
+      { id: 'feed', labelKey: 'nav_feed', icon: 'fa-newspaper' },
+      { id: 'search', labelKey: 'nav_search', icon: 'fa-magnifying-glass' },
+      { id: 'studio', labelKey: 'nav_studio', icon: 'fa-wand-magic-sparkles' },
+      { id: 'messages', labelKey: 'nav_messages', icon: 'fa-comments' },
+      { id: 'register', labelKey: 'nav_register', icon: 'fa-user-plus' }
+    ];
+
+    function getNavItems() {
+      const items = [...BASE_NAV_ITEMS];
+      if (state.adminUnlocked) {
+        items.push({ id: 'admin', labelKey: 'nav_admin', icon: 'fa-shield-halved' });
+      }
+      return items;
+    }
+
+    // =========================================================================
+    // 3. HELPERS & CHROME RENDERING
+    // =========================================================================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.mg[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        warn: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-100'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm shadow-2xl fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+    }
+
+    function navigate(pageId) {
+      if (pageId === 'admin' && !state.adminUnlocked) {
+        showToast(state.lang === 'mg' ? "Tsy mahazo alalana." : "Accès refusé.", "error");
+        return;
+      }
+      state.page = pageId;
+      state.notifOpen = false;
+      state.mobileMenuOpen = false;
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      document.getElementById('mobile-nav').classList.add('hidden');
+      renderChrome();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      saveState();
+      renderChrome();
+      renderPage();
+      showToast(lang === 'mg' ? "Voaova ho Malagasy ny fiteny." : "Interface traduite en Français.", 'info');
+    }
+
+    function setRole(role) {
+      state.role = role;
+      saveState();
+      renderChrome();
+      renderPage();
+    }
+
+    function toggleNotifications() {
+      state.notifOpen = !state.notifOpen;
+      const dd = document.getElementById('notif-dropdown');
+      dd.classList.toggle('hidden', !state.notifOpen);
+      if (state.notifOpen) renderNotifications();
+    }
+
+    function toggleMobileMenu() {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      document.getElementById('mobile-nav').classList.toggle('hidden', !state.mobileMenuOpen);
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => n.read = true);
+      saveState();
+      renderNotifications();
+      renderChrome();
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notif-list');
+      if (!state.notifications.length) {
+        list.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">${escapeHtml(t('notif_empty'))}</div>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <button onclick="clickNotification('${n.id}')" class="w-full text-left px-4 py-3 hover:bg-slate-800/70 transition flex items-start gap-3 cursor-pointer ${n.read ? 'opacity-65' : 'bg-cyan-500/5'}">
+          <div class="w-2 h-2 rounded-full mt-2 shrink-0 ${n.read ? 'bg-slate-600' : 'bg-cyan-400 shadow shadow-cyan-400/80'}"></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm text-slate-100 leading-snug">${escapeHtml(state.lang === 'mg' ? n.text_mg : n.text_fr)}</p>
+            <span class="text-[11px] text-slate-400 mt-1 block">${escapeHtml(n.time)}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function clickNotification(id) {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) {
+        n.read = true;
+        saveState();
+        navigate(n.targetPage || 'feed');
+      }
+    }
+
+    function renderChrome() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+
+      const strip = document.getElementById('admin-strip');
+      strip.classList.toggle('hidden', !state.adminUnlocked);
+
+      const mgBtn = document.getElementById('lang-mg-btn');
+      const frBtn = document.getElementById('lang-fr-btn');
+      mgBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${state.lang === 'mg' ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
+      frBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${state.lang === 'fr' ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
+
+      const roleLabels = {
+        visitor: t('role_visitor'),
+        pending: t('role_pending'),
+        researcher: t('role_researcher'),
+        admin: t('role_admin')
+      };
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const r = btn.getAttribute('data-role');
+        btn.textContent = roleLabels[r];
+        btn.onclick = () => setRole(r);
+        btn.className = `role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${state.role === r ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50' : 'text-slate-400 hover:text-slate-200 border border-transparent'}`;
+      });
+
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+      const pendingCount = state.dossiers.filter(d => d.status === 'PENDING').length;
+
+      const buildNavHtml = (isMobile) => getNavItems().map(item => {
+        const active = state.page === item.id;
+        const badge = item.id === 'admin' && pendingCount > 0
+          ? `<span class="ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${pendingCount}</span>`
+          : '';
+        if (isMobile) {
+          return `<button onclick="navigate('${item.id}')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-600'}">
+            <i class="fa-solid ${item.icon}"></i><span class="truncate">${escapeHtml(t(item.labelKey))}</span>${badge}
+          </button>`;
+        }
+        return `<button onclick="navigate('${item.id}')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${active ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35' : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'}">
+          <i class="fa-solid ${item.icon} text-[11px]"></i><span>${escapeHtml(t(item.labelKey))}</span>${badge}
+        </button>`;
+      }).join('');
+
+      desktopNav.innerHTML = buildNavHtml(false);
+      mobileNav.innerHTML = buildNavHtml(true);
+
+      const unread = state.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. PAGE RENDERERS (ROUTER & HOME)
+    // =========================================================================
+    function renderPage() {
+      const main = document.getElementById('app-main');
+      main.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'fade-in';
+
+      switch (state.page) {
+        case 'home': wrapper.innerHTML = renderHome(); break;
+        case 'register': wrapper.innerHTML = renderRegister(); break;
+        case 'feed': wrapper.innerHTML = renderFeed(); break;
+        case 'search': wrapper.innerHTML = renderSearch(); break;
+        case 'studio': wrapper.innerHTML = renderStudio(); break;
+        case 'messages': wrapper.innerHTML = renderMessages(); break;
+        case 'admin': wrapper.innerHTML = state.adminUnlocked ? renderAdmin() : renderHome(); break;
+        default: wrapper.innerHTML = renderHome();
+      }
+      main.appendChild(wrapper);
+
+      if (state.page === 'studio' && state.studioTab === 'html') {
+        updateStudioPreview();
+      }
+    }
+
+    // --- 4.1 HOME ---
+    function renderHome() {
+      const verifiedCount = state.dossiers.filter(d => d.status === 'APPROVED').length;
+      const featured = state.posts.slice(0, 2);
+
+      return `
+        <section class="relative overflow-hidden rounded-3xl glass-panel glow-cyan p-6 sm:p-10 lg:p-14 border border-cyan-500/20">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-5">
+              <i class="fa-solid fa-microchip"></i> ${escapeHtml(t('hero_badge'))}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              ${escapeHtml(t('hero_title'))}
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed mb-8">
+              ${escapeHtml(t('hero_subtitle'))}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigate('register')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-user-plus"></i> ${escapeHtml(t('hero_cta_register'))}
+              </button>
+              <button onclick="navigate('search')" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 text-white font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-magnifying-glass text-cyan-400"></i> ${escapeHtml(t('hero_cta_search'))}
+              </button>
+              <button onclick="navigate('feed')" class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-newspaper text-emerald-400"></i> ${escapeHtml(t('hero_cta_feed'))}
+              </button>
+              <button onclick="navigate('studio')" class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> ${escapeHtml(t('hero_cta_studio'))}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Real Platform Stats (0 by default) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          ${[
+            { label: t('stat_researchers'), value: verifiedCount, icon: 'fa-user-astronaut', color: 'text-cyan-400' },
+            { label: t('stat_publications'), value: state.posts.length, icon: 'fa-book-open', color: 'text-emerald-400' },
+            { label: t('stat_knowledge'), value: state.knowledgeBase.length, icon: 'fa-database', color: 'text-indigo-400' },
+            { label: t('stat_tools'), value: 2, icon: 'fa-screwdriver-wrench', color: 'text-amber-400' }
+          ].map(s => `
+            <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center ${s.color} text-xl shrink-0">
+                <i class="fa-solid ${s.icon}"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-white">${s.value}</div>
+                <div class="text-xs text-slate-400">${escapeHtml(s.label)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </section>
+
+        <!-- Featured Feed Preview (empty state when no posts) -->
+        <section class="mt-10">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-fire text-amber-400"></i> ${escapeHtml(t('home_featured_title'))}
+            </h2>
+            <button onclick="navigate('feed')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer">
+              ${escapeHtml(t('home_view_all_feed'))} <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+          ${featured.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${featured.map(p => `
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-10 h-10 rounded-full bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-xs font-bold">${p.avatar}</div>
+                      <div>
+                        <div class="text-sm font-bold text-white">${escapeHtml(p.author)}</div>
+                        <div class="text-[11px] text-slate-400">${escapeHtml(p.role)} • ${escapeHtml(p.time)}</div>
+                      </div>
+                      <span class="ml-auto px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 text-[10px] font-semibold">${escapeHtml(p.category)}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-1.5">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(p.content)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-thumbs-up text-cyan-400 mr-1"></i>${p.reactions.like + p.reactions.heart + p.reactions.clap}</span>
+                    <button onclick="navigate('feed')" class="text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer">${state.lang === 'mg' ? 'Hamaky sy haneho hevitra' : 'Lire et commenter'} →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">
+              <i class="fa-solid fa-inbox text-2xl text-slate-600 mb-2 block"></i>
+              ${escapeHtml(t('home_no_posts'))}
+            </div>
+          `}
+        </section>
+
+        <!-- Quick Registration Banner -->
+        <section class="mt-10 rounded-2xl bg-gradient-to-r from-indigo-900/60 via-slate-900 to-cyan-900/50 border border-cyan-500/30 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-1">${escapeHtml(t('home_banner_title'))}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">${escapeHtml(t('home_banner_desc'))}</p>
+          </div>
+          <button onclick="navigate('register')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shrink-0 transition cursor-pointer">
+            ${escapeHtml(t('home_banner_btn'))}
+          </button>
+        </section>
+      `;
+    }
+        // --- 4.2 REGISTER & DOSSIER SUBMISSION ---
+    function renderRegister() {
+      const roleLabels = {
+        visitor: t('role_visitor'),
+        pending: t('role_pending'),
+        researcher: t('role_researcher'),
+        admin: t('role_admin')
+      };
+
+      return `
+        <div class="max-w-3xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">${escapeHtml(t('reg_title'))}</h1>
+            <p class="text-sm text-slate-400">${escapeHtml(t('reg_subtitle'))}</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 border border-cyan-500/25">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-id-badge"></i></div>
+              <div>
+                <div class="text-xs text-slate-400">${escapeHtml(t('reg_role_box_title'))}</div>
+                <div class="text-sm font-bold text-white">${escapeHtml(roleLabels[state.role])}</div>
+              </div>
+            </div>
+            ${state.adminUnlocked ? `
+              <button onclick="navigate('admin')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">
+                <i class="fa-solid fa-shield-halved mr-1"></i> ${escapeHtml(t('nav_admin'))}
+              </button>
+            ` : ''}
+          </div>
+
+          ${state.lastSubmittedDossier ? `
+            <div class="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-sm">
+              <div class="font-bold flex items-center gap-2 mb-1"><i class="fa-solid fa-circle-check"></i> ${escapeHtml(t('reg_success_title'))}</div>
+              <p class="text-xs text-emerald-100/90">${escapeHtml(t('reg_success_desc'))} (${escapeHtml(state.lastSubmittedDossier.name)} — PENDING)</p>
+            </div>
+          ` : ''}
+
+          <form onsubmit="submitDossier(event)" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_name'))} *</label>
+                <input id="reg-name" required type="text" placeholder="${escapeHtml(t('reg_name_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_email'))} *</label>
+                <input id="reg-email" required type="email" placeholder="${escapeHtml(t('reg_email_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_type'))}</label>
+                <select id="reg-type" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white">
+                  <option value="${escapeHtml(t('reg_type_scientist'))}">${escapeHtml(t('reg_type_scientist'))}</option>
+                  <option value="${escapeHtml(t('reg_type_engineer'))}">${escapeHtml(t('reg_type_engineer'))}</option>
+                  <option value="${escapeHtml(t('reg_type_researcher'))}">${escapeHtml(t('reg_type_researcher'))}</option>
+                  <option value="${escapeHtml(t('reg_type_student'))}">${escapeHtml(t('reg_type_student'))}</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_specialty'))} *</label>
+                <input id="reg-specialty" required type="text" placeholder="${escapeHtml(t('reg_specialty_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_cv'))}</label>
+              <input id="reg-cv" type="text" placeholder="${escapeHtml(t('reg_cv_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHtml(t('reg_bio'))} *</label>
+              <textarea id="reg-bio" required rows="4" placeholder="${escapeHtml(t('reg_bio_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
+              <i class="fa-solid fa-paper-plane mr-2"></i> ${escapeHtml(t('reg_submit'))}
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitDossier(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const type = document.getElementById('reg-type').value;
+      const specialty = document.getElementById('reg-specialty').value.trim();
+      const cv = document.getElementById('reg-cv').value.trim() || 'dossier_non_fourni.pdf';
+      const bio = document.getElementById('reg-bio').value.trim();
+
+      const newDossier = {
+        id: 'd' + Date.now(),
+        name, email, type, specialty, cv, bio,
+        status: 'PENDING',
+        date: new Date().toLocaleDateString('fr-FR')
+      };
+      state.dossiers.unshift(newDossier);
+      state.lastSubmittedDossier = newDossier;
+      if (!state.adminUnlocked) {
+        state.role = 'pending';
+      }
+
+      state.notifications.unshift({
+        id: 'n' + Date.now(),
+        text_mg: `Fangatahana vaovao avy amin'i ${name} (${type}) — miandry fankatoavana.`,
+        text_fr: `Nouveau dossier soumis par ${name} (${type}) — en attente de validation.`,
+        time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        read: false,
+        targetPage: 'admin'
+      });
+
+      saveState();
+      showToast(t('reg_success_title'), 'success');
+      renderChrome();
+      renderPage();
+    }
+
+    // --- 4.3 FEED (PUBLICATIONS) ---
+    function renderFeed() {
+      const canPost = state.role === 'researcher' || state.role === 'admin';
+      const categories = ['ALL', 'Siansa', 'Teknolojia', 'IA', 'Fizika', 'Biolojia'];
+      const filtered = state.feedFilter === 'ALL'
+        ? state.posts
+        : state.posts.filter(p => p.category === state.feedFilter);
+
+      return `
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${escapeHtml(t('feed_title'))}</h1>
+            <p class="text-sm text-slate-400">${escapeHtml(t('feed_subtitle'))}</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 border border-cyan-500/20">
+            <h2 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-cyan-400"></i> ${escapeHtml(t('feed_create_title'))}
+            </h2>
+            ${canPost ? `
+              <form onsubmit="createPost(event)" class="space-y-3">
+                <input id="post-title" required type="text" placeholder="${escapeHtml(t('feed_post_title_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+                <textarea id="post-content" required rows="3" placeholder="${escapeHtml(t('feed_post_content_ph'))}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white resize-none"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <select id="post-cat" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white">
+                    <option value="Siansa">Siansa</option>
+                    <option value="Teknolojia">Teknolojia</option>
+                    <option value="IA">IA</option>
+                    <option value="Fizika">Fizika</option>
+                    <option value="Biolojia">Biolojia</option>
+                  </select>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+                    <i class="fa-solid fa-bullhorn mr-1.5"></i> ${escapeHtml(t('feed_publish_btn'))}
+                  </button>
+                </div>
+              </form>
+            ` : `
+              <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-center gap-3">
+                <i class="fa-solid fa-lock text-base shrink-0"></i>
+                <span>${escapeHtml(t('feed_restricted_msg'))}</span>
+              </div>
+            `}
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${categories.map(c => `
+              <button onclick="setFeedFilter('${c}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${state.feedFilter === c ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400/50'}">
+                ${c === 'ALL' ? escapeHtml(t('feed_all_cats')) : escapeHtml(c)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-5">
+            ${filtered.length ? filtered.map(p => `
+              <article class="glass-panel rounded-3xl p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-br ${p.color} flex items-center justify-center text-white font-bold text-sm shrink-0">${p.avatar}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                      <span>${escapeHtml(p.author)}</span>
+                      <i class="fa-solid fa-circle-check text-cyan-400 text-xs" title="Vérifié"></i>
+                    </div>
+                    <div class="text-xs text-slate-400">${escapeHtml(p.role)} • ${escapeHtml(p.time)}</div>
+                  </div>
+                  <span class="ml-auto px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 text-xs font-semibold">${escapeHtml(p.category)}</span>
+                  ${state.adminUnlocked ? `<button onclick="deletePost('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs cursor-pointer" title="Supprimer"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-white mb-2">${escapeHtml(p.title)}</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">${escapeHtml(p.content)}</p>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+                  <div class="flex items-center gap-2">
+                    <button onclick="reactPost('${p.id}', 'like')" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                      <span>👍</span> <span class="font-bold text-cyan-300">${p.reactions.like}</span>
+                    </button>
+                    <button onclick="reactPost('${p.id}', 'heart')" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                      <span>❤️</span> <span class="font-bold text-rose-400">${p.reactions.heart}</span>
+                    </button>
+                    <button onclick="reactPost('${p.id}', 'clap')" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                      <span>👏</span> <span class="font-bold text-emerald-400">${p.reactions.clap}</span>
+                    </button>
+                  </div>
+                  <button onclick="sharePost('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes text-cyan-400"></i> ${escapeHtml(t('feed_share'))}
+                  </button>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-2.5">
+                  ${p.comments.map(c => `
+                    <div class="bg-slate-900/70 rounded-xl px-3.5 py-2 text-xs">
+                      <span class="font-bold text-cyan-300 mr-1.5">${escapeHtml(c.author)} :</span>
+                      <span class="text-slate-300">${escapeHtml(c.text)}</span>
+                    </div>
+                  `).join('')}
+                  <form onsubmit="addComment(event, '${p.id}')" class="flex gap-2 pt-1">
+                    <input id="comment-input-${p.id}" type="text" required placeholder="${escapeHtml(t('feed_comment_ph'))}" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white" />
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-semibold cursor-pointer">
+                      ${escapeHtml(t('feed_comment_btn'))}
+                    </button>
+                  </form>
+                </div>
+              </article>
+            `).join('') : `
+              <div class="glass-panel rounded-3xl p-10 text-center text-slate-400 text-sm">
+                <i class="fa-solid fa-newspaper text-2xl text-slate-600 mb-2 block"></i>
+                ${escapeHtml(t('feed_empty'))}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function setFeedFilter(cat) {
+      state.feedFilter = cat;
+      renderPage();
+    }
+
+    function createPost(e) {
+      e.preventDefault();
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const category = document.getElementById('post-cat').value;
+      const author = state.role === 'admin' ? 'Admin DeepRDM' : 'Mpikaroka voamarina';
+
+      state.posts.unshift({
+        id: 'p' + Date.now(),
+        author,
+        role: state.role === 'admin' ? 'Administrateur' : 'Mpikaroka voamarina',
+        avatar: state.role === 'admin' ? 'AD' : 'MV',
+        color: 'from-cyan-500 to-indigo-600',
+        time: new Date().toLocaleDateString('fr-FR'),
+        category,
+        title,
+        content,
+        reactions: { like: 0, heart: 0, clap: 0 },
+        comments: []
+      });
+
+      state.notifications.unshift({
+        id: 'n' + Date.now(),
+        text_mg: `Lahatsoratra vaovao avy amin'i ${author} (${category}) : « ${title} »`,
+        text_fr: `Nouvelle publication de ${author} (${category}) : « ${title} »`,
+        time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        read: false,
+        targetPage: 'feed'
+      });
+
+      saveState();
+      showToast(t('feed_published_toast'), 'success');
+      renderChrome();
+      renderPage();
+    }
+
+    function deletePost(postId) {
+      state.posts = state.posts.filter(p => p.id !== postId);
+      saveState();
+      showToast(state.lang === 'mg' ? "Voafafa ny lahatsoratra." : "Publication supprimée.", 'warn');
+      renderChrome();
+      renderPage();
+    }
+
+    function reactPost(postId, type) {
+      const p = state.posts.find(x => x.id === postId);
+      if (p) {
+        p.reactions[type] += 1;
+        saveState();
+        renderPage();
+      }
+    }
+
+    function addComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const p = state.posts.find(x => x.id === postId);
+      if (p) {
+        const author = state.role === 'admin' ? 'Admin' : state.role === 'researcher' ? 'Mpikaroka' : 'Mpitsidika';
+        p.comments.push({ author, text });
+        saveState();
+        renderPage();
+      }
+    }
+
+    function sharePost(postId) {
+      copyTextToClipboard(`https://deeprdmmakademy.mg/publications/${postId}`);
+      showToast(t('feed_shared_toast'), 'info');
+    }
+
+    // --- 4.4 DEEPRDMMAKADEMY SEARCH ---
+    function computeSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const tokens = q.split(/\s+/).filter(Boolean);
+
+      const allItems = [
+        ...state.knowledgeBase.map(kb => ({
+          source: 'kb', id: kb.entry_id, title: kb.topic, body: kb.answer_mg, tags: kb.tags
+        })),
+        ...state.posts.map(p => ({
+          source: 'post', id: p.id, title: p.title, body: p.content, tags: [p.category.toLowerCase(), p.author.toLowerCase()]
+        }))
+      ];
+
+      if (!tokens.length) return allItems.map(item => ({ ...item, score: 100 }));
+
+      return allItems.map(item => {
+        const hayTitle = item.title.toLowerCase();
+        const hayBody = item.body.toLowerCase();
+        const hayTags = item.tags.join(' ').toLowerCase();
+        let score = 0;
+        tokens.forEach(tok => {
+          if (hayTitle.includes(tok)) score += 45;
+          if (hayTags.includes(tok)) score += 35;
+          if (hayBody.includes(tok)) score += 20;
+        });
+        return { ...item, score: Math.min(99, score) };
+      }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+    }
+
+    function renderSearch() {
+      const results = computeSearchResults(state.searchQuery);
+      const quickTags = ['siansa', 'python', 'ia', 'binaire', 'fizika', 'cryptographie', 'astronomia', 'sql'];
+
+      return `
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-8 mt-2">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 shadow-lg shadow-cyan-500/25 mb-4">
+              <i class="fa-solid fa-magnifying-glass text-white text-2xl"></i>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">DeepRDM<span class="text-cyan-400">Makademy</span> Search</h1>
+            <p class="text-sm text-slate-400 max-w-2xl mx-auto">${escapeHtml(t('search_subtitle'))}</p>
+          </div>
+
+          <form onsubmit="handleSearchSubmit(event)" class="relative max-w-2xl mx-auto mb-5">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="search-input" type="text" value="${escapeHtml(state.searchQuery)}" oninput="handleSearchInput(this.value)" placeholder="${escapeHtml(t('search_placeholder'))}" class="w-full pl-11 pr-28 py-4 rounded-2xl bg-slate-900/95 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm sm:text-base text-white shadow-xl" />
+            <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer transition">${escapeHtml(t('search_btn'))}</button>
+          </form>
+
+          <div class="flex flex-wrap justify-center gap-2 mb-8">
+            ${quickTags.map(tag => `
+              <button onclick="setSearchQuery('${tag}')" class="px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700 hover:border-cyan-400/50 text-xs text-slate-300 cursor-pointer transition">${tag}</button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3 px-1">
+            <span><strong class="text-white">${results.length}</strong> ${escapeHtml(t('search_results_count'))}</span>
+            ${state.searchQuery ? `<button onclick="setSearchQuery('')" class="text-cyan-400 hover:underline cursor-pointer">✕</button>` : ''}
+          </div>
+
+          <div class="space-y-3">
+            ${results.length ? results.map(r => `
+              <div class="glass-panel rounded-2xl p-5 hover:border-cyan-400/40 transition">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${r.source === 'kb' ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
+                    ${r.source === 'kb' ? escapeHtml(t('search_source_kb')) : escapeHtml(t('search_source_post'))} • ${escapeHtml(r.id)}
+                  </span>
+                  <span class="text-[11px] text-cyan-400 font-semibold">${escapeHtml(t('search_score'))}: ${r.score}%</span>
+                </div>
+                <h3 class="text-base font-bold text-white mb-1">${escapeHtml(r.title)}</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-2">${escapeHtml(r.body)}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${r.tags.map(tag => `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">#${escapeHtml(tag)}</span>`).join('')}
+                </div>
+              </div>
+            `).join('') : `
+              <div class="glass-panel rounded-2xl p-10 text-center text-slate-400 text-sm">
+                <i class="fa-solid fa-circle-question text-2xl text-slate-600 mb-2 block"></i>
+                ${escapeHtml(t('search_no_results'))}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderPage();
+      const inp = document.getElementById('search-input');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(val.length, val.length);
+      }
+    }
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('search-input');
+      state.searchQuery = inp ? inp.value : '';
+      renderPage();
+    }
+    function setSearchQuery(q) {
+      state.searchQuery = q;
+      renderPage();
+    }
+    // --- 4.5 STUDIO NOMERIKA ---
+    function generateStudioHtmlCode() {
+      const { title, desc, template, color } = state.studioHtml;
+      const badge = template === 'lab' ? 'LABORATOARA' : template === 'portfolio' ? 'PORTFOLIO' : 'FAMPIANARANA';
+      return `<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 32px; }
+    .card { max-width: 640px; margin: auto; background: #1e293b; border-top: 4px solid ${color}; border-radius: 16px; padding: 28px; }
+    .badge { display: inline-block; background: ${color}22; color: ${color}; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: bold; }
+    h1 { margin: 14px 0 8px; }
+    p { color: #cbd5e1; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">${badge}</span>
+    <h1>${escapeHtml(title)}</h1>
+    <p>${escapeHtml(desc)}</p>
+  </div>
+</body>
+</html>`;
+    }
+
+    function updateStudioPreview() {
+      const frame = document.getElementById('studio-preview-frame');
+      if (frame) frame.srcdoc = generateStudioHtmlCode();
+    }
+
+    function renderStudio() {
+      return `
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${escapeHtml(t('studio_title'))}</h1>
+            <p class="text-sm text-slate-400">${escapeHtml(t('studio_subtitle'))}</p>
+          </div>
+          <div class="flex gap-2 mb-6">
+            <button onclick="state.studioTab='html';renderPage()" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.studioTab === 'html' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${escapeHtml(t('studio_tab_html'))}</button>
+            <button onclick="state.studioTab='json';renderPage()" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.studioTab === 'json' ? 'bg-indigo-500 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${escapeHtml(t('studio_tab_json'))}</button>
+          </div>
+          ${state.studioTab === 'html' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="glass-panel rounded-2xl p-5 space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_site_title'))}</label>
+                  <input type="text" value="${escapeHtml(state.studioHtml.title)}" oninput="state.studioHtml.title=this.value;updateStudioPreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_site_desc'))}</label>
+                  <textarea rows="3" oninput="state.studioHtml.desc=this.value;updateStudioPreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">${escapeHtml(state.studioHtml.desc)}</textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_site_template'))}</label>
+                    <select onchange="state.studioHtml.template=this.value;updateStudioPreview()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                      <option value="lab" ${state.studioHtml.template === 'lab' ? 'selected' : ''}>${escapeHtml(t('studio_tpl_lab'))}</option>
+                      <option value="portfolio" ${state.studioHtml.template === 'portfolio' ? 'selected' : ''}>${escapeHtml(t('studio_tpl_portfolio'))}</option>
+                      <option value="course" ${state.studioHtml.template === 'course' ? 'selected' : ''}>${escapeHtml(t('studio_tpl_course'))}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_site_color'))}</label>
+                    <input type="color" value="${escapeHtml(state.studioHtml.color)}" oninput="state.studioHtml.color=this.value;updateStudioPreview()" class="w-full h-9 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer" />
+                  </div>
+                </div>
+                <button onclick="copyTextToClipboard(generateStudioHtmlCode());showToast(t('studio_copied'),'success')" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs cursor-pointer">
+                  <i class="fa-solid fa-copy mr-1"></i> ${escapeHtml(t('studio_copy_html'))}
+                </button>
+              </div>
+              <div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-2 border-b border-slate-700/70 text-xs font-bold text-slate-300">${escapeHtml(t('studio_preview'))}</div>
+                <iframe id="studio-preview-frame" class="w-full flex-1 min-h-[280px] bg-slate-950"></iframe>
+              </div>
+            </div>
+          ` : `
+            <form onsubmit="addKnowledgeEntry(event)" class="glass-panel rounded-2xl p-6 space-y-4 max-w-2xl">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_json_id'))}</label>
+                <input id="kb-id" required placeholder="kb_001" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_json_topic'))}</label>
+                <input id="kb-topic" required placeholder="Siansa / IA..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_json_answer'))}</label>
+                <textarea id="kb-answer" required rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">${escapeHtml(t('studio_json_tags'))}</label>
+                <input id="kb-tags" placeholder="siansa, python, ia" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs cursor-pointer">
+                  <i class="fa-solid fa-plus mr-1"></i> ${escapeHtml(t('studio_add_to_search'))}
+                </button>
+                <button type="button" onclick="copyTextToClipboard(JSON.stringify(state.knowledgeBase, null, 2));showToast(t('studio_copied'),'success')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer">
+                  <i class="fa-solid fa-copy mr-1"></i> ${escapeHtml(t('studio_copy_json'))}
+                </button>
+              </div>
+            </form>
+          `}
+        </div>
+      `;
+    }
+
+    function addKnowledgeEntry(e) {
+      e.preventDefault();
+      const entry_id = document.getElementById('kb-id').value.trim();
+      const topic = document.getElementById('kb-topic').value.trim();
+      const answer_mg = document.getElementById('kb-answer').value.trim();
+      const tags = document.getElementById('kb-tags').value.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+      state.knowledgeBase.unshift({ entry_id, topic, answer_mg, tags });
+      saveState();
+      showToast(t('studio_added_toast'), 'success');
+      e.target.reset();
+    }
+
+    // --- 4.6 MESSAGES (based on real approved members) ---
+    function renderMessages() {
+      const contacts = state.dossiers.filter(d => d.status === 'APPROVED');
+      if (!contacts.length) {
+        return `
+          <div class="max-w-4xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${escapeHtml(t('msg_title'))}</h1>
+            <p class="text-sm text-slate-400 mb-6">${escapeHtml(t('msg_subtitle'))}</p>
+            <div class="glass-panel rounded-2xl p-10 text-center text-slate-400 text-sm">
+              <i class="fa-solid fa-comments text-2xl text-slate-600 mb-2 block"></i>
+              ${escapeHtml(t('msg_empty'))}
+            </div>
+          </div>
+        `;
+      }
+      if (!state.activeContactId || !contacts.some(c => c.id === state.activeContactId)) {
+        state.activeContactId = contacts[0].id;
+      }
+      const active = contacts.find(c => c.id === state.activeContactId);
+      const msgs = state.messages[state.activeContactId] || [];
+
+      return `
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${escapeHtml(t('msg_title'))}</h1>
+            <p class="text-sm text-slate-400">${escapeHtml(t('msg_subtitle'))}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 min-h-[420px]">
+            <div class="glass-panel rounded-2xl p-3 space-y-2">
+              <div class="text-xs font-bold text-slate-400 px-2 pb-1">${escapeHtml(t('msg_contacts'))}</div>
+              ${contacts.map(c => `
+                <button onclick="state.activeContactId='${c.id}';renderPage()" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 cursor-pointer ${state.activeContactId === c.id ? 'bg-cyan-500/20 border border-cyan-500/40' : 'hover:bg-slate-800/60'}">
+                  <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold">${escapeHtml(c.name.slice(0, 2).toUpperCase())}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-white truncate">${escapeHtml(c.name)}</div>
+                    <div class="text-[11px] text-emerald-400">${escapeHtml(t('msg_online'))}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="md:col-span-2 glass-panel rounded-2xl flex flex-col">
+              <div class="px-5 py-3 border-b border-slate-800 font-bold text-sm text-white">${escapeHtml(active.name)}</div>
+              <div class="flex-1 p-4 space-y-3 overflow-y-auto max-h-80">
+                ${msgs.map(m => `
+                  <div class="flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-xs px-4 py-2 rounded-2xl text-xs sm:text-sm ${m.from === 'me' ? 'bg-cyan-500 text-slate-950 font-medium' : 'bg-slate-800 text-slate-100'}">
+                      <div>${escapeHtml(m.text)}</div>
+                      <div class="text-[10px] mt-1 ${m.from === 'me' ? 'text-slate-800' : 'text-slate-400'}">${escapeHtml(m.time)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <form onsubmit="sendMessage(event)" class="p-4 border-t border-slate-800 flex gap-2">
+                <input id="dm-input" type="text" required placeholder="${escapeHtml(t('msg_input_ph'))}" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm cursor-pointer">
+                  <i class="fa-solid fa-paper-plane mr-1"></i> ${escapeHtml(t('msg_send'))}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('dm-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      if (!state.messages[state.activeContactId]) state.messages[state.activeContactId] = [];
+      state.messages[state.activeContactId].push({
+        from: 'me',
+        text,
+        time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveState();
+      renderPage();
+    }
+
+    // --- 4.7 ADMIN DASHBOARD (FULL CONTROL + JSON EXPORT/IMPORT) ---
+    function exportAdminJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        dossiers: state.dossiers,
+        posts: state.posts,
+        notifications: state.notifications,
+        knowledgeBase: state.knowledgeBase,
+        messages: state.messages
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `deeprdm_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(state.lang === 'mg' ? "Voatondry ny rakitra JSON !" : "Export JSON téléchargé !", "success");
+    }
+
+    function importAdminJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(String(e.target.result || '{}'));
+          if (Array.isArray(data.dossiers)) state.dossiers = data.dossiers;
+          if (Array.isArray(data.posts)) state.posts = data.posts;
+          if (Array.isArray(data.notifications)) state.notifications = data.notifications;
+          if (Array.isArray(data.knowledgeBase)) state.knowledgeBase = data.knowledgeBase;
+          if (data.messages && typeof data.messages === 'object') state.messages = data.messages;
+          saveState();
+          renderChrome();
+          renderPage();
+          showToast(state.lang === 'mg' ? "Tafiditra ny angona JSON !" : "Import JSON réussi !", "success");
+        } catch (err) {
+          showToast(state.lang === 'mg' ? "Tsy mety ny rakitra JSON." : "Fichier JSON invalide.", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function renderAdmin() {
+      const filters = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
+      const filtered = state.adminFilter === 'ALL'
+        ? state.dossiers
+        : state.dossiers.filter(d => d.status === state.adminFilter);
+
+      const statusBadge = (s) => {
+        if (s === 'APPROVED') return `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">${escapeHtml(t('admin_status_approved'))}</span>`;
+        if (s === 'REJECTED') return `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[11px] font-bold">${escapeHtml(t('admin_status_rejected'))}</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold">${escapeHtml(t('admin_status_pending'))}</span>`;
+      };
+
+      return `
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${escapeHtml(t('admin_title'))}</h1>
+              <p class="text-sm text-slate-400">${escapeHtml(t('admin_subtitle'))}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportAdminJson()" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold text-xs cursor-pointer">
+                <i class="fa-solid fa-file-export mr-1.5"></i> Export JSON
+              </button>
+              <label class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 font-bold text-xs cursor-pointer">
+                <i class="fa-solid fa-file-import mr-1.5"></i> Import JSON
+                <input type="file" accept="application/json" onchange="importAdminJson(event)" class="hidden" />
+              </label>
+              <button onclick="resetAllData()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-bold text-xs cursor-pointer">
+                <i class="fa-solid fa-trash-can mr-1.5"></i> Vider toutes les données
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-400">Dossiers</div><div class="text-2xl font-extrabold text-white">${state.dossiers.length}</div></div>
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-400">En attente</div><div class="text-2xl font-extrabold text-amber-400">${state.dossiers.filter(d => d.status === 'PENDING').length}</div></div>
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-400">Publications</div><div class="text-2xl font-extrabold text-cyan-400">${state.posts.length}</div></div>
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-400">Notifications</div><div class="text-2xl font-extrabold text-emerald-400">${state.notifications.length}</div></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            ${[
+              { id: 'overview', label: 'Dossiers & Membres' },
+              { id: 'posts', label: 'Publications' },
+              { id: 'notifs', label: 'Notifications' }
+            ].map(tab => `
+              <button onclick="state.adminTab='${tab.id}';renderPage()" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.adminTab === tab.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${tab.label}</button>
+            `).join('')}
+          </div>
+
+          ${state.adminTab === 'overview' ? `
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${filters.map(f => `
+                <button onclick="state.adminFilter='${f}';renderPage()" class="px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition ${state.adminFilter === f ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">
+                  ${f === 'ALL' ? escapeHtml(t('admin_filter_all')) : f === 'PENDING' ? escapeHtml(t('admin_status_pending')) : f === 'APPROVED' ? escapeHtml(t('admin_status_approved')) : escapeHtml(t('admin_status_rejected'))}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="space-y-4">
+              ${filtered.length ? filtered.map(d => `
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1.5 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base font-bold text-white">${escapeHtml(d.name)}</h3>
+                      ${statusBadge(d.status)}
+                      <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px]">${escapeHtml(d.type)}</span>
+                    </div>
+                    <div class="text-xs text-cyan-400">${escapeHtml(d.specialty)} • <span class="text-slate-400">${escapeHtml(d.email)}</span></div>
+                    <p class="text-sm text-slate-300">${escapeHtml(d.bio)}</p>
+                    <div class="text-xs text-slate-400">
+                      <strong>${escapeHtml(t('admin_cv_label'))}</strong> <span class="text-slate-200">${escapeHtml(d.cv)}</span> • ${escapeHtml(d.date)}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="updateDossierStatus('${d.id}', 'APPROVED')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer transition">
+                      <i class="fa-solid fa-check mr-1"></i> ${escapeHtml(t('admin_approve'))}
+                    </button>
+                    <button onclick="updateDossierStatus('${d.id}', 'REJECTED')" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-bold text-xs cursor-pointer transition">
+                      <i class="fa-solid fa-xmark mr-1"></i> ${escapeHtml(t('admin_reject'))}
+                    </button>
+                  </div>
+                </div>
+              `).join('') : `<div class="glass-panel rounded-2xl p-10 text-center text-slate-400 text-sm">${escapeHtml(t('admin_empty'))}</div>`}
+            </div>
+          ` : state.adminTab === 'posts' ? `
+            <div class="space-y-3">
+              ${state.posts.length ? state.posts.map(p => `
+                <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="font-bold text-white text-sm truncate">${escapeHtml(p.title)}</div>
+                    <div class="text-xs text-slate-400">${escapeHtml(p.author)} • ${escapeHtml(p.category)} • ${escapeHtml(p.time)}</div>
+                  </div>
+                  <button onclick="deletePost('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold cursor-pointer">Supprimer</button>
+                </div>
+              `).join('') : `<div class="glass-panel rounded-2xl p-10 text-center text-slate-400 text-sm">Aucune publication.</div>`}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${state.notifications.length ? state.notifications.map(n => `
+                <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+                  <div class="text-xs sm:text-sm text-slate-200">${escapeHtml(state.lang === 'mg' ? n.text_mg : n.text_fr)}</div>
+                  <button onclick="state.notifications=state.notifications.filter(x=>x.id!=='${n.id}');saveState();renderChrome();renderPage()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold cursor-pointer">Supprimer</button>
+                </div>
+              `).join('') : `<div class="glass-panel rounded-2xl p-10 text-center text-slate-400 text-sm">Aucune notification.</div>`}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function updateDossierStatus(id, newStatus) {
+      const d = state.dossiers.find(x => x.id === id);
+      if (!d) return;
+      d.status = newStatus;
+      if (newStatus === 'APPROVED') {
+        state.notifications.unshift({
+          id: 'n' + Date.now(),
+          text_mg: `Nekena ny antontan-taratasin'i ${d.name} (${d.type})! Mpikambana voamarina izy izao.`,
+          text_fr: `Le dossier de ${d.name} (${d.type}) a été approuvé ! Il est désormais membre vérifié.`,
+          time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+          read: false,
+          targetPage: 'admin'
+        });
+        showToast(t('admin_approved_toast'), 'success');
+      } else {
+        showToast(t('admin_rejected_toast'), 'warn');
+      }
+      saveState();
+      renderChrome();
+      renderPage();
+    }
+
+    function resetAllData() {
+      state.dossiers = [];
+      state.posts = [];
+      state.notifications = [];
+      state.knowledgeBase = [];
+      state.messages = {};
+      state.lastSubmittedDossier = null;
+      saveState();
+      showToast("Toutes les données ont été remises à zéro.", "warn");
+      renderChrome();
+      renderPage();
+    }
+
+    // Close notification dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const bell = document.getElementById('notif-bell-btn');
+      const dd = document.getElementById('notif-dropdown');
+      if (state.notifOpen && !bell.contains(e.target) && !dd.contains(e.target)) {
+        state.notifOpen = false;
+        dd.classList.add('hidden');
+      }
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChrome();
+      renderPage();
+    });
+  </script>
+</body>
+</html>
