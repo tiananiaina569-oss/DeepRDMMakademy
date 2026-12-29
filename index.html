@@ -1,612 +1,260 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="mg" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DeepRDMMakademy — Laboratoire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DeepRDMMakademy — plateforme scientifique, technologique et de recherche." />
+  <meta name="theme-color" content="#040812" />
+  <title>DeepRDMMakademy — Laboratoara Nomerika Siansa sy Teknolojia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            lab: {
+              950: '#040812',
+              900: '#081020',
+              800: '#0f1c34',
+              700: '#182b4d',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              indigo: '#6366f1'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #030712;
-      --navy: #0A2463;
-      --panel: rgba(7, 19, 50, 0.96);
-      --cyan: #00BFFF;
-      --cyan-soft: rgba(0, 191, 255, 0.16);
-      --border: rgba(0, 191, 255, 0.38);
-      --text: #f4f8ff;
-      --muted: #b3c6e8;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-    }
-
+    :focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text);
-      min-height: 100dvh;
-      background-color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      background-color: #040812;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(15, 28, 52, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 28px rgba(6, 182, 212, 0.18);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+    .bg-grid {
+      background-size: 36px 36px;
       background-image:
-        radial-gradient(circle at 50% 24%, rgba(0, 191, 255, 0.2), transparent 52%),
-        linear-gradient(rgba(0, 191, 255, 0.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 191, 255, 0.065) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 14px 92px;
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
     }
-
-    a { color: inherit; text-decoration: none; }
-
-    .hud-shell {
-      width: 100%;
-      max-width: 560px;
-      background: linear-gradient(180deg, rgba(10, 36, 99, 0.8), rgba(4, 9, 23, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px 20px;
-      box-shadow: 0 0 42px rgba(0, 191, 255, 0.16), inset 0 0 24px rgba(0, 191, 255, 0.06);
-      position: relative;
-      overflow: hidden;
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
     }
-
-    .hud-shell::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.55), transparent);
-      animation: scan 6.5s linear infinite;
-      pointer-events: none;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    @keyframes scan {
-      0% { top: -4px; opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.7; }
-      100% { top: 100%; opacity: 0; }
-    }
-
-    .corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--cyan);
-      pointer-events: none;
-    }
-    .corner.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
-    .corner.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
-    .corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
-    .corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
-
-    .status-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
-    .core-wrap {
-      position: relative;
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .core-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 2px solid var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: 0 0 28px rgba(0, 191, 255, 0.34), inset 0 0 22px rgba(0, 191, 255, 0.24);
-    }
-
-    .core-ring::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(0, 191, 255, 0.8);
-      animation: spin 16s linear infinite;
-    }
-
-    .core-arc {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: rgba(0, 191, 255, 0.9);
-      border-right-color: rgba(0, 191, 255, 0.35);
-      animation: spinReverse 9s linear infinite;
-    }
-
-    .core-text {
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #ffffff;
-    }
-
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-
-    .hero { text-align: center; margin-bottom: 22px; }
-    h1 { font-size: clamp(1.55rem, 6vw, 2.15rem); letter-spacing: 0.03em; margin-bottom: 6px; }
-    .subtitle { color: var(--cyan); font-size: 0.92rem; margin-bottom: 6px; }
-    .tagline { color: var(--muted); font-size: 0.88rem; }
-
-    .actions-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .hud-btn {
-      width: 100%;
-      min-height: 62px;
-      padding: 12px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(9, 24, 61, 0.9);
-      color: var(--text);
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .hud-btn span { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
-    .hud-btn.primary { background: rgba(0, 191, 255, 0.18); border-color: var(--cyan); }
-    .hud-btn.following { background: var(--cyan); color: #031126; border-color: var(--cyan); }
-    .hud-btn.following span { color: #062145; }
-
-    .follow-feedback {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      min-height: 18px;
-    }
-
-    .hud-footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(0, 191, 255, 0.2);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-      text-align: center;
-    }
-
-    .signup-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--cyan);
-      background: linear-gradient(90deg, rgba(10, 36, 99, 0.95), rgba(0, 191, 255, 0.26));
-      color: #ffffff;
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-    }
-
-    .footer-meta { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.03em; }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 16, 0.82);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 60;
-      padding: 14px;
-    }
-
-    .overlay.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 84dvh;
-      overflow-y: auto;
-      background: var(--panel);
-      border: 1px solid var(--cyan);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 0 32px rgba(0, 191, 255, 0.24);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(0, 191, 255, 0.22);
-      padding-bottom: 10px;
-    }
-
-    .modal-head h2 { font-size: 1.08rem; color: var(--cyan); }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(4, 9, 23, 0.7);
-      color: var(--text);
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .menu-list { display: flex; flex-direction: column; gap: 10px; }
-    .menu-item {
-      display: block;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(4, 9, 23, 0.65);
-    }
-    .menu-item strong { display: block; margin-bottom: 2px; color: #ffffff; }
-    .menu-item small { color: var(--muted); font-size: 0.84rem; }
-
-    .sim-box { display: flex; flex-direction: column; gap: 12px; }
-    .sim-row label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; }
-    .sim-row input[type="range"] { width: 100%; accent-color: var(--cyan); }
-    .sim-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .readout-card {
-      background: rgba(4, 9, 23, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .readout-card .val { display: block; font-size: 1.25rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
-    .sim-limit { font-size: 0.8rem; color: var(--muted); border-left: 3px solid var(--cyan); padding-left: 10px; }
-
-    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .form-field label { font-size: 0.84rem; color: var(--muted); }
-    .form-field input, .form-field select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(4, 9, 23, 0.85);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--cyan);
-      color: #031126;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .notice-box {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: rgba(4, 9, 23, 0.72);
-      border-left: 3px solid var(--cyan);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-
-    .ai-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 2px solid var(--cyan);
-      background: radial-gradient(circle at 30% 30%, #00BFFF, #0A2463 72%);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      box-shadow: 0 0 24px rgba(0, 191, 255, 0.48);
-      z-index: 80;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-bottom: 12px; }
-    .msg { padding: 9px 12px; border-radius: 12px; font-size: 0.88rem; line-height: 1.45; }
-    .msg.bot { background: rgba(10, 36, 99, 0.85); border: 1px solid var(--border); align-self: flex-start; }
-    .msg.user { background: rgba(0, 191, 255, 0.2); border: 1px solid var(--cyan); align-self: flex-end; }
-
-    .chat-form { display: flex; gap: 8px; }
-    .chat-form input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(4, 9, 23, 0.85);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-    .chat-form button {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--cyan);
-      color: #031126;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    @media (min-width: 640px) {
-      .overlay { align-items: center; }
-      .hud-shell { padding: 28px 26px 24px; }
-    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #081020; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
   </style>
 </head>
-<body>
-  <main class="hud-shell">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
+<body class="bg-grid min-h-screen flex flex-col">
 
-    <div class="status-line">
-      <span><i class="dot"></i>Labo V1 • En ligne</span>
-      <span>Fiche #001 prête</span>
-    </div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <div class="core-wrap" aria-hidden="true">
-      <div class="core-arc"></div>
-      <div class="core-ring">
-        <span class="core-text">DRDM</span>
+  <!-- Demo Role Switcher Top Strip -->
+  <div class="bg-slate-950/90 border-b border-cyan-500/20 text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-400">
+        <i class="fa-solid fa-flask text-cyan-400"></i>
+        <span data-i18n="demo_bar_label">Fomba fitsapana (Anjara andraikitra):</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" id="role-switcher">
+        <button data-role="visitor" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
+        <button data-role="pending" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
+        <button data-role="researcher" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
+        <button data-role="admin" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
       </div>
     </div>
+  </div>
 
-    <section class="hero">
-      <h1>DeepRDMMakademy</h1>
-      <p class="subtitle">Ara-tsiansa sy teknolojia.</p>
-      <p class="tagline">Explorer l'inconnu. Construire demain.</p>
-    </section>
+  <!-- Sticky Main Header -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-atom text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+              DeepRDM<span class="text-cyan-400">Makademy</span>
+            </div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider" data-i18n="brand_sub">Laboratoara Nomerika</div>
+          </div>
+        </button>
 
-    <section class="actions-grid" aria-label="Commandes principales">
-      <button type="button" class="hud-btn primary" data-open="modal-etudes">
-        Études
-        <span>Bibliothèque &amp; Académie</span>
-      </button>
+        <!-- Desktop Navigation -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
+          <!-- Populated dynamically -->
+        </nav>
 
-      <button type="button" class="hud-btn" data-open="modal-services">
-        Services
-        <span>Atelier &amp; Boutique</span>
-      </button>
+        <!-- Right Actions: Language Switcher + Notification Bell + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Language Switcher (MG | FR) -->
+          <div class="flex items-center bg-slate-900/90 border border-slate-700 rounded-xl p-0.5" role="group" aria-label="Language switcher">
+            <button id="lang-mg-btn" onclick="setLanguage('mg')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">MG</button>
+            <button id="lang-fr-btn" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">FR</button>
+          </div>
 
-      <button type="button" class="hud-btn" data-open="modal-simulation">
-        Simulation
-        <span>Labo interactif</span>
-      </button>
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button id="notif-bell-btn" onclick="toggleNotifications()" class="relative w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-cyan-400/60 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Notifications">
+              <i class="fa-solid fa-bell text-sm"></i>
+              <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+            </button>
 
-      <button type="button" class="hud-btn" id="follow-btn" aria-pressed="false">
-        Suivre
-        <span>Statut local</span>
-      </button>
-    </section>
+            <!-- Notifications Dropdown -->
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl glass-panel border border-cyan-500/25 shadow-2xl overflow-hidden z-50">
+              <div class="px-4 py-3 border-b border-slate-700/70 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-bell text-cyan-400"></i>
+                  <span data-i18n="notif_title">Fampandrenesana</span>
+                </h3>
+                <button onclick="markAllNotificationsRead()" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer" data-i18n="notif_mark_read">
+                  Vaky daholo
+                </button>
+              </div>
+              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-800/80">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
 
-    <p class="follow-feedback" id="follow-feedback"></p>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700 flex items-center justify-center text-slate-200 cursor-pointer" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
 
-    <footer class="hud-footer">
-      <button type="button" class="signup-btn" data-open="modal-inscription">
-        S'inscrire — Liste d'attente V1
-      </button>
-      <span class="footer-meta">
-        DeepRDMMakademy • Ara-tsiansa sy teknolojia • Madagascar &amp; International
-      </span>
-    </footer>
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area (Dynamic Multi-Page Container) -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Active Page Renders Here -->
   </main>
 
-  <div class="overlay" id="modal-etudes" role="dialog" aria-modal="true" aria-labelledby="title-etudes">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="title-etudes">Pôle Études</h2>
-        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-atom text-cyan-400"></i>
+        <span><strong class="text-slate-200">DeepRDMMakademy</strong> — <span data-i18n="footer_tagline">Laboratoara Nomerika Siansa sy Teknolojia</span></span>
       </div>
-      <div class="menu-list">
-        <a class="menu-item" href="bibliotheque.html">
-          <strong>Bibliothèque scientifique</strong>
-          <small>Ouvrir la fiche #001 sur la loi d'Ohm et le filtre par badge.</small>
-        </a>
-        <div class="menu-item">
-          <strong>Académie (en préparation)</strong>
-          <small>Parcours structurés, exercices et suivi de progression lors de la connexion backend.</small>
-        </div>
-        <div class="menu-item">
-          <strong>Rigueur épistémologique</strong>
-          <small>Fait établi • Hypothèse • Concept • Expérience réalisée • Résultat vérifié.</small>
-        </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button onclick="navigate('search')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_search">Fikarohana</button>
+        <button onclick="navigate('studio')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_studio">Studio Nomerika</button>
+        <button onclick="navigate('register')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_register">Hisoratra anarana</button>
+        <button onclick="navigate('admin')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_admin">Admin</button>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div class="overlay" id="modal-services" role="dialog" aria-modal="true" aria-labelledby="title-services">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="title-services">Pôle Services</h2>
-        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
-      </div>
-      <div class="menu-list">
-        <div class="menu-item">
-          <strong>Atelier numérique (Phase 2)</strong>
-          <small>Créateurs de CV, rapports, factures et convertisseurs scientifiques légers.</small>
-        </div>
-        <div class="menu-item">
-          <strong>Boutique numérique (Phase 3)</strong>
-          <small>Guides PDF et kits pédagogiques livrés uniquement après confirmation de paiement.</small>
-        </div>
-        <div class="menu-item">
-          <strong>Prestations techniques</strong>
-          <small>Accompagnement web et documents professionnels (ouvertures progressives).</small>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="modal-simulation" role="dialog" aria-modal="true" aria-labelledby="title-sim">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="title-sim">Simulation — Loi d'Ohm</h2>
-        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
-      </div>
-      <div class="sim-box">
-        <div class="sim-row">
-          <label for="voltage"><span>Tension (U)</span><strong id="voltage-val">12 V</strong></label>
-          <input type="range" id="voltage" min="1" max="24" value="12" step="1" />
-        </div>
-        <div class="sim-row">
-          <label for="resistance"><span>Résistance (R)</span><strong id="resistance-val">100 Ω</strong></label>
-          <input type="range" id="resistance" min="10" max="1000" value="100" step="10" />
-        </div>
-        <div class="sim-readout">
-          <div class="readout-card">
-            <span style="font-size:0.78rem; color:var(--muted);">Courant (I = U / R)</span>
-            <span class="val" id="current-val">0,12 A</span>
-          </div>
-          <div class="readout-card">
-            <span style="font-size:0.78rem; color:var(--muted);">Puissance (P = U × I)</span>
-            <span class="val" id="power-val">1,44 W</span>
-          </div>
-        </div>
-        <p class="sim-limit">
-          <strong>Limite du modèle :</strong> valable pour un conducteur ohmique à température constante
-          (n'inclut pas l'échauffement réel ni les composants non linéaires).
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="modal-inscription" role="dialog" aria-modal="true" aria-labelledby="title-signup">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="title-signup">S'inscrire — DeepRDMMakademy</h2>
-        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
-      </div>
-      <form id="signup-form">
-        <div class="form-field">
-          <label for="signup-name">Nom ou pseudo</label>
-          <input type="text" id="signup-name" required placeholder="Ex. Étudiant Antananarivo" />
-        </div>
-        <div class="form-field">
-          <label for="signup-role">Profil principal</label>
-          <select id="signup-role">
-            <option value="Étudiant / Sciences">Étudiant / Sciences</option>
-            <option value="Développeur / Tech">Développeur / Tech</option>
-            <option value="Enseignant / Formateur">Enseignant / Formateur</option>
-            <option value="Entrepreneur / PME">Entrepreneur / PME</option>
-          </select>
-        </div>
-        <button type="submit" class="submit-btn">Enregistrer mon intérêt (local)</button>
-      </form>
-      <p class="notice-box" id="signup-status">
-        Aucun mot de passe n'est demandé ni stocké : cette V1 statique enregistre uniquement un repère
-        local sur cet appareil en attendant l'authentification backend (Supabase).
-      </p>
-    </div>
-  </div>
-
-  <div class="overlay" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="title-ai">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="title-ai">Assistant IA (mode local)</h2>
-        <button type="button" class="close-btn" data-close aria-label="Fermer">&times;</button>
-      </div>
-      <div class="chat-log" id="chat-log">
-        <div class="msg bot">
-          Mode aperçu local actif (non connecté à un serveur externe). Demande-moi où trouver
-          <strong>études</strong>, <strong>services</strong>, <strong>simulation</strong>, <strong>inscription</strong> ou <strong>ohm</strong>.
-        </div>
-      </div>
-      <form class="chat-form" id="chat-form">
-        <input type="text" id="chat-input" placeholder="Écris une question..." autocomplete="off" />
-        <button type="submit">OK</button>
-      </form>
-    </div>
-  </div>
-
-  <button type="button" class="ai-fab" id="ai-fab" aria-label="Ouvrir l'assistant IA">IA</button>
-
+  <!-- Application Logic & State -->
   <script>
-    const openButtons = document.querySelectorAll("[data-open]");
-    const overlays = document.querySelectorAll(".overlay");
+    // =========================================================================
+    // 1. TRANSLATIONS (Malagasy DEFAULT & French)
+    // =========================================================================
+    const I18N = {
+      mg: {
+        brand_sub: "Laboratoara Nomerika",
+        demo_bar_label: "Fomba fitsapana (Anjara andraikitra):",
+        role_visitor: "Mpitsidika",
+        role_pending: "Miandry fankatoavana",
+        role_researcher: "Mpikaroka voamarina",
+        role_admin: "Admin",
+        footer_tagline: "Laboratoara Nomerika Siansa sy Teknolojia",
 
-    function closeAllModals() {
-      overlays.forEach((o) => o.classList.remove("open"));
-    }
+        // Navigation
+        nav_home: "Fandraisana",
+        nav_register: "Hisoratra anarana",
+        nav_feed: "Fandaharana",
+        nav_search: "Search",
+        nav_studio: "Studio Nomerika",
+        nav_messages: "Hafatra",
+        nav_admin: "Fitantanana Admin",
 
-    openButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        closeAllModals();
-        const target = document.getElementById(btn.dataset.open);
-        if (target) target.classList.add("open");
-      });
-    });
+        // Notifications
+        notif_title: "Fampandrenesana",
+        notif_mark_read: "Vaky daholo",
+        notif_empty: "Tsy misy fampandrenesana vaovao.",
 
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", closeAllModals);
-    });
+        // Home Page
+        hero_badge: "Orinasa & Laboratoara Nomerika — Siansa & Teknolojia",
+        hero_title: "Tongasoa eto amin'ny DeepRDMMakademy",
+        hero_subtitle: "Ivontoerana siantifika sy teknolojika ho an'ny mpikaroka, injeniera ary mpianatra. Mamoaha fikarohana, mikaroha ao amin'ny DeepRDMMakademy Search, ary mamorona fitaovana nomerika ao amin'ny Studio.",
+        hero_cta_register: "Handefa antontan-taratasy",
+        hero_cta_search: "Hanokatra Search",
+        hero_cta_feed: "Hijery ny Fandaharana",
+        hero_cta_studio: "Studio Nomerika",
+        stat_researchers: "Mpikaroka mavitrika",
+        stat_publications: "Lahatsoratra nivoaka",
+        stat_knowledge: "Taratasy fahalalana",
+        stat_tools: "Fitaovana nomerika",
+        home_featured_title: "Fikarohana & Lahatsoratra nisongadina",
+        home_view_all_feed: "Hijery ny rehetra",
+        home_modules_title: "Ireo sehatra lehibe eto amin'ny laboratoara",
+        home_banner_title: "Te ho mpikambana voamarina eto amin'ny DeepRDMMakademy?",
+        home_banner_desc: "Alefaso ny antontan-taratasinao ho Siantifika, Injeniera, Mpikaroka na Mpianatra. Rehefa ankatoavin'ny Admin dia mahazo kaonty sy tableau de bord ianao.",
+        home_banner_btn: "Hisoratra anarana izao",
 
-    overlays.forEach((overlay) => {
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeAllModals();
-      });
-    });
+        // Register Page
+        reg_title: "Fisokafana & Fandefasana Antontan-taratasy",
+        reg_subtitle: "Fenoy ny taratasy eto ambany mba hangataka hidirana ho mpikambana voamarina (PENDING mandra-pankatoavan'ny Admin).",
+        reg_name: "Anarana feno",
+        reg_name_ph: "Ohatra: Dr. Rakoto Jean",
+        reg_email: "Adiresy mailaka",
+        reg_email_ph: "anarana@deeprdm.mg",
+        reg_type: "Karazana kaonty",
+        reg_type_scientist: "Siantifika",
+        reg_type_engineer: "Injeniera",
+        reg_type_researcher: "Mpikaroka",
+        reg_type_student: "Mpianatra",
+        reg_specialty: "Sehatra / Fahaizana manokana",
+        reg_specialty_ph: "Ohatra: Faharanitan-tsaina Artifisialy (IA), Fizika, Biolojia...",
+        reg_cv: "Rohy CV / Portfolio na anaran'ny rakitra",
+        reg_cv_ph: "https://... na cv_rakoto.pdf",
+        reg_bio: "Fampahafantarana fohy / Antony fangatahana",
+        reg_bio_ph: "Hazavao ny traikefanao sy ny tetikasanao amin'ny siansa sy teknolojia...",
+        reg_submit: "Handefa ny antontan-taratasy",
+        reg_success_title: "Voaray ny antontan-taratasinao!",
+        reg_success_desc: "Eo am-piandrasana fankatoavana (PENDING) ny kaontinao. Azonao jerena ao amin'ny pejy Fitantanana Admin izany.",
+        reg_role_box_title: "Satan'ny kaontinao ankehitriny",
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeAllModals();
-    });
-
-    const followBtn = document.getElementById("follow-btn");
-    const followFeedback = document.getElement
+        // Feed Page
