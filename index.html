@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="DeepRDMMakademy — plateforme scientifique, technologique et de recherche." />
-  <meta name="theme-color" content="#040812" />
   <title>DeepRDMMakademy — Laboratoara Nomerika Siansa sy Teknolojia</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,8 +34,6 @@
     };
   </script>
   <style>
-    :focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #040812;
@@ -50,26 +46,19 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(56, 189, 248, 0.14);
     }
-    .glow-cyan {
-      box-shadow: 0 0 28px rgba(6, 182, 212, 0.18);
-    }
-    .glow-emerald {
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
-    }
+    .glow-cyan { box-shadow: 0 0 28px rgba(6, 182, 212, 0.18); }
+    .glow-emerald { box-shadow: 0 0 24px rgba(16, 185, 129, 0.16); }
     .bg-grid {
       background-size: 36px 36px;
       background-image:
         linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
     }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
-    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #081020; }
     ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 9999px; }
@@ -81,11 +70,11 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Demo Role Switcher Top Strip -->
-  <div class="bg-slate-950/90 border-b border-cyan-500/20 text-xs py-1.5 px-4">
+  <!-- Admin Control Strip (HIDDEN by default, shown only after secret unlock) -->
+  <div id="admin-strip" class="hidden bg-slate-950/95 border-b border-cyan-500/30 text-xs py-1.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-slate-400">
-        <i class="fa-solid fa-flask text-cyan-400"></i>
+      <div class="flex items-center gap-2 text-cyan-300 font-semibold">
+        <i class="fa-solid fa-shield-halved"></i>
         <span data-i18n="demo_bar_label">Fomba fitsapana (Anjara andraikitra):</span>
       </div>
       <div class="flex flex-wrap items-center gap-1.5" id="role-switcher">
@@ -93,6 +82,9 @@
         <button data-role="pending" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
         <button data-role="researcher" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
         <button data-role="admin" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer"></button>
+        <button onclick="lockAdmin()" class="ml-2 px-2.5 py-1 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 font-semibold cursor-pointer">
+          <i class="fa-solid fa-lock mr-1"></i>Fermer Admin
+        </button>
       </div>
     </div>
   </div>
@@ -115,13 +107,11 @@
         </button>
 
         <!-- Desktop Navigation -->
-        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
-          <!-- Populated dynamically -->
-        </nav>
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1"></nav>
 
-        <!-- Right Actions: Language Switcher + Notification Bell + Mobile Menu -->
+        <!-- Right Actions -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Language Switcher (MG | FR) -->
+          <!-- Language Switcher (MG / FR) -->
           <div class="flex items-center bg-slate-900/90 border border-slate-700 rounded-xl p-0.5" role="group" aria-label="Language switcher">
             <button id="lang-mg-btn" onclick="setLanguage('mg')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">MG</button>
             <button id="lang-fr-btn" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">FR</button>
@@ -141,13 +131,9 @@
                   <i class="fa-solid fa-bell text-cyan-400"></i>
                   <span data-i18n="notif_title">Fampandrenesana</span>
                 </h3>
-                <button onclick="markAllNotificationsRead()" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer" data-i18n="notif_mark_read">
-                  Vaky daholo
-                </button>
+                <button onclick="markAllNotificationsRead()" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer" data-i18n="notif_mark_read">Vaky daholo</button>
               </div>
-              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-800/80">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-800/80"></div>
             </div>
           </div>
 
@@ -159,16 +145,12 @@
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
     </div>
   </header>
 
-  <!-- Main Content Area (Dynamic Multi-Page Container) -->
-  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <!-- Active Page Renders Here -->
-  </main>
+  <!-- Main Content Area -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950/70 mt-12">
@@ -181,41 +163,69 @@
         <button onclick="navigate('search')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_search">Fikarohana</button>
         <button onclick="navigate('studio')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_studio">Studio Nomerika</button>
         <button onclick="navigate('register')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_register">Hisoratra anarana</button>
-        <button onclick="navigate('admin')" class="hover:text-cyan-400 transition cursor-pointer" data-i18n="nav_admin">Admin</button>
       </div>
     </div>
   </footer>
 
-  <!-- Application Logic & State -->
   <script>
+    // =========================================================================
+    // 0. SECRET ADMIN ACCESS (via Browser Inspection Console)
+    // =========================================================================
+    const SECRET_KEY = "Ramasoandro123Miguel";
+
+    function unlockAdmin(key) {
+      if (key === SECRET_KEY) {
+        state.adminUnlocked = true;
+        state.role = 'admin';
+        saveState();
+        renderChrome();
+        navigate('admin');
+        showToast(state.lang === 'mg' ? "Voavoha ny Tableau de bord Admin !" : "Tableau de bord Admin déverrouillé !", "success");
+        return "✓ Admin déverrouillé — redirection vers le tableau de bord.";
+      }
+      return "✗ Mot secret incorrect.";
+    }
+
+    function lockAdmin() {
+      state.adminUnlocked = false;
+      state.role = 'visitor';
+      saveState();
+      navigate('home');
+      showToast(state.lang === 'mg' ? "Nohidiana ny Admin." : "Mode Admin verrouillé.", "info");
+    }
+
+    // Permet de taper directement `Ramasoandro123Miguel` dans la console (sans parenthèses)
+    Object.defineProperty(window, SECRET_KEY, {
+      get() {
+        return unlockAdmin(SECRET_KEY);
+      }
+    });
+
     // =========================================================================
     // 1. TRANSLATIONS (Malagasy DEFAULT & French)
     // =========================================================================
     const I18N = {
       mg: {
         brand_sub: "Laboratoara Nomerika",
-        demo_bar_label: "Fomba fitsapana (Anjara andraikitra):",
+        demo_bar_label: "Mpanara-maso Admin :",
         role_visitor: "Mpitsidika",
         role_pending: "Miandry fankatoavana",
         role_researcher: "Mpikaroka voamarina",
         role_admin: "Admin",
         footer_tagline: "Laboratoara Nomerika Siansa sy Teknolojia",
 
-        // Navigation
         nav_home: "Fandraisana",
         nav_register: "Hisoratra anarana",
         nav_feed: "Fandaharana",
         nav_search: "Search",
         nav_studio: "Studio Nomerika",
         nav_messages: "Hafatra",
-        nav_admin: "Fitantanana Admin",
+        nav_admin: "Tableau de bord Admin",
 
-        // Notifications
         notif_title: "Fampandrenesana",
         notif_mark_read: "Vaky daholo",
         notif_empty: "Tsy misy fampandrenesana vaovao.",
 
-        // Home Page
         hero_badge: "Orinasa & Laboratoara Nomerika — Siansa & Teknolojia",
         hero_title: "Tongasoa eto amin'ny DeepRDMMakademy",
         hero_subtitle: "Ivontoerana siantifika sy teknolojika ho an'ny mpikaroka, injeniera ary mpianatra. Mamoaha fikarohana, mikaroha ao amin'ny DeepRDMMakademy Search, ary mamorona fitaovana nomerika ao amin'ny Studio.",
@@ -223,7 +233,7 @@
         hero_cta_search: "Hanokatra Search",
         hero_cta_feed: "Hijery ny Fandaharana",
         hero_cta_studio: "Studio Nomerika",
-        stat_researchers: "Mpikaroka mavitrika",
+        stat_researchers: "Mpikaroka voamarina",
         stat_publications: "Lahatsoratra nivoaka",
         stat_knowledge: "Taratasy fahalalana",
         stat_tools: "Fitaovana nomerika",
@@ -233,8 +243,8 @@
         home_banner_title: "Te ho mpikambana voamarina eto amin'ny DeepRDMMakademy?",
         home_banner_desc: "Alefaso ny antontan-taratasinao ho Siantifika, Injeniera, Mpikaroka na Mpianatra. Rehefa ankatoavin'ny Admin dia mahazo kaonty sy tableau de bord ianao.",
         home_banner_btn: "Hisoratra anarana izao",
+        home_no_posts: "Tsy mbola misy lahatsoratra nivoaka amin'izao fotoana izao.",
 
-        // Register Page
         reg_title: "Fisokafana & Fandefasana Antontan-taratasy",
         reg_subtitle: "Fenoy ny taratasy eto ambany mba hangataka hidirana ho mpikambana voamarina (PENDING mandra-pankatoavan'ny Admin).",
         reg_name: "Anarana feno",
@@ -254,25 +264,25 @@
         reg_bio_ph: "Hazavao ny traikefanao sy ny tetikasanao amin'ny siansa sy teknolojia...",
         reg_submit: "Handefa ny antontan-taratasy",
         reg_success_title: "Voaray ny antontan-taratasinao!",
-        reg_success_desc: "Eo am-piandrasana fankatoavana (PENDING) ny kaontinao. Azonao jerena ao amin'ny pejy Fitantanana Admin izany.",
+        reg_success_desc: "Eo am-piandrasana fankatoavana (PENDING) ny kaontinao.",
         reg_role_box_title: "Satan'ny kaontinao ankehitriny",
 
-        // Feed Page        feed_title: "Fikajiana & Fandaharana",
+        feed_title: "Fikajiana & Fandaharana",
         feed_subtitle: "Mizara fikarohana, adihevitra ary fanavaozana miaraka amin'ny mpikambana rehetra.",
         feed_create_title: "Hamorona lahatsoratra vaovao",
         feed_post_title_ph: "Lohatenin'ny fikarohana na lahatsoratra...",
         feed_post_content_ph: "Soraty eto ny hevitrao, valin-karoka, na fanontaniana...",
         feed_category: "Sokajy",
         feed_publish_btn: "Hamoaka & Hampandre ny rehetra",
-        feed_restricted_msg: "Mpikaroka voamarina sy Admin ihany no afaka mamoaka lahatsoratra vaovao. Ovay ny anjara andraikitra eo ambony na mandefa antontan-taratasy.",
+        feed_restricted_msg: "Mpikaroka voamarina sy Admin ihany no afaka mamoaka lahatsoratra vaovao.",
         feed_comment_ph: "Hanoratra fanehoan-kevitra...",
         feed_comment_btn: "Alefa",
         feed_share: "Zarao",
         feed_shared_toast: "Voadika ny rohin'ny lahatsoratra!",
         feed_published_toast: "Nivoaka ny lahatsoratra! Nandefa fampandrenesana ho an'ny rehetra.",
         feed_all_cats: "Rehetra",
+        feed_empty: "Tsy mbola misy lahatsoratra ao amin'ity sokajy ity.",
 
-        // Search Page
         search_title: "DeepRDMMakademy Search",
         search_subtitle: "Milina fikarohana siantifika sy teknolojika amin'ny teny malagasy (tahiry fahalalana + lahatsoratra).",
         search_placeholder: "Tadiavo: siansa, python, ia, binaire, fizika, astronomia, sql...",
@@ -283,7 +293,6 @@
         search_source_post: "Lahatsoratra",
         search_score: "Mifanaraka",
 
-        // Studio Page
         studio_title: "Studio Nomerika",
         studio_subtitle: "Fitaovana famoronana pejy web sy fandraisana anjara amin'ny deeprdm_knowledge_mg.json.",
         studio_tab_html: "Mpanamboatra Site Web (HTML)",
@@ -306,17 +315,16 @@
         studio_copy_json: "Handika ny JSON",
         studio_added_toast: "Voampiditra ao amin'ny tahiry DeepRDMMakademy Search!",
 
-        // Messages Page
         msg_title: "Hafatra mivantana",
         msg_subtitle: "Mifampiresaka mivantana amin'ny mpikaroka sy injeniera voamarina.",
         msg_contacts: "Mpikambana",
         msg_input_ph: "Soraty ny hafatrao eto...",
         msg_send: "Alefa",
         msg_online: "An-tserasera",
+        msg_empty: "Tsy mbola misy mpikambana voamarina na hafatra.",
 
-        // Admin Page
-        admin_title: "Fitantanana Admin — Fankatoavana Antontan-taratasy",
-        admin_subtitle: "Diniho ary ankatoavy na lavina ireo fangatahana ho mpikambana ao amin'ny DeepRDMMakademy.",
+        admin_title: "Tableau de bord Admin — Fanaraha-maso manontolo",
+        admin_subtitle: "Tantano ny antontan-taratasy, lahatsoratra, fampandrenesana ary tahiry eto amin'ny DeepRDMMakademy.",
         admin_approve: "Ekena",
         admin_reject: "Lavina",
         admin_status_pending: "Miandry",
@@ -330,28 +338,25 @@
       },
       fr: {
         brand_sub: "Laboratoire Numérique",
-        demo_bar_label: "Mode test (Rôle actif) :",
+        demo_bar_label: "Contrôle Admin :",
         role_visitor: "Visiteur",
         role_pending: "Candidat en attente",
         role_researcher: "Chercheur vérifié",
         role_admin: "Admin",
         footer_tagline: "Laboratoire Numérique de Science et Technologie",
 
-        // Navigation
         nav_home: "Accueil",
         nav_register: "Inscription",
         nav_feed: "Publications",
         nav_search: "Search",
         nav_studio: "Studio Numérique",
         nav_messages: "Messages",
-        nav_admin: "Admin Validation",
+        nav_admin: "Tableau de bord Admin",
 
-        // Notifications
         notif_title: "Notifications",
         notif_mark_read: "Tout marquer lu",
         notif_empty: "Aucune nouvelle notification.",
 
-        // Home Page
         hero_badge: "Entreprise & Laboratoire Numérique — Science & Technologie",
         hero_title: "Bienvenue sur DeepRDMMakademy",
         hero_subtitle: "Écosystème scientifique et technologique pour chercheurs, ingénieurs et étudiants. Publiez vos recherches, interrogez DeepRDMMakademy Search et créez des outils dans le Studio.",
@@ -359,7 +364,7 @@
         hero_cta_search: "Ouvrir Search",
         hero_cta_feed: "Explorer le Fil",
         hero_cta_studio: "Studio Numérique",
-        stat_researchers: "Chercheurs actifs",
+        stat_researchers: "Chercheurs vérifiés",
         stat_publications: "Publications",
         stat_knowledge: "Fiches de savoir",
         stat_tools: "Outils numériques",
@@ -369,8 +374,8 @@
         home_banner_title: "Rejoindre DeepRDMMakademy en tant que membre vérifié ?",
         home_banner_desc: "Soumettez votre dossier en tant que Scientifique, Ingénieur, Chercheur ou Étudiant. Après validation par l'Admin, accédez à votre compte et tableau de bord.",
         home_banner_btn: "S'inscrire maintenant",
+        home_no_posts: "Aucune publication réelle pour le moment.",
 
-        // Register Page
         reg_title: "Inscription & Dépôt de Dossier",
         reg_subtitle: "Remplissez ce formulaire pour demander le statut de membre vérifié (en attente PENDING jusqu'à validation Admin).",
         reg_name: "Nom complet",
@@ -390,70 +395,67 @@
         reg_bio_ph: "Présentez votre parcours et vos projets en sciences et technologie...",
         reg_submit: "Envoyer le dossier",
         reg_success_title: "Dossier transmis avec succès !",
-        reg_success_desc: "Votre demande est en attente de validation (PENDING). Vous pouvez la consulter dans la page Admin Validation.",
+        reg_success_desc: "Votre demande est en attente de validation (PENDING).",
         reg_role_box_title: "Statut de votre compte actuel",
 
-        // Feed Page
-       feed_title: "Tableau de bord & Publications",
-        feed_subtitle: "Partagez vos recherches, réagissez et commentez avec toute la communauté scientifique.",
+        feed_title: "Fil & Publications",
+        feed_subtitle: "Partagez vos recherches, réagissez et commentez avec tous les membres.",
         feed_create_title: "Créer une nouvelle publication",
         feed_post_title_ph: "Titre de la recherche ou publication...",
-        feed_post_content_ph: "Partagez vos résultats, idées ou questions...",
+        feed_post_content_ph: "Écrivez vos résultats, idées ou questions...",
         feed_category: "Catégorie",
-        feed_publish_btn: "Publier & Notifier tous",
-        feed_restricted_msg: "Seuls les Chercheurs vérifiés et l'Admin peuvent publier. Changez de rôle en haut ou déposez un dossier.",
+        feed_publish_btn: "Publier & Notifier",
+        feed_restricted_msg: "Seuls les chercheurs vérifiés et l'Admin peuvent publier.",
         feed_comment_ph: "Ajouter un commentaire...",
         feed_comment_btn: "Envoyer",
         feed_share: "Partager",
         feed_shared_toast: "Lien de la publication copié !",
-        feed_published_toast: "Publication en ligne ! Notification envoyée à tous les membres.",
+        feed_published_toast: "Publication mise en ligne ! Notification envoyée.",
         feed_all_cats: "Toutes",
+        feed_empty: "Aucune publication dans cette catégorie pour le moment.",
 
-        // Search Page
         search_title: "DeepRDMMakademy Search",
-        search_subtitle: "Moteur de recherche scientifique et technologique (base de connaissances Malagasy + publications).",
+        search_subtitle: "Moteur de recherche scientifique et technologique (base de connaissances + publications).",
         search_placeholder: "Rechercher : siansa, python, ia, binaire, fizika, astronomia, sql...",
-        search_btn: "Rechercher",
+        search_btn: "Chercher",
         search_results_count: "résultats trouvés",
         search_no_results: "Aucun résultat ne correspond à votre recherche.",
-        search_source_kb: "Base de Savoir",
+        search_source_kb: "Base de savoir",
         search_source_post: "Publication",
         search_score: "Pertinence",
 
-        // Studio Page
         studio_title: "Studio Numérique",
-        studio_subtitle: "Outils interactifs pour générer des pages web et des fiches deeprdm_knowledge_mg.json.",
-        studio_tab_html: "Générateur Site Web (HTML)",
+        studio_subtitle: "Créateur de pages HTML et éditeur JSON pour deeprdm_knowledge_mg.json.",
+        studio_tab_html: "Générateur Web (HTML)",
         studio_tab_json: "Générateur JSON (IA Knowledge)",
-        studio_site_title: "Titre du site web",
+        studio_site_title: "Titre du site",
         studio_site_desc: "Description courte",
         studio_site_template: "Modèle (Template)",
-        studio_tpl_lab: "Laboratoire Scientifique",
+        studio_tpl_lab: "Laboratoire Science",
         studio_tpl_portfolio: "Portfolio Chercheur",
         studio_tpl_course: "Page de Cours",
         studio_site_color: "Couleur principale",
-        studio_preview: "Aperçu en direct (Preview)",
+        studio_preview: "Aperçu en direct",
         studio_copy_html: "Copier le code HTML",
         studio_copied: "Copié !",
-        studio_json_id: "Identifiant (entry_id)",
+        studio_json_id: "ID d'entrée (entry_id)",
         studio_json_topic: "Sujet (topic)",
         studio_json_answer: "Réponse en malagasy (answer_mg)",
-        studio_json_tags: "Mots-clés (tags, séparés par virgules)",
+        studio_json_tags: "Mots-clés (séparés par des virgules)",
         studio_add_to_search: "Ajouter à Search",
         studio_copy_json: "Copier le JSON",
-        studio_added_toast: "Fiche ajoutée à l'index DeepRDMMakademy Search !",
+        studio_added_toast: "Ajouté à la base DeepRDMMakademy Search !",
 
-        // Messages Page
-        msg_title: "Messagerie directe",
-        msg_subtitle: "Échangez en direct avec les chercheurs et ingénieurs vérifiés.",
+        msg_title: "Messages directs",
+        msg_subtitle: "Échangez directement avec les chercheurs et ingénieurs vérifiés.",
         msg_contacts: "Membres",
         msg_input_ph: "Écrivez votre message...",
         msg_send: "Envoyer",
         msg_online: "En ligne",
+        msg_empty: "Aucun membre vérifié ni message pour le moment.",
 
-        // Admin Page
-        admin_title: "Administration — Validation des Dossiers",
-        admin_subtitle: "Examinez puis approuvez ou refusez les demandes d'adhésion à DeepRDMMakademy.",
+        admin_title: "Tableau de bord Admin — Contrôle complet",
+        admin_subtitle: "Gérez les dossiers, publications, notifications et données de DeepRDMMakademy.",
         admin_approve: "Approuver",
         admin_reject: "Refuser",
         admin_status_pending: "En attente",
@@ -461,8 +463,426 @@
         admin_status_rejected: "Refusé",
         admin_filter_all: "Tous",
         admin_cv_label: "CV/Portfolio :",
-        admin_approved_toast: "Dossier approuvé ! Une notification a été envoyée.",
+        admin_approved_toast: "Dossier approuvé ! Le membre a été notifié.",
         admin_rejected_toast: "Dossier refusé.",
         admin_empty: "Aucun dossier dans cette catégorie."
       }
     };
+
+    // =========================================================================
+    // 2. CLEAN STATE (NO FAKE POSTS, NO FAKE NOTIFICATIONS, NO FAKE ACTIVITY)
+    // =========================================================================
+    const STORAGE_KEY = 'deeprdm_clean_state_v1';
+
+    const DEFAULT_STATE = {
+      lang: 'mg',
+      page: 'home',
+      role: 'visitor',
+      adminUnlocked: false,
+      notifOpen: false,
+      mobileMenuOpen: false,
+      feedFilter: 'ALL',
+      searchQuery: '',
+      studioTab: 'html',
+      studioHtml: {
+        title: 'DeepRDMMakademy Lab',
+        desc: 'Laboratoara nomerika Siansa sy Teknolojia.',
+        template: 'lab',
+        color: '#06b6d4'
+      },
+      adminTab: 'overview',
+      adminFilter: 'ALL',
+      lastSubmittedDossier: null,
+      activeContactId: null,
+      // Aucune fausse donnée au démarrage :
+      dossiers: [],
+      posts: [],
+      notifications: [],
+      knowledgeBase: [],
+      messages: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed, notifOpen: false, mobileMenuOpen: false };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_STATE };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          role: state.role,
+          adminUnlocked: state.adminUnlocked,
+          dossiers: state.dossiers,
+          posts: state.posts,
+          notifications: state.notifications,
+          knowledgeBase: state.knowledgeBase,
+          messages: state.messages
+        }));
+      } catch (e) {}
+    }
+
+    const BASE_NAV_ITEMS = [
+      { id: 'home', labelKey: 'nav_home', icon: 'fa-house' },
+      { id: 'feed', labelKey: 'nav_feed', icon: 'fa-newspaper' },
+      { id: 'search', labelKey: 'nav_search', icon: 'fa-magnifying-glass' },
+      { id: 'studio', labelKey: 'nav_studio', icon: 'fa-wand-magic-sparkles' },
+      { id: 'messages', labelKey: 'nav_messages', icon: 'fa-comments' },
+      { id: 'register', labelKey: 'nav_register', icon: 'fa-user-plus' }
+    ];
+
+    function getNavItems() {
+      const items = [...BASE_NAV_ITEMS];
+      if (state.adminUnlocked) {
+        items.push({ id: 'admin', labelKey: 'nav_admin', icon: 'fa-shield-halved' });
+      }
+      return items;
+    }
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.mg[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        warn: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-100'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm shadow-2xl fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+    }
+
+    function navigate(pageId) {
+      if (pageId === 'admin' && !state.adminUnlocked) {
+        showToast(state.lang === 'mg' ? "Tsy mahazo alalana." : "Accès refusé.", "error");
+        return;
+      }
+      state.page = pageId;
+      state.notifOpen = false;
+      state.mobileMenuOpen = false;
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      document.getElementById('mobile-nav').classList.add('hidden');
+      renderChrome();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      saveState();
+      renderChrome();
+      renderPage();
+      showToast(lang === 'mg' ? "Voaova ho Malagasy ny fiteny." : "Interface traduite en Français.", 'info');
+    }
+
+    function setRole(role) {
+      state.role = role;
+      saveState();
+      renderChrome();
+      renderPage();
+    }
+
+    function toggleNotifications() {
+      state.notifOpen = !state.notifOpen;
+      const dd = document.getElementById('notif-dropdown');
+      dd.classList.toggle('hidden', !state.notifOpen);
+      if (state.notifOpen) renderNotifications();
+    }
+
+    function toggleMobileMenu() {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      document.getElementById('mobile-nav').classList.toggle('hidden', !state.mobileMenuOpen);
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => n.read = true);
+      saveState();
+      renderNotifications();
+      renderChrome();
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notif-list');
+      if (!state.notifications.length) {
+        list.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">${escapeHtml(t('notif_empty'))}</div>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <button onclick="clickNotification('${n.id}')" class="w-full text-left px-4 py-3 hover:bg-slate-800/70 transition flex items-start gap-3 cursor-pointer ${n.read ? 'opacity-65' : 'bg-cyan-500/5'}">
+          <div class="w-2 h-2 rounded-full mt-2 shrink-0 ${n.read ? 'bg-slate-600' : 'bg-cyan-400 shadow shadow-cyan-400/80'}"></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm text-slate-100 leading-snug">${escapeHtml(state.lang === 'mg' ? n.text_mg : n.text_fr)}</p>
+            <span class="text-[11px] text-slate-400 mt-1 block">${escapeHtml(n.time)}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function clickNotification(id) {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) {
+        n.read = true;
+        saveState();
+        navigate(n.targetPage || 'feed');
+      }
+    }
+
+    function renderChrome() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+
+      const strip = document.getElementById('admin-strip');
+      strip.classList.toggle('hidden', !state.adminUnlocked);
+
+      const mgBtn = document.getElementById('lang-mg-btn');
+      const frBtn = document.getElementById('lang-fr-btn');
+      mgBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${state.lang === 'mg' ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
+      frBtn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${state.lang === 'fr' ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
+
+      const roleLabels = {
+        visitor: t('role_visitor'),
+        pending: t('role_pending'),
+        researcher: t('role_researcher'),
+        admin: t('role_admin')
+      };
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const r = btn.getAttribute('data-role');
+        btn.textContent = roleLabels[r];
+        btn.onclick = () => setRole(r);
+        btn.className = `role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${state.role === r ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50' : 'text-slate-400 hover:text-slate-200 border border-transparent'}`;
+      });
+
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+      const pendingCount = state.dossiers.filter(d => d.status === 'PENDING').length;
+
+      const buildNavHtml = (isMobile) => getNavItems().map(item => {
+        const active = state.page === item.id;
+        const badge = item.id === 'admin' && pendingCount > 0
+          ? `<span class="ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">${pendingCount}</span>`
+          : '';
+        if (isMobile) {
+          return `<button onclick="navigate('${item.id}')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-600'}">
+            <i class="fa-solid ${item.icon}"></i><span class="truncate">${escapeHtml(t(item.labelKey))}</span>${badge}
+          </button>`;
+        }
+        return `<button onclick="navigate('${item.id}')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${active ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35' : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'}">
+          <i class="fa-solid ${item.icon} text-[11px]"></i><span>${escapeHtml(t(item.labelKey))}</span>${badge}
+        </button>`;
+      }).join('');
+
+      desktopNav.innerHTML = buildNavHtml(false);
+      mobileNav.innerHTML = buildNavHtml(true);
+
+      const unread = state.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. PAGE RENDERERS
+    // =========================================================================
+    function renderPage() {
+      const main = document.getElementById('app-main');
+      main.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'fade-in';
+
+      switch (state.page) {
+        case 'home': wrapper.innerHTML = renderHome(); break;
+        case 'register': wrapper.innerHTML = renderRegister(); break;
+        case 'feed': wrapper.innerHTML = renderFeed(); break;
+        case 'search': wrapper.innerHTML = renderSearch(); break;
+        case 'studio': wrapper.innerHTML = renderStudio(); break;
+        case 'messages': wrapper.innerHTML = renderMessages(); break;
+        case 'admin': wrapper.innerHTML = state.adminUnlocked ? renderAdmin() : renderHome(); break;
+        default: wrapper.innerHTML = renderHome();
+      }
+      main.appendChild(wrapper);
+
+      if (state.page === 'studio' && state.studioTab === 'html') {
+        updateStudioPreview();
+      }
+    }
+
+    // --- 4.1 HOME ---
+    function renderHome() {
+      const verifiedCount = state.dossiers.filter(d => d.status === 'APPROVED').length;
+      const featured = state.posts.slice(0, 2);
+
+      return `
+        <section class="relative overflow-hidden rounded-3xl glass-panel glow-cyan p-6 sm:p-10 lg:p-14 border border-cyan-500/20">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-5">
+              <i class="fa-solid fa-microchip"></i> ${escapeHtml(t('hero_badge'))}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              ${escapeHtml(t('hero_title'))}
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed mb-8">
+              ${escapeHtml(t('hero_subtitle'))}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigate('register')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-user-plus"></i> ${escapeHtml(t('hero_cta_register'))}
+              </button>
+              <button onclick="navigate('search')" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 text-white font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-magnifying-glass text-cyan-400"></i> ${escapeHtml(t('hero_cta_search'))}
+              </button>
+              <button onclick="navigate('feed')" class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-newspaper text-emerald-400"></i> ${escapeHtml(t('hero_cta_feed'))}
+              </button>
+              <button onclick="navigate('studio')" class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> ${escapeHtml(t('hero_cta_studio'))}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Real Platform Stats (0 by default) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          ${[
+            { label: t('stat_researchers'), value: verifiedCount, icon: 'fa-user-astronaut', color: 'text-cyan-400' },
+            { label: t('stat_publications'), value: state.posts.length, icon: 'fa-book-open', color: 'text-emerald-400' },
+            { label: t('stat_knowledge'), value: state.knowledgeBase.length, icon: 'fa-database', color: 'text-indigo-400' },
+            { label: t('stat_tools'), value: 2, icon: 'fa-screwdriver-wrench', color: 'text-amber-400' }
+          ].map(s => `
+            <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center ${s.color} text-xl shrink-0">
+                <i class="fa-solid ${s.icon}"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-white">${s.value}</div>
+                <div class="text-xs text-slate-400">${escapeHtml(s.label)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </section>
+
+        <!-- Featured Feed Preview (empty state when no posts) -->
+        <section class="mt-10">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-fire text-amber-400"></i> ${escapeHtml(t('home_featured_title'))}
+            </h2>
+            <button onclick="navigate('feed')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer">
+              ${escapeHtml(t('home_view_all_feed'))} <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+          ${featured.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${featured.map(p => `
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-10 h-10 rounded-full bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-xs font-bold">${p.avatar}</div>
+                      <div>
+                        <div class="text-sm font-bold text-white">${escapeHtml(p.author)}</div>
+                        <div class="text-[11px] text-slate-400">${escapeHtml(p.role)} •${escapeHtml(p.time)}</div>
+                      </div>
+                      <span class="ml-auto px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 text-[10px] font-semibold">${escapeHtml(p.category)}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-1.5">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(p.content)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-thumbs-up text-cyan-400 mr-1"></i>${p.reactions.like + p.reactions.heart + p.reactions.clap}</span>
+                    <button onclick="navigate('feed')" class="text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer">${state.lang === 'mg' ? 'Hamaky sy haneho hevitra' : 'Lire et commenter'} →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">
+              <i class="fa-solid fa-inbox text-2xl text-slate-600 mb-2 block"></i>
+              ${escapeHtml(t('home_no_posts'))}
+            </div>
+          `}
+        </section>
+
+        <!-- Quick Registration Banner -->
+        <section class="mt-10 rounded-2xl bg-gradient-to-r from-indigo-900/60 via-slate-900 to-cyan-900/50 border border-cyan-500/30 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-1">${escapeHtml(t('home_banner_title'))}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">${escapeHtml(t('home_banner_desc'))}</p>
+          </div>
+          <button onclick="navigate('register')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shrink-0 transition cursor-pointer">
+            ${escapeHtml(t('home_banner_btn'))}
+          </button>
+        </section>
+      `;
+    }
+
+    // --- 4.2 REGISTER ---
+    function renderRegister() {
+      const roleLabels = {
+        visitor: t('role_visitor'),
+        pending: t('role_pending'),
+        researcher: t('role_researcher'),
+        admin: t('role_admin')
+      };
+
+      return `
+        <div class="max-w-3xl mx-auto">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">${escapeHtml(t('reg_title'))}</h1>
+            <p class="text-sm text-slate-400">${escapeHtml(t('reg_subtitle'))}</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 border border-cyan-500/25">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-id-badge"></i></div>
+              <div>
+                <div class="text-xs text
